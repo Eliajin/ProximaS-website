@@ -55,12 +55,14 @@
     <li>tes photos privées et tes albums ; les envois et les partages ne s'ouvrent plus, dès la demande de suppression (une copie des photos déjà montrées est gardée un temps, voir ci-dessous) ;</li>
     {{- end}}
     <li>la position, les filtres et les consentements ;</li>
-    <li>les signaux envoyés et reçus ;</li>
+    <li>les astres allumés et reçus (appelés « signaux » avant le build 4) ;</li>
+    <li>ta position indiquée (actif, passif, polyvalent) et les dates de ton accord, ainsi que la tranche d'âge de « Qui peut m'aborder » ;</li>
     <li>les <strong>visites de profil</strong>, celles que tu as faites comme celles que tu as reçues ;</li>
     {{- if on "lot8_serveur_deploye"}}
     <li>tes favoris, et ta présence dans ceux des autres personnes ;</li>
     {{- end}}
     <li>les <strong>conversations entières</strong>, messages des deux personnes compris, et les propositions de moment ;</li>
+    <li>les anciens coups d'œil, les profils que tu as masqués, les adresses que tu as bloquées, la vérification de tes photos, ton mode voyage et les sorties que tu as proposées ;</li>
     <li>les blocages, les sessions et les appareils enregistrés pour les notifications.</li>
   </ul>
   <p>Désinstaller l'application ne supprime pas ton compte.</p>
@@ -87,7 +89,7 @@
 <section id="export">
   <h2>5. Récupérer tes données avant de partir</h2>
   {{- if on "export_dans_app"}}
-  <p>Dans l'application, ouvre <strong>Mon profil</strong>, puis <strong>Télécharger mes données</strong>. Tu obtiens une archive avec tes données, dont les visites de profil (tes visiteurs tels que l'application te les montre), et tes photos{{if on "photos_privees"}} (pour les privées : les tiennes en galerie ou encore visibles, jamais celles que tu as reçues){{end}} ; les messages et les textes écrits par d'autres personnes n'y sont pas, mais tes textes retirés par la modération y figurent (sauf dossier « Contenu impliquant un mineur »).{{if on "lot8_serveur_deploye"}} Elle contient aussi tes favoris, la langue et le fuseau horaire enregistrés et les réglages « Accusés de lecture » et « En train d'écrire ».{{end}} Fais-le avant de supprimer ton compte.</p>
+  <p>Dans l'application, ouvre <strong>Mon profil</strong>, puis <strong>Télécharger mes données</strong>. Tu obtiens une archive avec tes données, dont les visites de profil (tes visiteurs tels que l'application te les montre), et tes photos{{if on "photos_privees"}} (pour les privées : les tiennes en galerie ou encore visibles, jamais celles que tu as reçues){{end}} ; les messages et les textes écrits par d'autres personnes n'y sont pas (sauf le titre d'une sortie que tu as signalée), mais tes textes retirés par la modération y figurent (sauf dossier « Contenu impliquant un mineur »).{{if on "lot8_serveur_deploye"}} Elle contient aussi tes favoris, la langue et le fuseau horaire enregistrés et les réglages « Accusés de lecture » et « En train d'écrire ».{{end}} Fais-le avant de supprimer ton compte.</p>
   {{- else}}
   <p>Demande une copie de tes données à {{mail}} <strong>avant</strong> de demander la suppression : le téléchargement dans l'application n'est pas encore disponible.</p>
   {{- end}}
@@ -95,5 +97,5 @@
 
 <section id="autres">
   <h2>6. Effacer seulement une partie</h2>
-  <p>Tu peux aussi, sans supprimer le compte, retirer des photos, effacer des réponses de profil ou tes envies, couper les notifications ou retirer un consentement (retirer celui de la position efface ta position). « Visiter discrètement » arrête l'enregistrement de nouvelles visites ; les anciennes sont effacées 30 jours après la dernière visite. Pour une autre demande, écris-nous. Voir <a href="{{page "privacy"}}#droits">tes droits</a>.</p>
+  <p>Tu peux aussi, sans supprimer le compte, retirer des photos, effacer des réponses de profil ou tes envies, couper les notifications ou retirer un consentement (retirer celui de la position efface ta position ; retirer celui pour la position actif, passif ou polyvalent efface cette information). « Visiter discrètement » arrête l'enregistrement de nouvelles visites ; les anciennes sont effacées 30 jours après la dernière visite. Pour une autre demande, écris-nous. Voir <a href="{{page "privacy"}}#droits">tes droits</a>.</p>
 </section>

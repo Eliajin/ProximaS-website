@@ -28,7 +28,7 @@
     <a class="btn" href="mailto:{{val "contact_email"}}?subject={{"Bêta ProximaS"}}">Demander à participer</a>
   </div>
   {{- end}}
-  <p class="note">L'application est en test (bêta) sur Android et sur iPhone.{{if not (on "app_en_anglais")}} Elle est pour l'instant en français.{{else}} Elle existe en français et en anglais.{{end}} Elle est réservée aux personnes de 18 ans et plus.</p>
+  <p class="note">L'application est en test (bêta) sur Android{{if val "lien_testflight"}} et sur iPhone{{else}} ; la version iPhone n'est pas encore proposée{{end}}.{{if not (on "app_en_anglais")}} L'application est pour l'instant en français.{{else}} L'application existe en français et en anglais.{{end}} Elle est réservée aux personnes de 18 ans et plus.</p>
 </section>
 
 <section id="ciel">
@@ -36,7 +36,11 @@
   <div class="grille">
     <div class="carte">
       <h3>Ton ciel d'étoiles</h3>
+      {{- if on "build4_distribue"}}
+      <p>Les personnes compatibles apparaissent comme des étoiles : 50 au maximum, réparties en constellations de 10, les plus proches au centre d'après la seule tranche de distance affichée. La place d'une étoile n'indique ni une direction ni une distance exacte ; celle d'une personne qui masque sa distance est tirée au hasard.</p>
+      {{- else}}
       <p>Les personnes compatibles apparaissent comme des étoiles : 50 au maximum, réparties en constellations de 10, des plus proches aux plus éloignées. La place d'une étoile à l'écran est décorative : elle n'indique ni une direction ni une distance exacte.</p>
+      {{- end}}
     </div>
     <div class="carte">
       <h3>Compatibles des deux côtés</h3>
@@ -58,12 +62,33 @@
     </div>
     <figure class="maquette">
       <img src="{{asset "img/maquette-envie.png"}}" width="600" height="1298" loading="lazy" alt="Écran « Mon envie » : choix d'une activité et d'un moment, puis bouton « Allumer mon étoile ».">
-      <figcaption>Maquette de l'écran « Mon envie », antérieure au choix de plusieurs envies.</figcaption>
+      <figcaption>Maquette de l'écran « Mon envie », antérieure au choix de plusieurs envies{{if on "build4_distribue"}} et au nom actuel de son bouton{{end}}.</figcaption>
     </figure>
   </div>
 </section>
 
 <section id="signaux">
+  {{- if on "build4_distribue"}}
+  <h2>Allumer un astre, ou écrire directement</h2>
+  <div class="grille">
+    <div class="carte">
+      <h3>Aborder à partir d'un détail</h3>
+      <p>« Allumer l'astre », c'est répondre à un élément précis d'un profil : une question, une photo ou une envie. 240 caractères au maximum, 5 astres par jour (remise à zéro à minuit, à ton heure). Ton envoi est mis en avant chez la personne jusqu'à ce qu'elle ait vu ta fiche ou l'ait marqué comme vu ; tu n'en es pas informé·e.</p>
+    </div>
+    <div class="carte">
+      <h3>Répondre ou passer</h3>
+      <p>Après un astre, la conversation ne s'ouvre que si l'autre personne répond, ou allume le tien. Passer ne prévient personne. Un astre sans réponse expire après 14 jours et il faut attendre 30 jours après son envoi pour rallumer celui de la même personne. Après un astre passé, c'est possible au bout de 24 heures : la personne qui l'a allumé peut alors deviner que le précédent avait été passé.</p>
+    </div>
+    <div class="carte">
+      <h3>Écrire directement</h3>
+      <p>Depuis une fiche, tu peux aussi écrire sans accord préalable, à 5 nouvelles personnes par jour au plus. Tant qu'il n'y a pas de réponse : 3 messages au maximum, sans photo ni proposition de moment. Selon les réglages de la personne contactée, un message peut ne pas lui être remis, sans que tu en sois informé·e.</p>
+    </div>
+    <div class="carte">
+      <h3>Discuter, puis se voir</h3>
+      <p>Messagerie en texte{{if on "photos_privees"}}, photos privées et albums (sans contrôle préalable ; captures d'écran bloquées sur Android seulement){{end}} et proposition d'un moment (activité, date, heure), sans partage de lieu. Les notifications, facultatives, disent seulement « Tu as du nouveau ».</p>
+    </div>
+  </div>
+  {{- else}}
   <h2>Un signal, puis une conversation</h2>
   <div class="grille">
     <div class="carte">
@@ -79,19 +104,23 @@
       <p>Messagerie en texte{{if on "photos_privees"}}, photos privées et albums (sans contrôle préalable ; captures d'écran bloquées sur Android seulement){{end}} et proposition d'un moment (activité, date, heure), sans partage de lieu. Les notifications, facultatives, disent seulement « Tu as du nouveau ».</p>
     </div>
   </div>
+  {{- end}}
 </section>
 
 <section id="securite">
   <h2>La sécurité des personnes</h2>
   <ul>
     <li>Tu peux bloquer quelqu'un à tout moment : vous ne vous voyez plus, et la personne n'est pas prévenue.</li>
-    <li>Tu peux signaler un profil, une photo, un signal ou une conversation.</li>
+    <li>Tu peux signaler un profil, une photo, {{if on "build4_distribue"}}un astre{{else}}un signal{{end}} ou une conversation.</li>
+    {{- if on "build4_distribue"}}
+    <li>« Qui peut m'aborder » : tu peux fixer, si tu le souhaites, une tranche d'âge pour les personnes qui allument ton astre ou t'écrivent en premier.</li>
+    {{- end}}
     {{- if on "photos_privees"}}
     <li>Les photos de profil sont contrôlées avant d'être visibles, pas les photos privées. Les signalements sont examinés par une personne ; notre objectif est de les traiter sous 24 heures.</li>
     {{- else}}
     <li>Les photos sont contrôlées avant d'être visibles, et les signalements sont examinés par une personne. Notre objectif est de les traiter sous 24 heures.</li>
     {{- end}}
-    <li>Les photos en maillot de bain ou torse nu sont admises, y compris sur le profil, à condition que la poitrine féminine soit couverte : une poitrine féminine nue est de la nudité. La nudité et le contenu sexuellement explicite sont <a href="{{page "terms"}}#sexuel">interdits partout</a> : profil, photos{{if on "photos_privees"}} publiques et privées, albums{{end}}, messages et signaux, même entre adultes et même sur demande.{{if on "photos_privees"}} Les photos privées n'étant pas contrôlées avant l'envoi, la règle y est appliquée à la suite d'un signalement.{{end}}</li>
+    <li>Les photos en maillot de bain ou torse nu sont admises, y compris sur le profil, à condition que la poitrine féminine soit couverte : une poitrine féminine nue est de la nudité. La nudité et le contenu sexuellement explicite sont <a href="{{page "terms"}}#sexuel">interdits partout</a> : profil, photos{{if on "photos_privees"}} publiques et privées, albums{{end}}, messages et {{if on "build4_distribue"}}astres{{else}}signaux{{end}}, même entre adultes et même sur demande.{{if on "photos_privees"}} Les photos privées n'étant pas contrôlées avant l'envoi, la règle y est appliquée à la suite d'un signalement.{{end}}</li>
     <li>Les décisions de modération sont motivées et peuvent être contestées.</li>
     <li>Le service est interdit aux moins de 18 ans. Pendant la bêta, l'âge est calculé à partir de la date de naissance déclarée : aucune vérification externe n'est encore en place.</li>
   </ul>
@@ -105,7 +134,10 @@
     <li>Les autres ne reçoivent jamais ta position : seulement un palier de distance approximatif, jamais une distance exacte.</li>
     <li>Tant que l'éditeur laisse l'option « sans limite » ouverte, les personnes compatibles qui ne limitent pas la distance peuvent voir ton profil même si elles sont loin, quelle que soit ta propre limite. L'éditeur peut rétablir plus tard une limite maximale de 100 km.</li>
     <li>Tu peux masquer ta distance : elle n'apparaît alors ni dans le ciel, ni sur ta fiche, ni dans vos conversations. Tu peux encore apparaître, à une place tirée au hasard, aux personnes compatibles : si elles limitent la distance, seulement à moins de 25 km d'elles ; sinon, quelle que soit la distance.</li>
-    <li>Tu peux passer en mode invisible : ton profil disparaît du ciel et de la grille des autres, et tes conversations restent, sans distance. Les personnes avec qui tu as une conversation, ou à qui tu as envoyé un signal encore en attente et non expiré, peuvent toujours ouvrir ta fiche et voir tes photos de profil.</li>
+    <li>Tu peux passer en mode invisible : ton profil disparaît du ciel et de la grille des autres, et tes conversations restent, sans distance. Les personnes avec qui tu as une conversation ouverte{{if on "build4_distribue"}} (un message direct reçu sans réponse ne compte pas), ou dont tu as allumé l'astre, encore en attente et non expiré{{else}}, ou à qui tu as envoyé un signal encore en attente et non expiré{{end}}, peuvent toujours ouvrir ta fiche et voir tes photos de profil.</li>
+    {{- if on "build4_distribue"}}
+    <li>Les personnes qui peuvent voir ta fiche voient « En ligne » ou environ depuis combien de temps tu as été actif·ve, jamais l'heure. « Masquer mon statut » cache ces deux informations.</li>
+    {{- end}}
     <li>Ton orientation apparaît sur ta fiche seulement si tu actives « Afficher mon orientation » ; sinon elle est masquée et n'est pas enregistrée.</li>
     <li>Les données de localisation intégrées à tes photos (EXIF) sont supprimées.</li>
     <li>Quand tu ouvres la fiche de quelqu'un, cette personne peut le voir dans « A vu ton profil » : seule la dernière visite est gardée, 30 jours, sans notification. Avec « Visiter discrètement » ou le mode invisible, tes visites ne sont pas enregistrées, et tu ne vois pas qui a vu ton profil.</li>

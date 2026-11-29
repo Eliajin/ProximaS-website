@@ -55,12 +55,14 @@
     <li>your private photos and albums; what you sent or shared can no longer be opened, from the deletion request on (a copy of photos already shown is kept for a while, see below);</li>
     {{- end}}
     <li>location, filters and consents;</li>
-    <li>signals sent and received;</li>
+    <li>lit stars sent and received (called “signals” before build 4);</li>
+    <li>the position you indicated (active, passive, versatile) and the dates of your consent, together with the “Who can approach me” age range;</li>
     <li><strong>profile visits</strong>, both those you made and those you received;</li>
     {{- if on "lot8_serveur_deploye"}}
     <li>your favourites, and your presence in other people's favourites;</li>
     {{- end}}
     <li><strong>entire conversations</strong>, including both people's messages, and meeting suggestions;</li>
+    <li>former glances, the profiles you hid, the addresses you blocked, your photo verification, your travel mode and the outings you suggested;</li>
     <li>blocks, sessions and devices registered for notifications.</li>
   </ul>
   <p>Uninstalling the app does not delete your account.</p>
@@ -87,7 +89,7 @@
 <section id="export">
   <h2>5. Get your data before you leave</h2>
   {{- if on "export_dans_app"}}
-  <p>In the app, open <strong>My profile</strong>, then <strong>Download my data</strong>. You get an archive with your data, including profile visits (your visitors as the app shows them to you), and your photos{{if on "photos_privees"}} (for private ones: yours in your gallery or still visible, never those you received){{end}}; messages and texts written by other people are not included, but your texts removed by moderation are (except for a “Content involving a minor” file).{{if on "lot8_serveur_deploye"}} It also contains your favourites, the stored language and time zone and the “Read receipts” and “Typing indicator” settings.{{end}} Do this before deleting your account.</p>
+  <p>In the app, open <strong>My profile</strong>, then <strong>Download my data</strong>. You get an archive with your data, including profile visits (your visitors as the app shows them to you), and your photos{{if on "photos_privees"}} (for private ones: yours in your gallery or still visible, never those you received){{end}}; messages and texts written by other people are not included (except the title of an outing you reported), but your texts removed by moderation are (except for a “Content involving a minor” file).{{if on "lot8_serveur_deploye"}} It also contains your favourites, the stored language and time zone and the “Read receipts” and “Typing indicator” settings.{{end}} Do this before deleting your account.</p>
   {{- else}}
   <p>Ask for a copy of your data at {{mail}} <strong>before</strong> requesting deletion: downloading it from the app is not available yet.</p>
   {{- end}}
@@ -95,5 +97,5 @@
 
 <section id="autres">
   <h2>6. Erasing only part of it</h2>
-  <p>Without deleting your account, you can also remove photos, erase profile answers or your moods, turn notifications off or withdraw a consent (withdrawing the location one erases your location). “Visit discreetly” stops new visits from being recorded; earlier ones are erased 30 days after the latest visit. For anything else, write to us. See <a href="{{page "privacy"}}#droits">your rights</a>.</p>
+  <p>Without deleting your account, you can also remove photos, erase profile answers or your moods, turn notifications off or withdraw a consent (withdrawing the location one erases your location; withdrawing the one for the active, passive or versatile position erases that information). “Visit discreetly” stops new visits from being recorded; earlier ones are erased 30 days after the latest visit. For anything else, write to us. See <a href="{{page "privacy"}}#droits">your rights</a>.</p>
 </section>

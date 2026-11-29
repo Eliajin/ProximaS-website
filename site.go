@@ -21,7 +21,7 @@ type pageDef struct {
 	id    string
 	paths map[string]string
 	legal bool   // bandeau « brouillon, à valider par un juriste » et date des textes
-	date  string // version archivée : sa date, figée (vide : date_textes)
+	date  string // date figée : version archivée, ou page qui ne change pas avec les autres (vide : date_textes)
 	text  bool   // page de texte (colonne étroite) qui n'est pas un texte légal
 }
 
@@ -31,11 +31,14 @@ var pageDefs = []pageDef{
 	{id: "tester", text: true, paths: map[string]string{"fr": "/devenir-testeur", "en": "/en/become-a-tester"}},
 	{id: "safety", legal: true, paths: map[string]string{"fr": "/securite", "en": "/en/safety"}},
 	{id: "privacy", legal: true, paths: map[string]string{"fr": "/confidentialite", "en": "/en/privacy"}},
-	{id: "terms", legal: true, paths: map[string]string{"fr": "/conditions", "en": "/en/terms"}},
+	// Conditions : date de leur dernier changement, à mettre à jour ici avec le texte (date_textes ne les concerne pas).
+	{id: "terms", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/conditions", "en": "/en/terms"}},
 	// Archives : texte figé (content/<langue>/<id>.html), jamais modifié après publication.
 	{id: "terms-v1", legal: true, date: "2026-11-26", paths: map[string]string{"fr": "/conditions/version-1", "en": "/en/terms/version-1"}},
 	{id: "privacy-v1", legal: true, date: "2026-11-26", paths: map[string]string{"fr": "/confidentialite/version-1", "en": "/en/privacy/version-1"}},
 	{id: "privacy-v2", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/confidentialite/version-2", "en": "/en/privacy/version-2"}},
+	{id: "privacy-v3", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/confidentialite/version-3", "en": "/en/privacy/version-3"}},
+	{id: "safety-v1", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/securite/version-1", "en": "/en/safety/version-1"}},
 	{id: "deletion", legal: true, paths: map[string]string{"fr": "/suppression-compte", "en": "/en/account-deletion"}},
 	{id: "contact", legal: true, paths: map[string]string{"fr": "/contact", "en": "/en/contact"}},
 	{id: "legal", legal: true, paths: map[string]string{"fr": "/mentions-legales", "en": "/en/legal-notice"}},

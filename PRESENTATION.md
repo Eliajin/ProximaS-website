@@ -2,16 +2,17 @@
 
 Page de présentation honnête de l'application (concept, Mon ciel, envie du moment, signaux, messagerie, sécurité, vie privée, bêta) et pages demandées par la loi et les magasins : mentions légales, confidentialité, conditions, suppression de compte, sécurité, contact et signalement. Français et anglais.
 
-## État (27/11/2026)
+## État (29/11/2026)
 
-- Site en ligne (textes du lot 8). Prêt en local, à déployer : textes du build 3 (statut « En ligne », « Sans lendemain », visites dans Signaux, code à 6 chiffres), archive `confidentialite/version-2`, page « Devenir testeur » (`docs/MISE_EN_LIGNE.md`, « Build 3 »).
+- Site en ligne : textes du lot 8 et du build 3 (statut « En ligne », « Sans lendemain », visites dans Signaux, code à 6 chiffres), page « Devenir testeur ». Prêt en local, à déployer : confidentialité et sécurité pour les packs 1 à 7 et le build 4, archives `confidentialite/version-3` et `securite/version-1` (`docs/MISE_EN_LIGNE.md`, « Packs 1 à 7 du build 3 et build 4 »).
 - Textes légaux : brouillons, non relus par un juriste.
 - Réglages actuels (`site.conf`) : API du lot 5 déployée (suppression demandable par le web), suppression et export dans l'application annoncés, lot 7 et photos privées annoncés, lien du groupe Google des testeurs, application annoncée en français et en anglais.
 - Les textes décrivent le lot 6 de l'API (visites de profil, prénom modifiable, 3 envies, délais des signaux, grille) : déployer le site après elle.
 - Textes du lot « Europe, français et anglais » : publier le site après l'API correspondante (voir `docs/MISE_EN_LIGNE.md`).
 - 27/11 : masquage des photos après des signalements d'âge et retrait de contenus (texte conservé) décrits (API `0c83f24` déployée).
 - Lot 8 (favoris, « vu », saisie en cours, mise à jour, export élargi) : textes publiés (`lot8_serveur_deploye = oui`).
-- Build 3 : `build3_distribue = non` ; à passer à « oui » quand le build 3 est distribué. Lien TestFlight (`lien_testflight`) encore vide.
+- Build 3 proposé aux testeurs sur Android et sur iPhone par lien public TestFlight (`build3_distribue = oui`, `lien_testflight` rempli : page des testeurs avec les étapes iPhone, confidentialité avec « Test sur iPhone »). `build4_distribue = non` jusqu'à sa distribution sur les deux (il fait apparaître les nouveautés sur l'accueil).
+- Projet de conditions version 3 (FR et EN), non publié : `docs/PROJET_CONDITIONS_V3.md`, à faire relire par un juriste.
 - Champs à remplir : `make champs`.
 
 ## Pile

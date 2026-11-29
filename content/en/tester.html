@@ -40,28 +40,38 @@
 <section id="iphone">
   <h2>On iPhone</h2>
   {{- if val "lien_testflight"}}
+  <p>Testing on iPhone goes through TestFlight, Apple's testing app. Do both steps on your iPhone, in this order.</p>
   <ol class="etapes">
     <li class="carte">
       <h3>Step 1: install TestFlight</h3>
-      <p>Install TestFlight, Apple's testing app, from the App Store.</p>
+      <p>Install TestFlight from the App Store.</p>
     </li>
     <li class="carte">
-      <h3>Step 2: accept the invitation</h3>
-      <p>On your iPhone, open the invitation link, then install ProximaS from TestFlight.</p>
+      <h3>Step 2: open the invitation link</h3>
+      <p>On your iPhone, open the link below. In TestFlight, accept the invitation, then install ProximaS.</p>
       <p><a class="btn" href="{{val "lien_testflight"}}" rel="noopener">Test on iPhone (TestFlight)</a></p>
     </li>
   </ol>
+  <h3>What happens next?</h3>
+  <ul>
+    <li>Open the app and create your ProximaS account, which is separate from your Apple account.</li>
+    <li>Updates also go through TestFlight: when a new version is offered, install it from TestFlight, or turn on automatic updates. The same link, opened on your iPhone, takes you back to ProximaS in TestFlight.</li>
+    <li>If TestFlight does not offer to install ProximaS, try again a little later or write to {{mail}}.</li>
+  </ul>
   {{- else}}
-  <p>There is no iPhone sign-up link on this website yet. If you would like to try the app, write to {{mail}}.</p>
+  <p>The iPhone version is not offered to testers yet: there is no sign-up link for the time being. If you have any question, write to {{mail}}.</p>
   {{- end}}
 </section>
 
 <section id="donnees">
-  <h2>What going through Google or Apple involves</h2>
+  <h2>What going through Google{{if val "lien_testflight"}} or Apple{{end}} involves</h2>
   <ul>
-    <li>This website has no form and collects nothing for the test: the links lead to Google or Apple, whose rules apply.</li>
+    <li>This website has no form and collects nothing for the test: the links lead to Google{{if val "lien_testflight"}} or Apple{{end}}, whose rules apply.</li>
     {{- if val "lien_groupe_google"}}
     <li>The publisher administers the Google group: they see the email address and display name of your account, and other members might see them depending on the group's settings. See <a href="{{page "privacy"}}#test">the test group</a> in the privacy policy.</li>
+    {{- end}}
+    {{- if val "lien_testflight"}}
+    <li>When you use the public TestFlight link, your name and Apple email address are not shown to the publisher, but Apple passes on information about your testing, as well as what you send through TestFlight. See <a href="{{page "privacy"}}#testflight">testing on iPhone</a> in the privacy policy.</li>
     {{- end}}
     <li>You can stop at any time by leaving the test. Uninstalling the app does not delete your ProximaS account: see <a href="{{page "deletion"}}">account deletion</a>.</li>
   </ul>

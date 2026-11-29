@@ -239,6 +239,24 @@ L'API du build 3 (`ProximaS`, commit `7decb1a`) affiche dans l'application une i
 
 À faire valider (juriste) : texte de l'accord « Sans lendemain » et base légale (article 9), statut activé par défaut (article 25), information dans l'application sans nouvelle acceptation, groupe de test (base légale, visibilité des membres).
 
+## Packs 1 à 7 du build 3 et build 4 (confidentialité et sécurité, 29/11/2026)
+
+Une seule publication pour les deux lots (la version préparée le 28/11 pour les packs seuls n'a jamais été mise en ligne : pas d'archive pour elle). Les informations affichées par l'application renvoient vers proximas.be : **le site d'abord**, puis l'API, puis l'application.
+
+1. Si la publication a lieu après le 29/11/2026, mettre à jour `date_textes` dans `site.conf`. Côté ProximaS, redater alors l'information `2026-11-astres-messages-position` et l'accord `intimate_role` (`documents.json`) : la date doit rester la même des deux côtés.
+2. `make test`, `make docker`, commit, push, `deploy/build-prod.sh` du site.
+3. Relire `/confidentialite`, `/securite`, `/contact`, `/suppression-compte`, `/devenir-testeur`, `/confidentialite/version-3`, `/securite/version-1` et leurs équivalents anglais ; sur `/`, rien du build 4 ne doit être annoncé, et la bêta est dite « sur Android et sur iPhone ». Sur un iPhone, ouvrir le lien de `/devenir-testeur` : TestFlight doit proposer d'installer ProximaS 0.0.1 (3).
+4. Déployer l'API (`ProximaS`). Au démarrage, les profils situés dans ou près d'un pays signalé sont masqués ; le coup d'œil est retiré. Le back-office doit être actif (photo vérifiée, sorties, comptes de test).
+5. Exclure `data/verification` de toute copie du dossier de données (le site dit les selfies hors des sauvegardes).
+6. Build 3 : distribué sur Android et proposé sur iPhone par TestFlight (`build3_distribue = oui` depuis le 29/11). Quand le build 4 est distribué **sur Android et sur iPhone** : `build4_distribue = oui` (l'accueil annonce alors les nouveautés et « pas encore distribué » disparaît), `date_textes`, `make test`, commit, push, déploiement.
+7. iPhone : `lien_testflight` est rempli depuis le 29/11. Le garder tant que le build annoncé y est réellement proposé (un build TestFlight expire après 90 jours) ; sinon le vider, et le site redit la version iPhone non proposée. Tant qu'il est rempli, le site ne distingue pas les deux systèmes : ne pas annoncer un build distribué sur un seul.
+
+Avant de distribuer le build 4, vérifier que « Qui peut m'aborder » est commité et déployé tel que le site le décrit (confidentialité `#qui-m-aborde`, sécurité `#aborder`, accueil).
+
+Les conditions ne changent pas (date figée au 27/11 dans `site.go`) ; le projet de version 3 (`docs/PROJET_CONDITIONS_V3.md`) n'est pas publié. La date de la liste des pays (28 novembre 2026) est écrite dans `content/*/privacy.html` et `safety.html` : la changer avec la liste.
+
+À faire valider (juriste) : bases légales des nouveaux traitements (articles 6 et 9), position (actif, passif, polyvalent), message direct, non-remise silencieuse, dernière connexion activée par défaut, empreintes d'inscription, comptes de test, information des tiers pour les adresses bloquées (article 14), comparaison manuelle du selfie, protection des pays à risque, sorties (règlement sur les services numériques), conditions d'utilisation à compléter.
+
 ## Lot 7 (photos privées, conditions qui changent)
 
 Les textes sont écrits mais masqués. Dans `site.conf` :

@@ -61,6 +61,7 @@ func variants(t *testing.T) map[string]*Config {
 		"lot 7, photos":      load(t, photos),
 		"lot 8":              load(t, map[string]string{"lot8_serveur_deploye": "oui"}),
 		"build 3 distribué":  load(t, map[string]string{"build3_distribue": "oui"}),
+		"build 4 distribué":  load(t, map[string]string{"build4_distribue": "oui"}),
 	}
 }
 
@@ -409,14 +410,27 @@ func TestTextsFollowConfiguration(t *testing.T) {
 	for _, lang := range languages {
 		check(now, lang, "tester", `href="https://groups.google.com/g/proximas-testeurs"`, true)
 		check(now, lang, "tester", `href="https://play.google.com/apps/testing/com.eliajin.proximas"`, true)
-		check(now, lang, "tester", "testflight.apple.com", false)
+		// iPhone : lien TestFlight public, sur la seule page des testeurs.
+		check(now, lang, "tester", `href="https://testflight.apple.com/join/uDA28CcG"`, true)
+		check(now, lang, "privacy", `id="testflight"`, true)
+		check(off, lang, "privacy", `id="testflight"`, false)
+		check(on, lang, "privacy", `id="testflight"`, true)
+	}
+	// Avec le lien, plus aucune page en vigueur ne dit l'iPhone absent (les archives sont figées).
+	for _, id := range []string{"home", "tester", "privacy", "safety", "contact", "deletion", "legal", "terms"} {
+		for _, gone := range []string{"Android seulement pour l'instant", "iPhone n'est pas encore proposée", "qui n'est pas encore proposée"} {
+			check(now, "fr", id, gone, false)
+		}
+		for _, gone := range []string{"Android only for now", "on Android only for now", "iPhone version is not offered", "which is not offered yet"} {
+			check(now, "en", id, gone, false)
+		}
 	}
 	check(off, "fr", "privacy", "ne sont pas relus automatiquement", true)
 	check(on, "fr", "privacy", "ne sont pas relus automatiquement", false)
 	check(off, "en", "home", "in French only", true)
 	check(on, "en", "home", "in French only", false)
 	// Build 3 : les textes sont toujours là, seule la mention « pas encore distribué » suit l'interrupteur.
-	for _, id := range []string{"privacy", "contact"} {
+	for _, id := range []string{"privacy", "safety", "contact"} {
 		check(off, "fr", id, "pas encore distribué", true)
 		check(off, "en", id, "not yet distributed", true)
 		check(on, "fr", id, "pas encore distribué", false)
@@ -427,6 +441,99 @@ func TestTextsFollowConfiguration(t *testing.T) {
 		check(s, "fr", "privacy", `id="sans-lendemain"`, true)
 		check(s, "en", "privacy", `id="liens-email"`, true)
 	}
+	// iPhone : sans lien TestFlight, rien n'annonce la version iPhone ; une fois un build distribué, le site dit
+	// « Android seulement ». Avec un lien, la note disparaît.
+	androidOnly := build(t, load(t, map[string]string{"build3_distribue": "oui", "lien_testflight": ""}))
+	android4 := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "lien_testflight": ""}))
+	both := build(t, load(t, map[string]string{"build3_distribue": "oui", "lien_testflight": "https://exemple.invalid/tf"}))
+	notYet := build(t, load(t, map[string]string{"build3_distribue": "non", "build4_distribue": "non", "lien_testflight": ""}))
+	for lang, w := range map[string][5]string{
+		"fr": {"et sur iPhone", "iPhone n'est pas encore proposée", "le build 3 de", "le build 4 de", "pas encore proposée"},
+		"en": {"Android and iPhone", "iPhone version is not offered", "build 3 of the app is distributed", "build 4 of the app is distributed", "not offered"},
+	} {
+		for _, s := range []*Site{androidOnly, android4, notYet} {
+			check(s, lang, "home", w[0], false)
+			check(s, lang, "home", w[1], true)
+			check(s, lang, "tester", w[1], true)
+			check(s, lang, "privacy", w[4], true)
+			check(s, lang, "tester", "testflight.apple.com", false)
+			check(s, lang, "privacy", `id="testflight"`, false)
+			check(s, lang, "tester", "Google ou Apple", false)
+			check(s, lang, "tester", "Google or Apple", false)
+		}
+		for _, id := range []string{"privacy", "safety"} {
+			check(androidOnly, lang, id, `id="distribution"`, true)
+			check(androidOnly, lang, id, w[2], true)
+			check(android4, lang, id, w[3], true)
+			check(notYet, lang, id, `id="distribution"`, false)
+			check(both, lang, id, `id="distribution"`, false)
+		}
+		check(both, lang, "home", w[0], true)
+		check(both, lang, "home", w[1], false)
+		check(both, lang, "privacy", w[4], false)
+	}
+	check(androidOnly, "fr", "contact", "sur Android seulement", true)
+	check(androidOnly, "en", "contact", "on Android only", true)
+	check(both, "fr", "contact", "sur Android seulement", false)
+	// « Qui peut m'aborder » : plus de durée à confirmer, et le message direct ne se dit plus refusé par ce réglage.
+	for _, s := range []*Site{off, on} {
+		check(s, "fr", "privacy", "à confirmer</dd>", false)
+		check(s, "fr", "privacy", "reste à confirmer", false)
+		check(s, "en", "privacy", "to be confirmed", false)
+		check(s, "fr", "privacy", "s'appliquent, ainsi que", false)
+		check(s, "fr", "privacy", "même si elle change ou coupe ensuite son réglage", true)
+		check(s, "en", "privacy", "even if they later change or turn off their setting", true)
+		check(s, "fr", "safety", "tant que cet envoi reste sans suite", true)
+		check(s, "en", "safety", "while it remains without follow-up", true)
+	}
+	// Packs 1 à 7 : confidentialité et sécurité décrivent les traitements, quel que soit l'état de distribution.
+	for _, s := range []*Site{off, on} {
+		for _, lang := range languages {
+			for _, anchor := range []string{"informations-profil", "coups-oeil", "choix-visibilite", "photo-verifiee",
+				"messagerie", "sorties", "suivi-signalements", "telephone", "pays-risque", "voyage"} {
+				check(s, lang, "privacy", `id="`+anchor+`"`, true)
+			}
+			for _, anchor := range []string{"charte", "photo-verifiee", "sorties", "pays-risque", "discretion"} {
+				check(s, lang, "safety", `id="`+anchor+`"`, true)
+			}
+		}
+	}
+	// Archives : texte figé, sans les nouveautés, avec un renvoi vers la page actuelle.
+	for lang, current := range map[string][2]string{"fr": {"/confidentialite", "/securite"}, "en": {"/en/privacy", "/en/safety"}} {
+		check(now, lang, "privacy-v3", `id="pays-risque"`, false)
+		check(now, lang, "privacy-v3", `href="`+current[0]+`"`, true)
+		check(now, lang, "safety-v1", `id="pays-risque"`, false)
+		check(now, lang, "safety-v1", `href="`+current[1]+`"`, true)
+		check(now, lang, "privacy", `href="`+current[0]+`/version-3"`, true)
+		check(now, lang, "safety", `href="`+current[1]+`/version-1"`, true)
+	}
+	// Build 4 : confidentialité et sécurité décrivent les traitements, quel que soit l'état de distribution.
+	for _, s := range []*Site{off, on} {
+		for _, lang := range languages {
+			for _, anchor := range []string{"astres", "message-direct", "qui-m-aborde", "position-intime", "essais", "connexion", "ciel-proximite"} {
+				check(s, lang, "privacy", `id="`+anchor+`"`, true)
+			}
+			for _, anchor := range []string{"aborder", "compte"} {
+				check(s, lang, "safety", `id="`+anchor+`"`, true)
+			}
+		}
+	}
+	// Accueil : les nouveautés du build 4 ne sont annoncées qu'une fois le build distribué.
+	build4 := build(t, load(t, map[string]string{"build4_distribue": "oui"}))
+	before := build(t, load(t, map[string]string{"build4_distribue": "non"}))
+	for lang, news := range map[string][]string{
+		"fr": {"Allumer l'astre", "Écrire directement", "Qui peut m'aborder", "au centre", "Masquer mon statut"},
+		"en": {"Light up their star", "Write directly", "Who can approach me", "in the centre", "Hide my status"},
+	} {
+		for _, needle := range news {
+			check(before, lang, "home", needle, false)
+			check(build4, lang, "home", needle, true)
+		}
+	}
+	check(before, "fr", "home", "Un signal, puis une conversation", true)
+	check(before, "en", "home", "A signal, then a conversation", true)
+	// Les conditions gardent la date de leur dernier changement.
+	check(now, "fr", "terms", `datetime="2026-11-27"`, true)
 	// L'outil de test « Voir tout le monde » n'est jamais mentionné.
 	for _, s := range []*Site{off, on} {
 		for _, id := range allIDs() {
@@ -439,6 +546,36 @@ func TestTextsFollowConfiguration(t *testing.T) {
 		check(off, "en", id, "temporarily hidden", false)
 		check(on, "fr", id, "masquées temporairement", true)
 		check(on, "en", id, "temporarily hidden", true)
+	}
+}
+
+// Le « signal » n'est plus que l'ancien nom : les pages courantes ne l'emploient qu'entre guillemets, ou dans l'ancien
+// nom d'un réglage. L'accueil suit le réglage build4_distribue ; les conditions et les archives restent telles quelles.
+func TestSignalIsOnlyTheFormerName(t *testing.T) {
+	old := map[string]struct {
+		allowed *strings.Replacer
+		word    *regexp.Regexp
+	}{
+		"fr": {strings.NewReplacer("« signal »", "", "« signaux »", "", "« Signaux »", "", "« Visible seulement après mon signal »", "",
+			"« Seuls les profils vérifiés peuvent m'envoyer un signal »", ""), regexp.MustCompile(`(?i)signa(l|ux)([^\p{L}]|$)`)},
+		"en": {strings.NewReplacer("“signal”", "", "“signals”", "", "“Signals”", "", "“Visible only after my signal”", "",
+			"“Only verified profiles can send me a signal”", ""), regexp.MustCompile(`(?i)signals?([^\p{L}]|$)`)},
+	}
+	for _, state := range []string{"non", "oui"} {
+		s := build(t, load(t, map[string]string{"build4_distribue": state}))
+		ids := []string{"privacy", "safety", "contact", "deletion"}
+		if state == "oui" {
+			ids = append(ids, "home")
+		}
+		for lang, o := range old {
+			for _, id := range ids {
+				text := o.allowed.Replace(html.UnescapeString(stripRe.ReplaceAllString(mainOf(t, htmlOf(t, s, lang, id)), " ")))
+				if at := o.word.FindStringIndex(text); at != nil {
+					t.Errorf("[build 4 %s] %s/%s : ancien nom « signal » : …%s…", state, lang, id,
+						strings.ToValidUTF8(text[max(0, at[0]-60):min(len(text), at[1]+40)], ""))
+				}
+			}
+		}
 	}
 }
 

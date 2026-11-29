@@ -11,10 +11,11 @@
 <section id="aide">
   <h2>1. Aide et questions</h2>
   <p>Problème de connexion, question sur l'application, participation à la bêta : écris-nous. N'envoie jamais ton mot de passe ni un code reçu par e-mail.</p>
+  <p><strong>Connexion bloquée ?</strong> Après 3 mots de passe différents erronés, elle l'est pendant 15 minutes. Attends, ou choisis un nouveau mot de passe avec « Mot de passe oublié ». <a href="{{page "privacy"}}#connexion">Détails sur la connexion</a>.</p>
   <p><strong>Code de confirmation non reçu ?</strong> Regarde les courriers indésirables, puis touche « Renvoyer le code » dans l'application (« Renvoyer l'e-mail » à partir du build 3) : au plus une fois par minute et 5 fois par 24 heures pour une même adresse. Après un renvoi, les anciens codes ne fonctionnent plus.</p>
   <p><strong>Combien de temps les codes sont-ils valables ?</strong> L'e-mail contient un bouton, un code à 6 chiffres et un code long.</p>
   <ul>
-    <li><strong>Code à 6 chiffres</strong>, à taper dans l'application à partir du build 3{{if not (on "build3_distribue")}} (pas encore distribué){{end}} : 15 minutes, et il cesse de fonctionner après 5 essais ratés.</li>
+    <li><strong>Code à 6 chiffres</strong>, à taper dans l'application à partir du build 3{{if not (on "build3_distribue")}} (pas encore distribué){{else if not (val "lien_testflight")}} (sur Android seulement pour l'instant){{end}} : 15 minutes, et il cesse de fonctionner après 5 essais ratés.</li>
     <li><strong>Code long</strong>, en bas de l'e-mail, à coller dans les versions antérieures au build 3 : 24 heures pour confirmer ton adresse, 1 heure pour un nouveau mot de passe.</li>
     <li><strong>Bouton de l'e-mail</strong>, qui ouvre une page web : 24 heures pour confirmer ton adresse, 1 heure pour un nouveau mot de passe.</li>
   </ul>
@@ -23,7 +24,7 @@
 
 <section id="signaler">
   <h2>2. Signaler un contenu ou un comportement</h2>
-  <p><strong>Dans l'application</strong>, c'est le plus rapide : ouvre le profil, la conversation ou le signal, puis choisis « Signaler ».</p>
+  <p><strong>Dans l'application</strong>, c'est le plus rapide : ouvre le profil, la conversation ou l'astre reçu (« signal » avant le build 4), puis choisis « Signaler ».</p>
   <p><strong>Sans compte ou sans l'application</strong>, toute personne peut signaler un contenu qu'elle estime illégal (article 16 du règlement sur les services numériques). Envoie à {{mail}} :</p>
   <ul>
     <li>une explication précise de ce qui est illégal selon toi, et pourquoi ;</li>

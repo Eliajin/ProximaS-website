@@ -28,7 +28,7 @@
     <a class="btn" href="mailto:{{val "contact_email"}}?subject={{"ProximaS beta"}}">Ask to take part</a>
   </div>
   {{- end}}
-  <p class="note">The app is being tested (beta) on Android and iPhone.{{if not (on "app_en_anglais")}} For now the app itself is in French only.{{else}} It is available in French and English.{{end}} It is for people aged 18 and over.</p>
+  <p class="note">The app is being tested (beta) on Android{{if val "lien_testflight"}} and iPhone{{else}}; the iPhone version is not offered yet{{end}}.{{if not (on "app_en_anglais")}} For now the app itself is in French only.{{else}} The app is available in French and English.{{end}} It is for people aged 18 and over.</p>
 </section>
 
 <section id="ciel">
@@ -36,7 +36,11 @@
   <div class="grille">
     <div class="carte">
       <h3>Your sky of stars</h3>
+      {{- if on "build4_distribue"}}
+      <p>Compatible people appear as stars: 50 at most, grouped in constellations of 10, the closest in the centre based only on the distance band shown. Where a star sits shows neither a direction nor an exact distance; people who hide their distance are placed at random.</p>
+      {{- else}}
       <p>Compatible people appear as stars: 50 at most, grouped in constellations of 10, from the nearest to the farthest. Where a star sits on screen is decorative: it shows neither a direction nor an exact distance.</p>
+      {{- end}}
     </div>
     <div class="carte">
       <h3>Compatible both ways</h3>
@@ -58,12 +62,33 @@
     </div>
     <figure class="maquette">
       <img src="{{asset "img/maquette-envie.png"}}" width="600" height="1298" loading="lazy" alt="Mood screen mock-up, in French: choosing an activity and a time, then a button to light up your star.">
-      <figcaption>Design mock-up of the mood screen (in French), made before several choices were possible.</figcaption>
+      <figcaption>Design mock-up of the mood screen (in French), made before several choices were possible{{if on "build4_distribue"}} and before its button got its current name{{end}}.</figcaption>
     </figure>
   </div>
 </section>
 
 <section id="signaux">
+  {{- if on "build4_distribue"}}
+  <h2>Light up a star, or write directly</h2>
+  <div class="grille">
+    <div class="carte">
+      <h3>Start from a detail</h3>
+      <p>“Light up their star” means replying to one precise item on a profile: a question, a photo or a mood. 240 characters at most, 5 stars a day (reset at midnight, your local time). What you send is highlighted for the person until they have seen your profile or marked it as seen; you are not told.</p>
+    </div>
+    <div class="carte">
+      <h3>Reply or pass</h3>
+      <p>After a lit star, a conversation only opens if the other person replies, or lights up yours. Passing does not notify anyone. A star with no reply expires after 14 days and you must wait 30 days after sending it before lighting up the same person's star again. After a passed star, this is possible after 24 hours: the sender can then guess that the earlier one had been passed.</p>
+    </div>
+    <div class="carte">
+      <h3>Write directly</h3>
+      <p>From a profile, you can also write without prior agreement, to 5 new people a day at most. Until there is a reply: 3 messages at most, with no photo and no meeting suggestion. Depending on the settings of the person contacted, a message may not be delivered to them, without you being told.</p>
+    </div>
+    <div class="carte">
+      <h3>Chat, then meet</h3>
+      <p>Text messaging{{if on "photos_privees"}}, private photos and albums (not checked beforehand; screenshots blocked on Android only){{end}} and a way to suggest a time to meet (activity, date, hour), without sharing a location. Notifications are optional and only say “You have something new”.</p>
+    </div>
+  </div>
+  {{- else}}
   <h2>A signal, then a conversation</h2>
   <div class="grille">
     <div class="carte">
@@ -79,19 +104,23 @@
       <p>Text messaging{{if on "photos_privees"}}, private photos and albums (not checked beforehand; screenshots blocked on Android only){{end}} and a way to suggest a time to meet (activity, date, hour), without sharing a location. Notifications are optional and only say “You have something new”.</p>
     </div>
   </div>
+  {{- end}}
 </section>
 
 <section id="securite">
   <h2>People's safety</h2>
   <ul>
     <li>You can block someone at any time: you no longer see each other, and they are not told.</li>
-    <li>You can report a profile, a photo, a signal or a conversation.</li>
+    <li>You can report a profile, a photo, {{if on "build4_distribue"}}a lit star{{else}}a signal{{end}} or a conversation.</li>
+    {{- if on "build4_distribue"}}
+    <li>“Who can approach me”: if you wish, you can set an age range for people who light up your star or write to you first.</li>
+    {{- end}}
     {{- if on "photos_privees"}}
     <li>Profile photos are checked before they become visible, private photos are not. Reports are reviewed by a person; our target is to handle them within 24 hours.</li>
     {{- else}}
     <li>Photos are checked before they become visible, and reports are reviewed by a person. Our target is to handle them within 24 hours.</li>
     {{- end}}
-    <li>Photos in swimwear or bare-chested are allowed, including on profiles, provided that female breasts are covered: bare female breasts are nudity. Nudity and sexually explicit content are <a href="{{page "terms"}}#sexuel">forbidden everywhere</a>: profiles, {{if on "photos_privees"}}public and private photos, albums{{else}}photos{{end}}, messages and signals, even between adults and even on request.{{if on "photos_privees"}} As private photos are not checked before they are sent, the rule is enforced there following a report.{{end}}</li>
+    <li>Photos in swimwear or bare-chested are allowed, including on profiles, provided that female breasts are covered: bare female breasts are nudity. Nudity and sexually explicit content are <a href="{{page "terms"}}#sexuel">forbidden everywhere</a>: profiles, {{if on "photos_privees"}}public and private photos, albums{{else}}photos{{end}}, messages and {{if on "build4_distribue"}}lit stars{{else}}signals{{end}}, even between adults and even on request.{{if on "photos_privees"}} As private photos are not checked before they are sent, the rule is enforced there following a report.{{end}}</li>
     <li>Moderation decisions come with reasons and can be challenged.</li>
     <li>The service is forbidden to anyone under 18. During the beta, age is calculated from the date of birth you declare: no external check is in place yet.</li>
   </ul>
@@ -105,7 +134,10 @@
     <li>Others never receive your location: only an approximate distance band, never an exact distance.</li>
     <li>While the publisher keeps the “no limit” option open, compatible people who do not limit the distance can see your profile even if they are far away, whatever your own limit. The publisher may restore a maximum limit of 100 km later.</li>
     <li>You can hide your distance: it then appears neither in the sky, nor on your profile, nor in your conversations. You can still appear, in a randomly chosen spot, to compatible people: if they limit the distance, only when you are less than 25 km from them; otherwise, whatever the distance.</li>
-    <li>You can switch to invisible mode: your profile disappears from other people's sky and grid, and your conversations remain, with no distance. People you have a conversation with, or you sent a signal that is still pending and has not expired, can still open your profile and see your profile photos.</li>
+    <li>You can switch to invisible mode: your profile disappears from other people's sky and grid, and your conversations remain, with no distance. People you have an open conversation with{{if on "build4_distribue"}} (a direct message received without a reply does not count), or whose star you lit, still pending and not expired{{else}}, or you sent a signal that is still pending and has not expired{{end}}, can still open your profile and see your profile photos.</li>
+    {{- if on "build4_distribue"}}
+    <li>People who can see your profile see “Online” or roughly how long ago you were active, never the time. “Hide my status” hides both.</li>
+    {{- end}}
     <li>Your sexual orientation appears on your profile page only if you turn on “Show my orientation”; otherwise it is hidden and is not stored.</li>
     <li>Location data embedded in your photos (EXIF) is removed.</li>
     <li>When you open someone's profile, they can see it under “Viewed your profile”: only the latest visit is kept, for 30 days, with no notification. With “Visit discreetly” or invisible mode, your visits are not recorded, and you do not see who viewed your profile.</li>

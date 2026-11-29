@@ -11,10 +11,11 @@
 <section id="aide">
   <h2>1. Help and questions</h2>
   <p>Sign-in problems, questions about the app, joining the beta: write to us. Never send your password or a code received by email.</p>
+  <p><strong>Login blocked?</strong> After 3 different wrong passwords, it is blocked for 15 minutes. Wait, or choose a new password with “Forgot password”. <a href="{{page "privacy"}}#connexion">Details about logging in</a>.</p>
   <p><strong>No confirmation code?</strong> Check your spam folder, then tap “Send the code again” in the app (“Send the email again” from build 3): at most once a minute and 5 times per 24 hours for the same address. After a new send, older codes stop working.</p>
   <p><strong>How long are the codes valid?</strong> The email contains a button, a 6-digit code and a long code.</p>
   <ul>
-    <li><strong>6-digit code</strong>, to type in the app from build 3{{if not (on "build3_distribue")}} (not yet distributed){{end}}: 15 minutes, and it stops working after 5 failed attempts.</li>
+    <li><strong>6-digit code</strong>, to type in the app from build 3{{if not (on "build3_distribue")}} (not yet distributed){{else if not (val "lien_testflight")}} (on Android only for now){{end}}: 15 minutes, and it stops working after 5 failed attempts.</li>
     <li><strong>Long code</strong>, at the bottom of the email, to paste into versions earlier than build 3: 24 hours to confirm your address, 1 hour for a new password.</li>
     <li><strong>Button in the email</strong>, which opens a web page: 24 hours to confirm your address, 1 hour for a new password.</li>
   </ul>
@@ -23,7 +24,7 @@
 
 <section id="signaler">
   <h2>2. Reporting content or behaviour</h2>
-  <p><strong>In the app</strong> is fastest: open the profile, conversation or signal, then choose “Report”.</p>
+  <p><strong>In the app</strong> is fastest: open the profile, conversation or lit star you received (“signal” before build 4), then choose “Report”.</p>
   <p><strong>Without an account or the app</strong>, anyone can report content they consider illegal (Article 16 of the Digital Services Act). Send to {{mail}}:</p>
   <ul>
     <li>a precise explanation of what you consider illegal, and why;</li>

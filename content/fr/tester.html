@@ -40,28 +40,38 @@
 <section id="iphone">
   <h2>Sur iPhone</h2>
   {{- if val "lien_testflight"}}
+  <p>Le test sur iPhone passe par TestFlight, l'application de test d'Apple. Fais les deux étapes sur ton iPhone, dans cet ordre.</p>
   <ol class="etapes">
     <li class="carte">
       <h3>Étape 1 : installer TestFlight</h3>
-      <p>Installe TestFlight, l'application de test d'Apple, depuis l'App Store.</p>
+      <p>Installe TestFlight depuis l'App Store.</p>
     </li>
     <li class="carte">
-      <h3>Étape 2 : accepter l'invitation</h3>
-      <p>Sur ton iPhone, ouvre le lien d'invitation, puis installe ProximaS depuis TestFlight.</p>
+      <h3>Étape 2 : ouvrir le lien d'invitation</h3>
+      <p>Sur ton iPhone, ouvre le lien ci-dessous. Dans TestFlight, accepte l'invitation, puis installe ProximaS.</p>
       <p><a class="btn" href="{{val "lien_testflight"}}" rel="noopener">Tester sur iPhone (TestFlight)</a></p>
     </li>
   </ol>
+  <h3>Et après ?</h3>
+  <ul>
+    <li>Ouvre l'application et crée ton compte ProximaS, distinct de ton compte Apple.</li>
+    <li>Les mises à jour passent aussi par TestFlight : quand une nouvelle version est proposée, installe-la depuis TestFlight, ou active les mises à jour automatiques. Le même lien, ouvert sur ton iPhone, te ramène à ProximaS dans TestFlight.</li>
+    <li>Si TestFlight ne propose pas d'installer ProximaS, réessaie un peu plus tard ou écris à {{mail}}.</li>
+  </ul>
   {{- else}}
-  <p>Il n'y a pas encore de lien d'inscription pour iPhone sur ce site. Si tu veux essayer, écris à {{mail}}.</p>
+  <p>La version iPhone n'est pas encore proposée aux testeurs : il n'y a pas de lien d'inscription pour le moment. Pour toute question, écris à {{mail}}.</p>
   {{- end}}
 </section>
 
 <section id="donnees">
-  <h2>Ce que le passage par Google ou Apple implique</h2>
+  <h2>Ce que le passage par Google{{if val "lien_testflight"}} ou Apple{{end}} implique</h2>
   <ul>
-    <li>Ce site n'a ni formulaire ni collecte pour le test : les liens mènent chez Google ou Apple, dont les règles s'appliquent.</li>
+    <li>Ce site n'a ni formulaire ni collecte pour le test : les liens mènent chez Google{{if val "lien_testflight"}} ou Apple{{end}}, dont les règles s'appliquent.</li>
     {{- if val "lien_groupe_google"}}
     <li>L'éditeur administre le groupe Google : il voit l'adresse e-mail et le nom affiché de ton compte, et d'autres membres pourraient les voir selon les réglages du groupe. Voir <a href="{{page "privacy"}}#test">le groupe de test</a> dans la politique de confidentialité.</li>
+    {{- end}}
+    {{- if val "lien_testflight"}}
+    <li>Quand tu passes par le lien public TestFlight, ton nom et ton adresse e-mail Apple ne sont pas montrés à l'éditeur, mais Apple lui transmet des informations sur ton test, ainsi que ce que tu lui envoies par TestFlight. Voir <a href="{{page "privacy"}}#testflight">le test sur iPhone</a> dans la politique de confidentialité.</li>
     {{- end}}
     <li>Tu peux arrêter à tout moment en quittant le test. Désinstaller l'application ne supprime pas ton compte ProximaS : voir <a href="{{page "deletion"}}">la suppression du compte</a>.</li>
   </ul>
