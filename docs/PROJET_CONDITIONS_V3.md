@@ -1,6 +1,6 @@
 # PROJET de conditions d'utilisation de ProximaS, version 3 (non publié)
 
-Document de travail du 29/11/2026, à faire relire par un juriste. **Rien de ce document n'est en ligne ni en vigueur.** Il n'est ni servi par le site ni inclus dans l'image du site, et la version des conditions acceptée dans l'application n'a pas changé.
+Document de travail du 29/11/2026, complété le 01/12/2026 (connexion avec Google ou Apple), à faire relire par un juriste. **Rien de ce document n'est en ligne ni en vigueur.** Il n'est ni servi par le site ni inclus dans l'image du site, et la version des conditions acceptée dans l'application n'a pas changé.
 
 Sommaire :
 
@@ -14,9 +14,10 @@ Sommaire :
 
 - **ProximaS** est une application de rencontres de proximité réservée aux adultes, éditée par une personne seule établie en Belgique. Elle est en bêta (test), gratuite, sans achat ni publicité à ce jour. Un lancement en Europe est visé.
 - **Version en vigueur** : version datée du 27/11/2026, publiée sur https://proximas.be/conditions (français) et https://proximas.be/en/terms (anglais). Dans l'application, l'accord enregistré porte sur la « version 2 » (26/11/2026) des conditions et de la politique de confidentialité ; la page a changé depuis sans nouvelle acceptation.
-- **Pourquoi une version 3** : depuis, l'application a reçu de nouvelles fonctions (builds 3 et 4). La version en vigueur parle encore de « signal » (devenu « Allumer l'astre »), décrit un ordre des profils qui a changé et ne dit rien du message direct, des nouveaux réglages de visibilité, de la photo vérifiée, des pays à risque, du mode voyage, des sorties, du blocage de la connexion, de la charte ni du fait qu'un envoi peut ne pas être remis.
-- **État des fonctions au 29/11/2026** : le build 3 est distribué aux testeurs sur Android et proposé sur iPhone par TestFlight. Le build 4 (dont le message direct et « Qui peut m'aborder ») n'est pas encore distribué. Ce projet décrit l'application avec le build 4 et le serveur correspondant : **à ne publier que lorsqu'ils sont en service**, sinon retirer ce qui ne l'est pas.
+- **Pourquoi une version 3** : depuis, l'application a reçu de nouvelles fonctions (builds 3 et 4). La version en vigueur parle encore de « signal » (devenu « Allumer l'astre »), décrit un ordre des profils qui a changé et ne dit rien du message direct, des nouveaux réglages de visibilité, de la photo vérifiée, des pays à risque, du mode voyage, des sorties, du blocage de la connexion, de la charte ni du fait qu'un envoi peut ne pas être remis. La connexion facultative avec Google ou Apple (build 4) n'y figure pas non plus.
+- **État des fonctions au 29/11/2026** : le build 3 est distribué aux testeurs sur Android et proposé sur iPhone par TestFlight. Le build 4 (dont le message direct et « Qui peut m'aborder ») n'est pas encore distribué. Ce projet décrit l'application avec le build 4 et le serveur correspondant : **à ne publier que lorsqu'ils sont en service**, sinon retirer ce qui ne l'est pas. Au 01/12/2026, la connexion avec Google ou Apple est écrite (code commité) mais ni déployée ni ouverte : elle demande des réglages chez Google, chez Apple et sur le serveur, et chaque fournisseur s'ouvre séparément.
 - **Source des faits** : le code et la spécification de l'application, ainsi que la politique de confidentialité et la page sécurité de proximas.be. Les textes proposés dans les documents de conformité du projet (photo vérifiée, sorties, pays à risque) sont repris et complétés.
+- **Conditions en vigueur et connexion avec Google ou Apple** : l'article 4 dit « Choisis un mot de passe d'au moins 12 caractères, garde-le pour toi », alors qu'un compte créé avec Google ou Apple n'a pas de mot de passe ; l'article 3 ne parle que de l'empreinte de l'adresse e-mail, alors que celle du compte Google ou Apple lié est aussi gardée (la politique de confidentialité le dit). Les conditions en vigueur n'ont pas été modifiées : question 21.
 - **Ce que ce projet ne fait pas** : il n'affirme aucune base légale et ne tranche aucune question de droit (voir partie C). Les articles marqués « inchangé » sont recopiés de la version en vigueur ; ils n'ont jamais été relus par un juriste non plus.
 - **Repères** : les mots entre crochets en majuscules sont à compléter avant publication. La numérotation des 17 articles ne change pas (des pages et l'application renvoient vers certains d'entre eux) ; les nouveautés sont des sous-parties.
 
@@ -28,8 +29,8 @@ Sommaire :
 | 2. Le service | Découverte, envies, « signaux », messagerie, proposition de moment ; visites de profil | Liste à jour (Allumer l'astre, message direct, informations facultatives, réglages, photo vérifiée, voyage, sorties) ; ancien nom « signal » signalé ; visites complétées ; profils de test | Les fonctions ont changé ; des profils fictifs peuvent être montrés aux testeurs |
 | 2, sous-partie « Photo vérifiée » | Absent | Fonctionnement, règles pour le selfie, portée du badge, retrait et contestation | Nouvelle fonction (build 3) ; le badge ne doit pas être pris pour une vérification d'identité ou d'âge |
 | 2, sous-partie « Sorties » | Absent | Annonces proposées par des membres, règles, relecture, limites, retrait ; ni organisées ni garanties | Nouvelle fonction (build 3) : contenus de membres publiés et modérés |
-| 3. Réservé aux adultes | Âge de 18 ans, compte unique | Inchangé | |
-| 4. Ton compte | Mot de passe, trois accords séparés, rectification | Ajout : blocage de la connexion et e-mail d'avertissement ; accords facultatifs « Sans lendemain » et « Position » | Mesure automatique sur le compte ; nouveaux accords |
+| 3. Réservé aux adultes | Âge de 18 ans, compte unique, empreinte de l'adresse e-mail | Mêmes règles quel que soit le moyen d'inscription ; empreinte du compte Google ou Apple lié aussi ; recréation interdite par tout moyen | Création de compte avec Google ou Apple (build 4) |
+| 4. Ton compte | Mot de passe, trois accords séparés, rectification | Mot de passe ou, quand l'application le propose, Google ou Apple (sous-partie : ajout, retrait, retrait automatique, services de tiers) ; blocage de la connexion par mot de passe et e-mail d'avertissement ; accords facultatifs « Sans lendemain » et « Position » | Nouveaux moyens de connexion ; mesure automatique sur le compte ; nouveaux accords |
 | 5. Règles | Liste d'interdits, nudité, enfants | Ajout des règles de la charte (compte tenu à plusieurs ou prêté, se présenter faussement, mégenrage et haine, fétichisation, apparence) ; « signaux » devient « astres allumés » ; présentation, note privée et sorties citées | La charte est affichée dans l'application et annonce que les conditions font foi : les règles sanctionnables doivent y figurer |
 | 6. Tes contenus | | Inchangé | |
 | 7. Ton ciel | 5 constellations, ordre mélangé chaque jour ; peu de filtres | Ordre selon la tranche de distance affichée (les plus proches d'abord), hasard dans une même tranche ; liste complète des filtres ; exclusions à jour ; mode voyage | L'ordre décrit n'est plus exact ; filtres et exclusions ajoutés |
@@ -81,6 +82,13 @@ Aucune réponse n'est supposée. Merci de corriger le texte en conséquence.
 17. « Position » (actif·ve, passif·ve, polyvalent·e) et « Sans lendemain » : faut-il des clauses propres, au regard de l'article 9 du RGPD, de l'interdiction du contenu sexuellement explicite et des règles des magasins d'applications ?
 18. Profils de test montrés aux seuls testeurs : la phrase de l'article 2 suffit-elle ?
 19. Blocage de la connexion après des mots de passe erronés : faut-il une clause, ou la sortir des conditions ?
+
+**Connexion avec Google ou Apple (articles 3 et 4)**
+
+21. La version en vigueur peut-elle rester telle quelle quand la connexion s'ouvre (information `2026-11-connexion-google-apple` dans l'application et politique de confidentialité à jour), ou faut-il d'abord publier une version 3, au moins pour l'article 4 (« Choisis un mot de passe ») et l'article 3 (empreinte du compte Google ou Apple) ?
+22. Création d'un compte avec Google ou Apple : l'accord aux conditions (case non cochée, comme à l'inscription par e-mail) suffit-il ? Faut-il annoncer, avant que le bouton soit touché, que le fournisseur apprend l'usage d'une application de rencontres (RGPD art. 9 et 13) ?
+23. Retrait automatique des connexions après le remplacement d'un mot de passe ou un changement d'adresse, absence de rattachement automatique à un compte existant, disponibilité non garantie des services de Google et d'Apple : ces clauses sont-elles valables envers des consommateurs ?
+24. Empreinte du compte Google ou Apple d'une personne bannie, ou effacée pendant une vérification de l'âge (365 jours) : la base légale, la mention dans les conditions et la voie de contestation suffisent-elles ?
 
 **Ensemble**
 
@@ -139,22 +147,32 @@ Le lancement est prévu en Europe. Le service est destiné aux personnes résida
 
 ### 3. Réservé aux adultes
 
-*(inchangé)*
+*(modifié)*
 
 - Tu dois avoir **au moins 18 ans**. Aucun accès n'est permis aux mineurs.
-- L'âge est calculé à partir de ta date de naissance ; à l'inscription, à la date du jour dans le fuseau horaire de ton téléphone, sans jamais être plus favorable qu'à l'heure de Bruxelles. Pendant la bêta, cette date est déclarée, sans vérification externe ; une vérification de l'âge sera mise en place avant le lancement public. En cas de doute, un compte peut être suspendu, sans échéance, dans l'attente d'une vérification de l'âge. S'il est supprimé pendant cette attente, une empreinte de son adresse e-mail est gardée un temps limité et empêche de se réinscrire avec elle (voir la politique de confidentialité (https://proximas.be/confidentialite#durees)).
+- L'âge est calculé à partir de ta date de naissance ; à l'inscription, à la date du jour dans le fuseau horaire de ton téléphone, sans jamais être plus favorable qu'à l'heure de Bruxelles. Pendant la bêta, cette date est déclarée, sans vérification externe ; une vérification de l'âge sera mise en place avant le lancement public. En cas de doute, un compte peut être suspendu, sans échéance, dans l'attente d'une vérification de l'âge. S'il est supprimé pendant cette attente, une empreinte de son adresse e-mail et, le cas échéant, du compte Google ou Apple lié est gardée un temps limité et empêche de se réinscrire avec eux (voir la politique de confidentialité (https://proximas.be/confidentialite#durees)).
 - Un seul compte par personne, avec des informations exactes et à ton nom. Tu ne crées pas de compte pour quelqu'un d'autre.
-- Après un bannissement, il est interdit de recréer un compte.
+- Ces règles valent quel que soit le moyen d'inscription, y compris avec Google ou Apple : la date de naissance t'est demandée de la même façon.
+- Après un bannissement, il est interdit de recréer un compte, par quelque moyen que ce soit.
 
 ### 4. Ton compte
 
 *(modifié)*
 
-Choisis un mot de passe d'au moins 12 caractères, garde-le pour toi et préviens-nous si tu penses que quelqu'un d'autre utilise ton compte. L'acceptation de ces conditions, le traitement de ton genre et de tes préférences et l'utilisation de ta position sont demandés séparément, sans case cochée d'avance. L'envie « Sans lendemain » et la « Position » (actif·ve, passif·ve, polyvalent·e) demandent chacune un accord de plus, facultatif, que tu peux retirer à tout moment.
+Tu crées ton compte avec une adresse e-mail et un mot de passe ou, quand l'application le propose, avec Google ou Apple. Pour un mot de passe, choisis-en un d'au moins 12 caractères et garde-le pour toi ; protège de même le compte Google ou Apple avec lequel tu te connectes. Préviens-nous si tu penses que quelqu'un d'autre utilise ton compte. L'acceptation de ces conditions, le traitement de ton genre et de tes préférences et l'utilisation de ta position sont demandés séparément, sans case cochée d'avance. L'envie « Sans lendemain » et la « Position » (actif·ve, passif·ve, polyvalent·e) demandent chacune un accord de plus, facultatif, que tu peux retirer à tout moment.
 
-Pour protéger les comptes, la connexion est **bloquée 15 minutes** après 3 mots de passe différents erronés en 15 minutes. Si l'adresse du compte est confirmée, un e-mail t'en avertit, au plus un par 24 heures. Choisir un nouveau mot de passe, par exemple avec « Mot de passe oublié », lève le blocage.
+Pour protéger les comptes, la connexion par mot de passe est **bloquée 15 minutes** après 3 mots de passe différents erronés en 15 minutes. Si l'adresse du compte est confirmée, un e-mail t'en avertit, au plus un par 24 heures. Choisir un nouveau mot de passe, par exemple avec « Mot de passe oublié », lève le blocage.
 
 Tu peux changer ton prénom dans l'application ; il doit rester exact. Pour faire corriger ton adresse e-mail ou ta date de naissance, ou ton prénom si tu ne peux pas le changer toi-même, écris-nous : voir « Corriger ton prénom, ton adresse e-mail ou ta date de naissance » dans la politique de confidentialité.
+
+#### Connexion avec Google ou Apple
+
+- Elle est **facultative**, demande une version récente de l'application et n'est proposée que sur les téléphones et pour les fournisseurs ouverts. Sur iPhone, Google n'est proposé que si Apple l'est aussi.
+- La création d'un compte demande les mêmes informations et les mêmes accords qu'avec une adresse e-mail. Aucun compte existant n'est rattaché automatiquement.
+- Tu ajoutes ou retires Google ou Apple dans Profil, « Connexion et mot de passe », après avoir confirmé que c'est bien toi. Ton seul moyen de connexion ne se retire pas, et un compte suspendu ou banni ne peut ni en ajouter ni en retirer.
+- Remplacer ton mot de passe avec « Mot de passe oublié » retire ces connexions (sauf pour un compte suspendu ou banni) ; un changement de l'adresse e-mail de ton compte les retire aussi.
+- Google et Apple sont des services de tiers, soumis à leurs propres conditions ; leur disponibilité n'est pas garantie. Si tu ne peux plus entrer par eux, « Mot de passe oublié » permet de choisir un mot de passe, tant que tu reçois les e-mails à l'adresse de ton compte (avec une adresse masquée par Apple : tant que son relais fonctionne).
+- Ce qui est reçu et gardé est décrit dans la politique de confidentialité (https://proximas.be/confidentialite#connexion-externe).
 
 ### 5. Règles de la communauté
 
@@ -305,7 +323,7 @@ Selon la gravité, nous pouvons : refuser ou retirer un contenu (photo, message,
 - Un compte dont un signalement d'âge a été classé contre une personne ne compte plus contre elle pour ce même motif dans ces deux mesures, tant que le dossier est conservé.
 - Dans un pays à risque, le profil est masqué (article 7) : c'est une protection, pas une sanction.
 - Une sortie signalée par 2 comptes inscrits depuis au moins 7 jours n'est plus montrée jusqu'à la décision ; les coordonnées repérées dans une annonce la font refuser à l'envoi.
-- La connexion est bloquée un temps après des mots de passe erronés (article 4) ; des limites automatiques s'appliquent aux envois et aux requêtes, et les déplacements impossibles sont ignorés.
+- La connexion par mot de passe est bloquée un temps après des mots de passe erronés (article 4) ; des limites automatiques s'appliquent aux envois et aux requêtes, et les déplacements impossibles sont ignorés.
 - Les signalements d'un compte dont plusieurs signalements récents ont été classés sont traités avec une priorité moindre, sauf s'ils concernent un possible mineur.
 
 En cas de soupçon de minorité, un compte peut aussi être suspendu sans échéance par la modération. Tant que l'âge d'un compte est à vérifier, la modération ne voit aucune de ses images et aucune de ses photos en attente ne peut être validée. Le texte d'un message, d'un astre ou d'une réponse de profil retiré est conservé avec le dossier. Un message supprimé par son auteur est conservé 30 jours, ou plus longtemps tant qu'un dossier, une contestation ou une preuve le demande ; la modération ne le lit qu'au travers d'un signalement. Voir la politique de confidentialité.
@@ -428,22 +446,32 @@ The launch is planned in Europe. The service is intended for people living in th
 
 ### 3. Adults only
 
-*(unchanged)*
+*(changed)*
 
 - You must be **at least 18 years old**. No access is allowed to minors.
-- Age is calculated from your date of birth; at sign-up, at today's date in your phone's time zone, never more favourably than in Brussels time. During the beta, this date is declared, with no external check; age verification will be set up before the public launch. In case of doubt, an account may be suspended, with no end date, pending an age check. If it is deleted while the check is pending, a fingerprint of its email address is kept for a limited time and prevents signing up with it again (see the privacy policy (https://proximas.be/en/privacy#durees)).
+- Age is calculated from your date of birth; at sign-up, at today's date in your phone's time zone, never more favourably than in Brussels time. During the beta, this date is declared, with no external check; age verification will be set up before the public launch. In case of doubt, an account may be suspended, with no end date, pending an age check. If it is deleted while the check is pending, a fingerprint of its email address and, where applicable, of the linked Google or Apple account is kept for a limited time and prevents signing up with them again (see the privacy policy (https://proximas.be/en/privacy#durees)).
 - One account per person, with accurate information about yourself. Do not create an account for someone else.
-- After a ban, creating a new account is forbidden.
+- These rules apply however you sign up, including with Google or Apple: you are asked for your date of birth in the same way.
+- After a ban, creating a new account by any means is forbidden.
 
 ### 4. Your account
 
 *(changed)*
 
-Choose a password of at least 12 characters, keep it to yourself and tell us if you think someone else is using your account. Accepting these terms, processing your gender and preferences and using your location are each requested separately, with no pre-ticked box. “Something casual” plans and the “Position” (active, passive, versatile) each need one more consent, which is optional and which you can withdraw at any time.
+You create your account with an email address and a password or, when the app offers it, with Google or Apple. For a password, choose one of at least 12 characters and keep it to yourself; protect the Google or Apple account you sign in with in the same way. Tell us if you think someone else is using your account. Accepting these terms, processing your gender and preferences and using your location are each requested separately, with no pre-ticked box. “Something casual” plans and the “Position” (active, passive, versatile) each need one more consent, which is optional and which you can withdraw at any time.
 
-To protect accounts, logging in is **blocked for 15 minutes** after 3 different wrong passwords within 15 minutes. If the account's address is confirmed, an email lets you know, at most once per 24 hours. Choosing a new password, for example with “Forgot password”, lifts the block.
+To protect accounts, logging in with a password is **blocked for 15 minutes** after 3 different wrong passwords within 15 minutes. If the account's address is confirmed, an email lets you know, at most once per 24 hours. Choosing a new password, for example with “Forgot password”, lifts the block.
 
 You can change your first name in the app; it must remain accurate. To have your email address or date of birth corrected, or your first name if you cannot change it yourself, write to us: see “Correcting your first name, email address or date of birth” in the privacy policy.
+
+#### Sign-in with Google or Apple
+
+- It is **optional**, needs a recent version of the app and is only offered on the phones and for the providers that are open. On iPhone, Google is only offered if Apple is too.
+- Creating an account requires the same information and the same consents as with an email address. No existing account is linked automatically.
+- You add or remove Google or Apple in Profile, “Sign-in and password”, after confirming that it is you. Your only way to sign in cannot be removed, and a suspended or banned account can neither add nor remove one.
+- Replacing your password with “Forgot password” removes these sign-ins (except for a suspended or banned account); a change of your account's email address removes them too.
+- Google and Apple are third-party services, subject to their own terms; their availability is not guaranteed. If you can no longer get in through them, “Forgot password” lets you choose a password, as long as you receive emails at your account address (with an address hidden by Apple: as long as its relay works).
+- What is received and kept is described in the privacy policy (https://proximas.be/en/privacy#connexion-externe).
 
 ### 5. Community rules
 
@@ -594,7 +622,7 @@ Depending on how serious the matter is, we may: refuse or remove content (photo,
 - An account whose age report against a person has been dismissed no longer counts against them for the same reason in these two measures, as long as that file is kept.
 - In a high-risk country, the profile is hidden (section 7): this is a protection, not a penalty.
 - An outing reported by 2 accounts registered for at least 7 days is no longer shown until a decision is made; contact details detected in a listing cause it to be refused when sent.
-- Logging in is blocked for a while after wrong passwords (section 4); automatic limits apply to what you send and to requests, and impossible movements are ignored.
+- Logging in with a password is blocked for a while after wrong passwords (section 4); automatic limits apply to what you send and to requests, and impossible movements are ignored.
 - Reports from an account that has had several recent reports dismissed are handled with a lower priority, unless they concern a possible minor.
 
 If someone is suspected of being a minor, moderation may also suspend the account with no end date. While an account's age needs to be checked, moderation sees none of its images and none of its pending photos can be approved. The text of a removed message, lit star or profile answer is kept with the file. A message deleted by its author is kept for 30 days, or longer for as long as a case, an appeal or evidence requires it; moderation only reads it through a report. See the privacy policy.

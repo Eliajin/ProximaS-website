@@ -6,7 +6,7 @@
   {{- if on "suppression_dans_app"}}
   <div class="carte">
     <h3>Dans l'application</h3>
-    <p>Ouvre <strong>Mon profil</strong>, puis <strong>Supprimer mon compte</strong>, et confirme avec ton mot de passe.</p>
+    <p>Ouvre <strong>Mon profil</strong>, puis <strong>Supprimer mon compte</strong>, et confirme avec ton mot de passe. Un <a href="#sans-mot-de-passe">compte sans mot de passe</a> se confirme autrement.</p>
   </div>
   {{- else}}
   <div class="carte">
@@ -23,9 +23,21 @@
   {{- end}}
   <div class="carte">
     <h3>Par e-mail</h3>
-    <p>Écris à {{mail}}, <strong>depuis l'adresse e-mail de ton compte</strong>, avec l'objet « Suppression de compte ». Nous te répondons à cette adresse pour confirmer qu'il s'agit bien de toi. N'envoie ni mot de passe ni pièce d'identité. Si tu n'as plus accès à cette adresse, explique-le : nous chercherons un autre moyen raisonnable de vérifier ta demande.</p>
+    <p>Écris à {{mail}}, <strong>depuis l'adresse e-mail de ton compte</strong>, avec l'objet « Suppression de compte ». Nous te répondons à cette adresse pour confirmer qu'il s'agit bien de toi. N'envoie ni mot de passe ni pièce d'identité. Si tu n'as plus accès à cette adresse, ou si c'est une adresse masquée par Apple depuis laquelle tu ne peux pas écrire, explique-le : nous chercherons un autre moyen raisonnable de vérifier ta demande.</p>
     <p><a class="btn{{if val "suppression_web_url"}} secondaire{{end}}" href="mailto:{{val "contact_email"}}?subject={{"Suppression de compte"}}">Écrire pour supprimer mon compte</a></p>
   </div>
+  <h3 id="sans-mot-de-passe">Compte sans mot de passe (Google ou Apple)</h3>
+  <p>{{if on "connexion_google_apple"}}Un compte créé avec Google ou Apple n'a pas de mot de passe, sauf si tu en as choisi un.{{else}}Quand l'application propose la connexion avec Google ou Apple (il faut le build 4{{if not (on "build4_distribue")}}, pas encore distribué{{end}}), un compte créé ainsi n'a pas de mot de passe, sauf si tu en choisis un.{{end}} Il se supprime comme les autres, gratuitement :</p>
+  <ul>
+    {{- if on "suppression_dans_app"}}
+    <li><strong>Dans l'application</strong> : confirme avec Google ou Apple ; aucun code n'est demandé pour la suppression.</li>
+    <li><strong>Si Google ou Apple n'est pas proposé sur ton téléphone</strong> : choisis un mot de passe avec « Mot de passe oublié », reconnecte-toi, puis supprime le compte.</li>
+    {{- end}}
+    {{- if val "suppression_web_url"}}
+    <li><strong>Sur le web</strong> : indique l'adresse de ton compte sur la page de demande. Avec « Masquer mon e-mail », c'est l'adresse relais, que les réglages de ton compte Apple indiquent.</li>
+    {{- end}}
+    <li><strong>Par e-mail</strong> : comme ci-dessus. <a href="{{page "privacy"}}#connexion-externe">La connexion avec Google ou Apple</a>.</li>
+  </ul>
 </section>
 
 <section id="delai">
@@ -33,8 +45,9 @@
   {{- if on "lot5_serveur_deploye"}}
   <ul>
     <li>Dès la demande confirmée, ton profil n'est plus visible et tes sessions sont fermées.</li>
-    <li>Tu as <strong>14 jours</strong> pour changer d'avis : te reconnecter dans l'application annule la suppression.</li>
+    <li>Tu as <strong>14 jours</strong> pour changer d'avis : te reconnecter dans l'application, par n'importe lequel de tes moyens de connexion, annule la suppression.</li>
     <li>Passé ce délai, l'effacement est définitif. Un e-mail te le confirme.</li>
+    <li>À l'effacement, notre serveur demande à Apple de retirer l'accès lié au compte, le cas échéant ; si Apple ne répond pas, la demande est réessayée pendant <strong>30 jours</strong> au plus, puis abandonnée. Pour Google, ProximaS ne garde aucun accès : tu peux supprimer ProximaS des applications liées dans ton compte Google.</li>
     <li>Les copies de sauvegarde qui contiennent encore tes données disparaissent au plus tard après <strong>35 jours</strong>.</li>
   </ul>
   {{- else}}
@@ -49,7 +62,7 @@
 <section id="efface">
   <h2>3. Ce qui est effacé</h2>
   <ul>
-    <li>le compte, l'adresse e-mail et le mot de passe ;</li>
+    <li>le compte, l'adresse e-mail, le mot de passe s'il y en a un et les connexions Google ou Apple ;</li>
     <li>le profil, les photos, les réponses aux questions et les envies du moment ;</li>
     {{- if on "photos_privees"}}
     <li>tes photos privées et tes albums ; les envois et les partages ne s'ouvrent plus, dès la demande de suppression (une copie des photos déjà montrées est gardée un temps, voir ci-dessous) ;</li>
@@ -80,7 +93,8 @@
     <div><dt>Images signalées comme impliquant un mineur</dt><dd>Conservées sous verrou, même après la suppression du compte, tant que la conservation n'est pas levée (à valider par un juriste).</dd></div>
     {{- end}}
     <div><dt>Journal des actions de modération</dt><dd>730 jours, avec un identifiant interne du compte.</dd></div>
-    <div><dt>{{if on "lot5_serveur_deploye"}}Compte banni, ou suspendu dans l'attente d'une vérification de l'âge{{else}}Compte banni{{end}}</dt><dd>{{if on "lot5_serveur_deploye"}}Dans ces deux cas seulement, une empreinte de l'adresse, et non l'adresse, est gardée 365 jours après l'effacement, pour refuser une réinscription avec elle. Rien n'est gardé à ce titre si le compte avait été rétabli. Pour contester ce refus, écris à {{mail}}.{{else}}La suppression est examinée au regard de la sécurité des autres personnes ; nous t'expliquons ce qui doit être conservé et pour combien de temps.{{end}}</dd></div>
+    <div><dt>{{if on "lot5_serveur_deploye"}}Compte banni, ou suspendu dans l'attente d'une vérification de l'âge{{else}}Compte banni{{end}}</dt><dd>{{if on "lot5_serveur_deploye"}}Dans ces deux cas seulement, une empreinte de l'adresse, et non l'adresse, est gardée 365 jours après l'effacement, pour refuser une réinscription avec elle ; de même pour une empreinte du compte Google ou Apple lié, le cas échéant. Rien n'est gardé à ce titre si le compte avait été rétabli. Pour contester ce refus, écris à {{mail}}.{{else}}La suppression est examinée au regard de la sécurité des autres personnes ; nous t'expliquons ce qui doit être conservé et pour combien de temps.{{end}}</dd></div>
+    <div><dt>Retrait d'un accès Apple en attente</dt><dd>Jeton chiffré et empreinte, sans lien avec le compte : jusqu'à la réponse d'Apple, 30 jours au plus.</dd></div>
     <div><dt>Journaux techniques</dt><dd>Sans adresse IP ni donnée de profil ; effacés selon leur taille.</dd></div>
     <div><dt>Ta demande et notre réponse par e-mail</dt><dd>12 mois, pour prouver qu'elle a été traitée.</dd></div>
   </dl>
@@ -89,7 +103,7 @@
 <section id="export">
   <h2>5. Récupérer tes données avant de partir</h2>
   {{- if on "export_dans_app"}}
-  <p>Dans l'application, ouvre <strong>Mon profil</strong>, puis <strong>Télécharger mes données</strong>. Tu obtiens une archive avec tes données, dont les visites de profil (tes visiteurs tels que l'application te les montre), et tes photos{{if on "photos_privees"}} (pour les privées : les tiennes en galerie ou encore visibles, jamais celles que tu as reçues){{end}} ; les messages et les textes écrits par d'autres personnes n'y sont pas (sauf le titre d'une sortie que tu as signalée), mais tes textes retirés par la modération y figurent (sauf dossier « Contenu impliquant un mineur »).{{if on "lot8_serveur_deploye"}} Elle contient aussi tes favoris, la langue et le fuseau horaire enregistrés et les réglages « Accusés de lecture » et « En train d'écrire ».{{end}} Fais-le avant de supprimer ton compte.</p>
+  <p>Dans l'application, ouvre <strong>Mon profil</strong>, puis <strong>Télécharger mes données</strong>, et confirme avec ton mot de passe ou, pour un compte qui n'en a pas, avec Google ou Apple et un code reçu par e-mail. Tu obtiens une archive avec tes données, dont les visites de profil (tes visiteurs tels que l'application te les montre), et tes photos{{if on "photos_privees"}} (pour les privées : les tiennes en galerie ou encore visibles, jamais celles que tu as reçues){{end}} ; les messages et les textes écrits par d'autres personnes n'y sont pas (sauf le titre d'une sortie que tu as signalée), mais tes textes retirés par la modération y figurent (sauf dossier « Contenu impliquant un mineur »).{{if on "lot8_serveur_deploye"}} Elle contient aussi tes favoris, la langue et le fuseau horaire enregistrés et les réglages « Accusés de lecture » et « En train d'écrire ».{{end}} Fais-le avant de supprimer ton compte.</p>
   {{- else}}
   <p>Demande une copie de tes données à {{mail}} <strong>avant</strong> de demander la suppression : le téléchargement dans l'application n'est pas encore disponible.</p>
   {{- end}}
@@ -97,5 +111,5 @@
 
 <section id="autres">
   <h2>6. Effacer seulement une partie</h2>
-  <p>Tu peux aussi, sans supprimer le compte, retirer des photos, effacer des réponses de profil ou tes envies, couper les notifications ou retirer un consentement (retirer celui de la position efface ta position ; retirer celui pour la position actif, passif ou polyvalent efface cette information). « Visiter discrètement » arrête l'enregistrement de nouvelles visites ; les anciennes sont effacées 30 jours après la dernière visite. Pour une autre demande, écris-nous. Voir <a href="{{page "privacy"}}#droits">tes droits</a>.</p>
+  <p>Tu peux aussi, sans supprimer le compte, retirer des photos, effacer des réponses de profil ou tes envies, couper les notifications, retirer une connexion Google ou Apple s'il te reste un autre moyen d'entrer, ou retirer un consentement (retirer celui de la position efface ta position ; retirer celui pour la position actif, passif ou polyvalent efface cette information). « Visiter discrètement » arrête l'enregistrement de nouvelles visites ; les anciennes sont effacées 30 jours après la dernière visite. Pour une autre demande, écris-nous. Voir <a href="{{page "privacy"}}#droits">tes droits</a>.</p>
 </section>

@@ -6,7 +6,7 @@
   {{- if on "suppression_dans_app"}}
   <div class="carte">
     <h3>In the app</h3>
-    <p>Open <strong>My profile</strong>, then <strong>Delete my account</strong>, and confirm with your password.</p>
+    <p>Open <strong>My profile</strong>, then <strong>Delete my account</strong>, and confirm with your password. An <a href="#sans-mot-de-passe">account without a password</a> is confirmed differently.</p>
   </div>
   {{- else}}
   <div class="carte">
@@ -23,9 +23,21 @@
   {{- end}}
   <div class="carte">
     <h3>By email</h3>
-    <p>Write to {{mail}} <strong>from your account's email address</strong>, with the subject “Account deletion”. We reply to that address to confirm it is really you. Do not send a password or an identity document. If you no longer have access to that address, tell us: we will look for another reasonable way to check your request.</p>
+    <p>Write to {{mail}} <strong>from your account's email address</strong>, with the subject “Account deletion”. We reply to that address to confirm it is really you. Do not send a password or an identity document. If you no longer have access to that address, or if it is an address hidden by Apple that you cannot write from, tell us: we will look for another reasonable way to check your request.</p>
     <p><a class="btn{{if val "suppression_web_url"}} secondaire{{end}}" href="mailto:{{val "contact_email"}}?subject={{"Account deletion"}}">Write to delete my account</a></p>
   </div>
+  <h3 id="sans-mot-de-passe">Account without a password (Google or Apple)</h3>
+  <p>{{if on "connexion_google_apple"}}An account created with Google or Apple has no password, unless you chose one.{{else}}When the app offers sign-in with Google or Apple (it needs build 4{{if not (on "build4_distribue")}}, not yet distributed{{end}}), an account created that way has no password, unless you choose one.{{end}} It is deleted like any other, free of charge:</p>
+  <ul>
+    {{- if on "suppression_dans_app"}}
+    <li><strong>In the app</strong>: confirm with Google or Apple; no code is asked for in order to delete.</li>
+    <li><strong>If Google or Apple is unavailable on your phone</strong>: choose a password with “Forgot password”, log in again, then delete the account.</li>
+    {{- end}}
+    {{- if val "suppression_web_url"}}
+    <li><strong>On the web</strong>: enter your account address on the request page. With “Hide My Email”, this is the relay address, shown in the settings of your Apple account.</li>
+    {{- end}}
+    <li><strong>By email</strong>: as above. <a href="{{page "privacy"}}#connexion-externe">Sign-in with Google or Apple</a>.</li>
+  </ul>
 </section>
 
 <section id="delai">
@@ -33,8 +45,9 @@
   {{- if on "lot5_serveur_deploye"}}
   <ul>
     <li>As soon as the request is confirmed, your profile is no longer visible and your sessions are closed.</li>
-    <li>You have <strong>14 days</strong> to change your mind: signing back in to the app cancels the deletion.</li>
+    <li>You have <strong>14 days</strong> to change your mind: signing back in to the app, with any of your sign-in methods, cancels the deletion.</li>
     <li>After that period, erasure is permanent. An email confirms it.</li>
+    <li>At erasure, our server asks Apple to remove the access linked to the account, if any; if Apple does not respond, the request is retried for <strong>30 days</strong> at most, then dropped. For Google, ProximaS keeps no access: you can remove ProximaS from the linked apps in your Google account.</li>
     <li>Backups that still contain your data disappear after <strong>35 days</strong> at the latest.</li>
   </ul>
   {{- else}}
@@ -49,7 +62,7 @@
 <section id="efface">
   <h2>3. What is erased</h2>
   <ul>
-    <li>the account, email address and password;</li>
+    <li>the account, email address, password if there is one and Google or Apple sign-ins;</li>
     <li>the profile, photos, answers to questions and current moods;</li>
     {{- if on "photos_privees"}}
     <li>your private photos and albums; what you sent or shared can no longer be opened, from the deletion request on (a copy of photos already shown is kept for a while, see below);</li>
@@ -80,7 +93,8 @@
     {{- if on "lot7_serveur_deploye"}}
     <div><dt>Images reported as involving a minor</dt><dd>Kept under lock, even after the account is deleted, until the retention is lifted (to be validated by a lawyer).</dd></div>
     {{- end}}
-    <div><dt>{{if on "lot5_serveur_deploye"}}Account that is banned, or suspended pending an age check{{else}}Banned account{{end}}</dt><dd>{{if on "lot5_serveur_deploye"}}In these two cases only, a fingerprint of the address, not the address itself, is kept for 365 days after erasure, to refuse a new sign-up with it. Nothing is kept for this purpose if the account had been reinstated. To contest this refusal, write to {{mail}}.{{else}}Deletion is assessed in light of other people's safety; we explain to you what must be kept and for how long.{{end}}</dd></div>
+    <div><dt>{{if on "lot5_serveur_deploye"}}Account that is banned, or suspended pending an age check{{else}}Banned account{{end}}</dt><dd>{{if on "lot5_serveur_deploye"}}In these two cases only, a fingerprint of the address, not the address itself, is kept for 365 days after erasure, to refuse a new sign-up with it; the same applies to a fingerprint of the linked Google or Apple account, if any. Nothing is kept for this purpose if the account had been reinstated. To contest this refusal, write to {{mail}}.{{else}}Deletion is assessed in light of other people's safety; we explain to you what must be kept and for how long.{{end}}</dd></div>
+    <div><dt>Apple access waiting to be removed</dt><dd>Encrypted token and fingerprint, linked to no account: until Apple responds, 30 days at most.</dd></div>
     <div><dt>Technical logs</dt><dd>No IP address and no profile data; erased according to their size.</dd></div>
     <div><dt>Your request and our reply by email</dt><dd>12 months, to show that it was handled.</dd></div>
   </dl>
@@ -89,7 +103,7 @@
 <section id="export">
   <h2>5. Get your data before you leave</h2>
   {{- if on "export_dans_app"}}
-  <p>In the app, open <strong>My profile</strong>, then <strong>Download my data</strong>. You get an archive with your data, including profile visits (your visitors as the app shows them to you), and your photos{{if on "photos_privees"}} (for private ones: yours in your gallery or still visible, never those you received){{end}}; messages and texts written by other people are not included (except the title of an outing you reported), but your texts removed by moderation are (except for a “Content involving a minor” file).{{if on "lot8_serveur_deploye"}} It also contains your favourites, the stored language and time zone and the “Read receipts” and “Typing indicator” settings.{{end}} Do this before deleting your account.</p>
+  <p>In the app, open <strong>My profile</strong>, then <strong>Download my data</strong>, and confirm with your password or, for an account without one, with Google or Apple and a code received by email. You get an archive with your data, including profile visits (your visitors as the app shows them to you), and your photos{{if on "photos_privees"}} (for private ones: yours in your gallery or still visible, never those you received){{end}}; messages and texts written by other people are not included (except the title of an outing you reported), but your texts removed by moderation are (except for a “Content involving a minor” file).{{if on "lot8_serveur_deploye"}} It also contains your favourites, the stored language and time zone and the “Read receipts” and “Typing indicator” settings.{{end}} Do this before deleting your account.</p>
   {{- else}}
   <p>Ask for a copy of your data at {{mail}} <strong>before</strong> requesting deletion: downloading it from the app is not available yet.</p>
   {{- end}}
@@ -97,5 +111,5 @@
 
 <section id="autres">
   <h2>6. Erasing only part of it</h2>
-  <p>Without deleting your account, you can also remove photos, erase profile answers or your moods, turn notifications off or withdraw a consent (withdrawing the location one erases your location; withdrawing the one for the active, passive or versatile position erases that information). “Visit discreetly” stops new visits from being recorded; earlier ones are erased 30 days after the latest visit. For anything else, write to us. See <a href="{{page "privacy"}}#droits">your rights</a>.</p>
+  <p>Without deleting your account, you can also remove photos, erase profile answers or your moods, turn notifications off, remove a Google or Apple sign-in if you still have another way in, or withdraw a consent (withdrawing the location one erases your location; withdrawing the one for the active, passive or versatile position erases that information). “Visit discreetly” stops new visits from being recorded; earlier ones are erased 30 days after the latest visit. For anything else, write to us. See <a href="{{page "privacy"}}#droits">your rights</a>.</p>
 </section>

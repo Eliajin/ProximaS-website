@@ -145,6 +145,9 @@
     {{- if on "lot8_serveur_deploye"}}
     <li>Your favourites are private: the person you add is not told. “Seen” and the typing indicator are on by default, reciprocal, and you can turn them off.</li>
     {{- end}}
+    {{- if on "connexion_google_apple"}}
+    <li>If you wish, you can create your account or sign in with Google or Apple, depending on what the app offers on your phone. The provider you choose then learns that you use ProximaS; email address and password remain available. <a href="{{page "privacy"}}#connexion-externe">What is received and kept</a>.</li>
+    {{- end}}
     <li>{{if on "export_dans_app"}}You can download your data from the app.{{else}}You can ask for a copy of your data by email.{{end}} {{if on "suppression_dans_app"}}You can delete your account from the app.{{else}}You can ask for your account to be deleted at any time.{{end}}</li>
   </ul>
   <p><a href="{{page "privacy"}}">Privacy policy</a> · <a href="{{page "deletion"}}">Delete my account</a></p>

@@ -141,11 +141,14 @@
 <section id="compte">
   <h2>Protéger ton compte</h2>
   <ul>
-    <li>Choisis un mot de passe d'au moins 12 caractères, que tu n'utilises nulle part ailleurs.</li>
-    <li>Après 3 mots de passe différents erronés, la connexion est bloquée 15 minutes. Si l'adresse de ton compte est confirmée, un e-mail t'en avertit, au plus un par 24 heures. Si ce n'était pas toi, choisis un nouveau mot de passe avec « Mot de passe oublié ».</li>
+    <li>Pour un mot de passe, choisis-en un d'au moins 12 caractères, que tu n'utilises nulle part ailleurs.</li>
+    <li>Après 3 mots de passe différents erronés, la connexion par mot de passe est bloquée 15 minutes. Si l'adresse de ton compte est confirmée, un e-mail t'en avertit, au plus un par 24 heures. Si ce n'était pas toi, choisis un nouveau mot de passe avec « Mot de passe oublié ».</li>
     <li>Ne donne à personne ton mot de passe ni un code reçu par e-mail, même à quelqu'un qui dit écrire au nom de ProximaS.</li>
+    <li><strong>Connexion avec Google ou Apple</strong>{{if not (on "connexion_google_apple")}} (seulement quand l'application la propose ; il faut le build 4{{if not (on "build4_distribue")}}, pas encore distribué{{end}}){{end}} : qui prend ton compte Google ou Apple peut ouvrir ton compte ProximaS. Protège-le avec un mot de passe unique et la validation en deux étapes, et ne donne à personne un code de Google ou d'Apple.</li>
+    <li><strong>Retirer une connexion</strong> : dans Profil, « Connexion et mot de passe ». Si c'est ton seul moyen d'entrer, choisis d'abord un mot de passe. Un e-mail te prévient quand une connexion est ajoutée ou retirée.</li>
+    <li><strong>En cas de doute sur ton compte Google ou Apple</strong> : sécurise-le d'abord chez Google ou Apple, puis utilise « Mot de passe oublié » : tous les appareils sont déconnectés de ProximaS. Si tu avais déjà un mot de passe, les connexions Google et Apple sont retirées ; si c'est ton premier, retire-les ensuite dans Profil.</li>
   </ul>
-  <p><a href="{{page "privacy"}}#connexion">Ce qui est enregistré à la connexion</a>.</p>
+  <p><a href="{{page "privacy"}}#connexion">Ce qui est enregistré à la connexion</a> · <a href="{{page "privacy"}}#connexion-externe">La connexion avec Google ou Apple</a>.</p>
 </section>
 
 <section id="visites">
@@ -182,5 +185,5 @@
 
 <section id="versions">
   <h2>Version précédente</h2>
-  <p><a href="{{page "safety-v1"}}">La page remplacée par celle-ci</a> reste consultable.</p>
+  <p><a href="{{page "safety-v2"}}">La page remplacée par celle-ci</a> et <a href="{{page "safety-v1"}}">une version plus ancienne</a> restent consultables.</p>
 </section>

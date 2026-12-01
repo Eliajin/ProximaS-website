@@ -141,11 +141,14 @@
 <section id="compte">
   <h2>Protecting your account</h2>
   <ul>
-    <li>Choose a password of at least 12 characters that you use nowhere else.</li>
-    <li>After 3 different wrong passwords, logging in is blocked for 15 minutes. If your account's address is confirmed, an email warns you, at most one every 24 hours. If it was not you, choose a new password with “Forgot password”.</li>
+    <li>For a password, choose one of at least 12 characters that you use nowhere else.</li>
+    <li>After 3 different wrong passwords, logging in with a password is blocked for 15 minutes. If your account's address is confirmed, an email warns you, at most one every 24 hours. If it was not you, choose a new password with “Forgot password”.</li>
     <li>Give nobody your password or a code received by email, not even someone who says they are writing on behalf of ProximaS.</li>
+    <li><strong>Sign-in with Google or Apple</strong>{{if not (on "connexion_google_apple")}} (only when the app offers it; it needs build 4{{if not (on "build4_distribue")}}, not yet distributed{{end}}){{end}}: whoever takes over your Google or Apple account can open your ProximaS account. Protect it with a unique password and two-step verification, and give nobody a code from Google or Apple.</li>
+    <li><strong>Removing a sign-in</strong>: in Profile, “Sign-in and password”. If it is your only way in, choose a password first. An email tells you when a sign-in is added or removed.</li>
+    <li><strong>If you have doubts about your Google or Apple account</strong>: secure it with Google or Apple first, then use “Forgot password”: all devices are logged out of ProximaS. If you already had a password, the Google and Apple sign-ins are removed; if this is your first one, remove them afterwards in Profile.</li>
   </ul>
-  <p><a href="{{page "privacy"}}#connexion">What is recorded when logging in</a>.</p>
+  <p><a href="{{page "privacy"}}#connexion">What is recorded when logging in</a> · <a href="{{page "privacy"}}#connexion-externe">Sign-in with Google or Apple</a>.</p>
 </section>
 
 <section id="visites">
@@ -182,5 +185,5 @@
 
 <section id="versions">
   <h2>Previous version</h2>
-  <p><a href="{{page "safety-v1"}}">The page replaced by this one</a> remains available.</p>
+  <p><a href="{{page "safety-v2"}}">The page replaced by this one</a> and <a href="{{page "safety-v1"}}">an older version</a> remain available.</p>
 </section>

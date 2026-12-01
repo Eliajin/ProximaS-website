@@ -53,6 +53,7 @@ func TestParseConfigRejects(t *testing.T) {
 	cases := map[string]string{
 		"photos sans lot 7":        setLine(t, setLine(t, base, "lot7_serveur_deploye", "non"), "photos_privees", "oui"),
 		"build 4 sans build 3":     setLine(t, setLine(t, base, "build3_distribue", "non"), "build4_distribue", "oui"),
+		"connexion sans build 4":   setLine(t, setLine(t, base, "build4_distribue", "non"), "connexion_google_apple", "oui"),
 		"clé inconnue":             base + "\ninconnue = 1\n",
 		"clé en double":            base + "\ndpo = aucun\n",
 		"ligne sans égal":          base + "\nabc\n",

@@ -38,7 +38,9 @@ var pageDefs = []pageDef{
 	{id: "privacy-v1", legal: true, date: "2026-11-26", paths: map[string]string{"fr": "/confidentialite/version-1", "en": "/en/privacy/version-1"}},
 	{id: "privacy-v2", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/confidentialite/version-2", "en": "/en/privacy/version-2"}},
 	{id: "privacy-v3", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/confidentialite/version-3", "en": "/en/privacy/version-3"}},
+	{id: "privacy-v4", legal: true, date: "2026-11-29", paths: map[string]string{"fr": "/confidentialite/version-4", "en": "/en/privacy/version-4"}},
 	{id: "safety-v1", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/securite/version-1", "en": "/en/safety/version-1"}},
+	{id: "safety-v2", legal: true, date: "2026-11-29", paths: map[string]string{"fr": "/securite/version-2", "en": "/en/safety/version-2"}},
 	{id: "deletion", legal: true, paths: map[string]string{"fr": "/suppression-compte", "en": "/en/account-deletion"}},
 	{id: "contact", legal: true, paths: map[string]string{"fr": "/contact", "en": "/en/contact"}},
 	{id: "legal", legal: true, paths: map[string]string{"fr": "/mentions-legales", "en": "/en/legal-notice"}},
@@ -81,6 +83,15 @@ var months = map[string][]string{
 }
 
 var missingMark = map[string]string{"fr": "[À REMPLIR]", "en": "[TO BE COMPLETED]"}
+
+// longDate : « 29 novembre 2026 », « 1er décembre 2026 », « 1 December 2026 ».
+func longDate(lang string, date time.Time) string {
+	day := fmt.Sprintf("%d", date.Day())
+	if lang == "fr" && date.Day() == 1 {
+		day += "er"
+	}
+	return fmt.Sprintf("%s %s %d", day, months[lang][date.Month()-1], date.Year())
+}
 
 // resource : un contenu prêt à servir.
 type resource struct {
@@ -329,7 +340,7 @@ func (s *Site) render(fsys fs.FS, layout, lang string, p pageDef) ([]byte, error
 	v := view{
 		Lang: lang, OtherLang: other, Legal: p.legal, NotFound: p.id == notFoundID, Narrow: p.legal || p.text,
 		DateISO:    iso,
-		Date:       fmt.Sprintf("%d %s %d", date.Day(), months[lang][date.Month()-1], date.Year()),
+		Date:       longDate(lang, date),
 		ShareImage: base + "/static/img/partage.jpg",
 	}
 	if v.Title, err = s.text(lang, "page."+p.id+".title"); err != nil {

@@ -145,6 +145,9 @@
     {{- if on "lot8_serveur_deploye"}}
     <li>Tes favoris sont privés : la personne ajoutée n'en est pas informée. « Vu » et « en train d'écrire » sont activés par défaut, réciproques, et tu peux les désactiver.</li>
     {{- end}}
+    {{- if on "connexion_google_apple"}}
+    <li>Tu peux, si tu le souhaites, créer ton compte ou te connecter avec Google ou Apple, selon ce que l'application propose sur ton téléphone. Le fournisseur choisi apprend alors que tu utilises ProximaS ; l'adresse e-mail avec un mot de passe reste possible. <a href="{{page "privacy"}}#connexion-externe">Ce qui est reçu et gardé</a>.</li>
+    {{- end}}
     <li>{{if on "export_dans_app"}}Tu peux télécharger tes données depuis l'application.{{else}}Tu peux demander une copie de tes données par e-mail.{{end}} {{if on "suppression_dans_app"}}Tu peux supprimer ton compte depuis l'application.{{else}}Tu peux demander la suppression de ton compte à tout moment.{{end}}</li>
   </ul>
   <p><a href="{{page "privacy"}}">Politique de confidentialité</a> · <a href="{{page "deletion"}}">Supprimer mon compte</a></p>

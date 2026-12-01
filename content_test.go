@@ -20,6 +20,10 @@ func load(t *testing.T, change map[string]string) *Config {
 	for k, v := range change {
 		c.values[k] = v
 	}
+	// La connexion externe exige le build 4 : un essai « build 4 non distribué » reste valable quel que soit site.conf.
+	if _, asked := change["connexion_google_apple"]; !asked && c.values["build4_distribue"] == "non" {
+		c.values["connexion_google_apple"] = "non"
+	}
 	if err := c.validate(); err != nil {
 		t.Fatal(err)
 	}
@@ -61,7 +65,8 @@ func variants(t *testing.T) map[string]*Config {
 		"lot 7, photos":      load(t, photos),
 		"lot 8":              load(t, map[string]string{"lot8_serveur_deploye": "oui"}),
 		"build 3 distribué":  load(t, map[string]string{"build3_distribue": "oui"}),
-		"build 4 distribué":  load(t, map[string]string{"build4_distribue": "oui"}),
+		"build 4 distribué":  load(t, map[string]string{"build4_distribue": "oui", "connexion_google_apple": "non"}),
+		"connexion ouverte":  load(t, map[string]string{"build4_distribue": "oui", "connexion_google_apple": "oui"}),
 	}
 }
 
@@ -406,7 +411,8 @@ func TestTextsFollowConfiguration(t *testing.T) {
 		check(s, "fr", "tester", `class="etapes"`, false)
 		check(s, "en", "tester", `class="etapes"`, false)
 	}
-	now := build(t, load(t, nil))
+	// Le lien TestFlight est imposé ici : le vider dans site.conf (build expiré) ne doit pas faire échouer les essais.
+	now := build(t, load(t, map[string]string{"lien_testflight": "https://testflight.apple.com/join/uDA28CcG"}))
 	for _, lang := range languages {
 		check(now, lang, "tester", `href="https://groups.google.com/g/proximas-testeurs"`, true)
 		check(now, lang, "tester", `href="https://play.google.com/apps/testing/com.eliajin.proximas"`, true)
@@ -443,7 +449,7 @@ func TestTextsFollowConfiguration(t *testing.T) {
 	}
 	// iPhone : sans lien TestFlight, rien n'annonce la version iPhone ; une fois un build distribué, le site dit
 	// « Android seulement ». Avec un lien, la note disparaît.
-	androidOnly := build(t, load(t, map[string]string{"build3_distribue": "oui", "lien_testflight": ""}))
+	androidOnly := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "non", "lien_testflight": ""}))
 	android4 := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "lien_testflight": ""}))
 	both := build(t, load(t, map[string]string{"build3_distribue": "oui", "lien_testflight": "https://exemple.invalid/tf"}))
 	notYet := build(t, load(t, map[string]string{"build3_distribue": "non", "build4_distribue": "non", "lien_testflight": ""}))
@@ -546,6 +552,74 @@ func TestTextsFollowConfiguration(t *testing.T) {
 		check(off, "en", id, "temporarily hidden", false)
 		check(on, "fr", id, "masquées temporairement", true)
 		check(on, "en", id, "temporarily hidden", true)
+	}
+}
+
+// Connexion avec Google ou Apple : l'accueil ne la cite qu'une fois ouverte ; les autres pages la décrivent toujours,
+// « quand l'application la propose » tant que le réglage est à « non ».
+func TestExternalSignInFollowsConfiguration(t *testing.T) {
+	closed := build(t, load(t, map[string]string{"build4_distribue": "non"}))
+	distributed := build(t, load(t, map[string]string{"build4_distribue": "oui", "connexion_google_apple": "non"}))
+	open := build(t, load(t, map[string]string{"build4_distribue": "oui", "connexion_google_apple": "oui"}))
+	has := func(s *Site, lang, id, needle string, want bool) {
+		t.Helper()
+		if got := strings.Contains(htmlOf(t, s, lang, id), needle); got != want {
+			t.Errorf("%s/%s : présence de « %s » = %v, attendu %v", lang, id, needle, got, want)
+		}
+	}
+	for lang, w := range map[string]struct {
+		home, reserve, pending string
+	}{
+		"fr": {"Google ou Apple", "propose", "pas encore distribué"},
+		"en": {"Google or Apple", "the app offers", "not yet distributed"},
+	} {
+		for _, s := range []*Site{closed, distributed} {
+			has(s, lang, "home", w.home, false)
+			has(s, lang, "home", "connexion-externe", false)
+		}
+		has(open, lang, "home", w.home, true)
+		has(open, lang, "home", "#connexion-externe", true)
+		for _, s := range []*Site{closed, distributed, open} {
+			has(s, lang, "privacy", `id="connexion-externe"`, true)
+			has(s, lang, "deletion", `id="sans-mot-de-passe"`, true)
+			for _, id := range []string{"safety", "contact", "deletion"} {
+				has(s, lang, id, "#connexion-externe", true)
+			}
+		}
+		// La réserve de chaque page, présente tant que le réglage est à « non ».
+		reserves := map[string][]string{
+			"fr": {"Seulement quand l'application la propose", "seulement quand l'application la propose", "seulement quand l'application propose cette connexion", "Quand l'application propose la connexion avec Google ou Apple"},
+			"en": {"Only when the app offers it", "only when the app offers it", "only when the app offers this sign-in", "When the app offers sign-in with Google or Apple"},
+		}[lang]
+		for i, id := range []string{"privacy", "safety", "contact", "deletion"} {
+			has(closed, lang, id, reserves[i], true)
+			has(distributed, lang, id, reserves[i], true)
+			has(open, lang, id, reserves[i], false)
+		}
+		// Chaque fournisseur s'ouvre à part, et Google n'est jamais proposé sur iPhone sans Apple.
+		only := map[string]string{"fr": "Google n'est proposé que si Apple l'est aussi", "en": "Google is only offered if Apple is too"}[lang]
+		for _, s := range []*Site{closed, open} {
+			has(s, lang, "privacy", only, true)
+		}
+	}
+	now := build(t, load(t, map[string]string{"date_textes": "2026-12-01"}))
+	for lang, w := range map[string][3]string{
+		"fr": {"/confidentialite", "/securite", "1er décembre 2026"},
+		"en": {"/en/privacy", "/en/safety", "1 December 2026"},
+	} {
+		for id, current := range map[string]string{"privacy-v4": w[0], "safety-v2": w[1]} {
+			has(now, lang, id, "connexion-externe", false)
+			has(now, lang, id, `href="`+current+`"`, true)
+			has(now, lang, id, `datetime="2026-11-29"`, true)
+		}
+		has(now, lang, "privacy", `href="`+w[0]+`/version-4"`, true)
+		has(now, lang, "safety", `href="`+w[1]+`/version-2"`, true)
+		// Les liens de la page de sécurité archivée mènent à la confidentialité de la même époque.
+		has(now, lang, "safety-v2", `href="`+w[0]+`#`, false)
+		has(now, lang, "safety-v2", `href="`+w[0]+`/version-4#connexion"`, true)
+		for _, id := range []string{"privacy", "safety", "deletion", "contact"} {
+			has(now, lang, id, `datetime="2026-12-01">`+w[2], true)
+		}
 	}
 }
 

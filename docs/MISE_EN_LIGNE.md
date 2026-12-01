@@ -257,6 +257,21 @@ Les conditions ne changent pas (date figée au 27/11 dans `site.go`) ; le projet
 
 À faire valider (juriste) : bases légales des nouveaux traitements (articles 6 et 9), position (actif, passif, polyvalent), message direct, non-remise silencieuse, dernière connexion activée par défaut, empreintes d'inscription, comptes de test, information des tiers pour les adresses bloquées (article 14), comparaison manuelle du selfie, protection des pays à risque, sorties (règlement sur les services numériques), conditions d'utilisation à compléter.
 
+## Connexion avec Google ou Apple (textes du 01/12/2026)
+
+Ordre : **le site d'abord** (l'information `2026-11-connexion-google-apple` de l'application renvoie vers proximas.be), puis l'API, puis le build 4, puis les réglages chez Google, chez Apple et dans le `.env` de l'API (`ProximaS/docs/CONNEXION_GOOGLE_APPLE.md`). Déployer le serveur n'ouvre rien.
+
+1. Si la publication a lieu après le 01/12/2026 : mettre à jour `date_textes` (`site.conf`), la date écrite dans `content/*/privacy.html` (section « Changements »), celle de l'essai `TestExternalSignInFollowsConfiguration` (`content_test.go`), et côté ProximaS la date de l'information (`documents.json` et son essai).
+2. `make test`, `make docker`, commit, push, `deploy/build-prod.sh` du site.
+3. Relire `/confidentialite#connexion-externe`, `/securite`, `/suppression-compte#sans-mot-de-passe`, `/contact`, `/confidentialite/version-4`, `/securite/version-2` et leurs équivalents anglais. Sur `/` et `/en/`, la connexion ne doit **pas** être citée.
+4. Déployer l'API, envoyer le build 4 aux testeurs, faire les réglages. **Ne pas ouvrir Apple avant que les e-mails vers une adresse masquée arrivent** (guide, §3).
+5. Ouverture : quand au moins un fournisseur est ouvert, essayé sur un téléphone, et le build 4 distribué sur Android **et** sur iPhone (tant que `lien_testflight` est rempli), mettre dans `site.conf` `build4_distribue = oui` et `connexion_google_apple = oui`, mettre à jour `date_textes`, puis `make test`, `make docker`, commit, push, `deploy/build-prod.sh`. L'accueil cite alors la connexion et « Seulement quand l'application la propose » disparaît. `connexion_google_apple = oui` est refusé sans `build4_distribue = oui`.
+6. Tout refermer : remettre `connexion_google_apple = non` (les textes restent exacts : des comptes peuvent encore avoir une connexion enregistrée).
+
+Les conditions ne changent pas : leur article 4 demande encore de choisir un mot de passe (voir `docs/PROJET_CONDITIONS_V3.md`, question 21, à voir avec un juriste **avant l'ouverture**).
+
+À faire valider (juriste) : base légale de la connexion et ce que Google ou Apple apprend (article 9), qualification et transferts hors Union européenne de Google et Apple, durées, empreinte du compte d'une personne bannie, retrait automatique des connexions.
+
 ## Lot 7 (photos privées, conditions qui changent)
 
 Les textes sont écrits mais masqués. Dans `site.conf` :

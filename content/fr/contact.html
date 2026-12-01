@@ -11,15 +11,16 @@
 <section id="aide">
   <h2>1. Aide et questions</h2>
   <p>Problème de connexion, question sur l'application, participation à la bêta : écris-nous. N'envoie jamais ton mot de passe ni un code reçu par e-mail.</p>
-  <p><strong>Connexion bloquée ?</strong> Après 3 mots de passe différents erronés, elle l'est pendant 15 minutes. Attends, ou choisis un nouveau mot de passe avec « Mot de passe oublié ». <a href="{{page "privacy"}}#connexion">Détails sur la connexion</a>.</p>
+  <p><strong>Connexion bloquée ?</strong> Après 3 mots de passe différents erronés, la connexion par mot de passe l'est pendant 15 minutes. Attends, ou choisis un nouveau mot de passe avec « Mot de passe oublié ». <a href="{{page "privacy"}}#connexion">Détails sur la connexion</a>.</p>
+  <p><strong>Google ou Apple</strong>{{if not (on "connexion_google_apple")}} (seulement quand l'application propose cette connexion ; il faut le build 4{{if not (on "build4_distribue")}}, pas encore distribué{{end}}){{end}} : si un message dit qu'un compte utilise déjà ton adresse, connecte-toi comme d'habitude, puis ajoute Google ou Apple dans Profil, « Connexion et mot de passe ». Si le bouton ne te permet plus d'entrer, utilise « Mot de passe oublié » : le code part à l'adresse de ton compte. <a href="{{page "privacy"}}#connexion-externe">Détails sur cette connexion</a>.</p>
   <p><strong>Code de confirmation non reçu ?</strong> Regarde les courriers indésirables, puis touche « Renvoyer le code » dans l'application (« Renvoyer l'e-mail » à partir du build 3) : au plus une fois par minute et 5 fois par 24 heures pour une même adresse. Après un renvoi, les anciens codes ne fonctionnent plus.</p>
-  <p><strong>Combien de temps les codes sont-ils valables ?</strong> L'e-mail contient un bouton, un code à 6 chiffres et un code long.</p>
+  <p><strong>Combien de temps les codes sont-ils valables ?</strong> L'e-mail qui confirme une inscription par adresse e-mail ou permet de choisir un mot de passe contient un bouton, un code à 6 chiffres et un code long.</p>
   <ul>
     <li><strong>Code à 6 chiffres</strong>, à taper dans l'application à partir du build 3{{if not (on "build3_distribue")}} (pas encore distribué){{else if not (val "lien_testflight")}} (sur Android seulement pour l'instant){{end}} : 15 minutes, et il cesse de fonctionner après 5 essais ratés.</li>
     <li><strong>Code long</strong>, en bas de l'e-mail, à coller dans les versions antérieures au build 3 : 24 heures pour confirmer ton adresse, 1 heure pour un nouveau mot de passe.</li>
     <li><strong>Bouton de l'e-mail</strong>, qui ouvre une page web : 24 heures pour confirmer ton adresse, 1 heure pour un nouveau mot de passe.</li>
   </ul>
-  <p>Chaque demande ne sert qu'une fois. <a href="{{page "privacy"}}#liens-email">Détails sur les liens et les codes</a>.</p>
+  <p>Chaque demande ne sert qu'une fois. Les codes liés à la connexion avec Google ou Apple arrivent sans bouton ni code long : 6 chiffres, 15 minutes, 5 essais ratés au plus. <a href="{{page "privacy"}}#liens-email">Détails sur les liens et les codes</a>.</p>
 </section>
 
 <section id="signaler">
@@ -48,7 +49,7 @@
   <p>Ton prénom, lui, se change dans l'application (Mon profil, « Modifier mon profil »). Si tu ne peux pas le faire toi-même, écris-nous de la même façon.</p>
   <ul>
     <li>Nous vérifions ton identité avant toute correction. Dans certains cas, nous pouvons demander à voir un justificatif d'identité, qui n'est ni copié ni conservé (modalité à valider par un juriste). N'en envoie pas par e-mail.</li>
-    <li>Nouvelle adresse e-mail : tes sessions sont fermées et un lien est envoyé à cette adresse, à confirmer sous 48 heures. D'ici là, ton adresse ne change pas.</li>
+    <li>Nouvelle adresse e-mail : tes sessions sont fermées et un lien est envoyé à cette adresse, à confirmer sous 48 heures. D'ici là, ton adresse ne change pas. La confirmation retire les connexions Google et Apple du compte.</li>
     <li>Une date de naissance qui te rendrait mineur n'est pas appliquée : le compte est suspendu dans l'attente d'une vérification de l'âge.</li>
   </ul>
   <p><a href="{{page "privacy"}}#rectification">Tout le détail de la rectification</a>.</p>
