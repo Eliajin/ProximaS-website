@@ -31,6 +31,8 @@ var pageDefs = []pageDef{
 	{id: "tester", text: true, paths: map[string]string{"fr": "/devenir-testeur", "en": "/en/become-a-tester"}},
 	{id: "safety", legal: true, paths: map[string]string{"fr": "/securite", "en": "/en/safety"}},
 	{id: "privacy", legal: true, paths: map[string]string{"fr": "/confidentialite", "en": "/en/privacy"}},
+	// Normes de sécurité des enfants (exigence de Google Play) : adresse stable, donnée à la Play Console. Date propre à la page.
+	{id: "child-safety", legal: true, date: "2026-12-02", paths: map[string]string{"fr": "/securite-enfants", "en": "/en/child-safety"}},
 	// Conditions : date de leur dernier changement, à mettre à jour ici avec le texte (date_textes ne les concerne pas).
 	{id: "terms", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/conditions", "en": "/en/terms"}},
 	// Archives : texte figé (content/<langue>/<id>.html), jamais modifié après publication.
@@ -53,7 +55,7 @@ const defaultAlternate = "en"
 
 var (
 	mainNav   = []string{"home", "tester", "safety", "privacy", "contact"}
-	footerNav = []string{"legal", "privacy", "terms", "deletion", "safety", "contact", "tester"}
+	footerNav = []string{"legal", "privacy", "terms", "deletion", "safety", "child-safety", "contact", "tester"}
 )
 
 // aliases : adresses anciennes ou approchantes, redirigées (301).

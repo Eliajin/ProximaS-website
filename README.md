@@ -11,6 +11,7 @@ Tous les textes légaux sont des **brouillons à valider par un juriste**.
 | Présentation | `/` | `/en/` |
 | Devenir testeur | `/devenir-testeur` | `/en/become-a-tester` |
 | Sécurité | `/securite` | `/en/safety` |
+| Normes de sécurité des enfants (Google Play) | `/securite-enfants` | `/en/child-safety` |
 | Confidentialité | `/confidentialite` | `/en/privacy` |
 | Conditions | `/conditions` | `/en/terms` |
 | Suppression de compte | `/suppression-compte` | `/en/account-deletion` |
