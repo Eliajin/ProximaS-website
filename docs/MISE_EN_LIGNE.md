@@ -272,6 +272,19 @@ Les conditions ne changent pas : leur article 4 demande encore de choisir un mot
 
 À faire valider (juriste) : base légale de la connexion et ce que Google ou Apple apprend (article 9), qualification et transferts hors Union européenne de Google et Apple, durées, empreinte du compte d'une personne bannie, retrait automatique des connexions.
 
+## Retours du 03/12 (messagerie, propositions de moment, carte du ciel)
+
+Ordre : **le site d'abord, l'API aussitôt après** (l'information `2026-12-messages-propositions` de l'application renvoie vers proximas.be, et les textes disent les règles du serveur « à partir de la mise à jour de décembre 2026 » ; l'accueil, lui, les affirme sans date), puis le build 5.
+
+1. Avant l'API, sur le serveur : `grep -n '^DIRECT_CONTACTS_PER_DAY' ~/websites/prod/proximas/.env`. Une ligne présente garderait la limite que le site dit supprimée : la retirer. Ne pas ajouter `MEETUP_PROPOSALS_PER_WEEK` avec une autre valeur que 2 sans changer les textes.
+2. Si la publication a lieu après le 03/12/2026 : mettre à jour `date_textes` (`site.conf`), la date écrite dans `content/*/privacy.html` (section « Changements »), celle des descriptions des archives `privacy-v5` et `safety-v3` (`content/ui.json` et bandeaux) seulement si une autre version a été mise en ligne entre-temps, et côté ProximaS la date de l'information (`documents.json` et son essai).
+3. `make test`, `make docker`, commit, push, `deploy/build-prod.sh` du site.
+4. Relire `/`, `/confidentialite#message-direct`, `/confidentialite#messagerie`, `/securite`, `/confidentialite/version-5`, `/securite/version-3` et leurs équivalents anglais.
+5. Déployer l'API.
+6. Quand le build 5 est distribué sur Android **et** sur iPhone (tant que `lien_testflight` est rempli) : `build4_distribue = oui` et `build5_distribue = oui`, mettre à jour `date_textes`, `make test`, `make docker`, commit, push, `deploy/build-prod.sh`. `build5_distribue = oui` est refusé sans `build4_distribue = oui`.
+
+Les conditions ne changent pas (décision du propriétaire). À faire valider (juriste) : base légale des anciens textes gardés et du compteur des propositions, empreinte de l'adresse gardée sur le téléphone.
+
 ## Lot 7 (photos privées, conditions qui changent)
 
 Les textes sont écrits mais masqués. Dans `site.conf` :

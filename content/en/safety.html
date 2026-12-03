@@ -1,7 +1,7 @@
 <h1>Your safety</h1>
 <p class="chapo">What ProximaS does, what it cannot do, and the habits worth keeping.</p>
 {{- if and (on "build3_distribue") (not (val "lien_testflight"))}}
-<p class="note" id="distribution"><strong>Android only for now</strong>: build {{if on "build4_distribue"}}4{{else}}3{{end}} of the app is distributed to testers on Android. The iPhone version is not offered yet: none of the features described as arriving with build 3 or a later build is available on it.</p>
+<p class="note" id="distribution"><strong>Android only for now</strong>: build {{if on "build5_distribue"}}5{{else if on "build4_distribue"}}4{{else}}3{{end}} of the app is distributed to testers on Android. The iPhone version is not offered yet: none of the features described as arriving with build 3 or a later build is available on it.</p>
 {{- end}}
 
 <section id="urgence">
@@ -54,14 +54,15 @@
   <ul>
     <li><strong>Block</strong>, from a profile, a conversation or a lit star you received (called a “signal” before build 4): you no longer see each other and can no longer exchange. The person is not told.</li>
     <li><strong>Hide</strong> (from build 3{{if not (on "build3_distribue")}}, not yet distributed{{end}}): with “Hide this profile” you no longer see the person. They are not told and can still see you and write to you: to cut all contact, block them.</li>
-    <li><strong>Close</strong> (from build 3{{if not (on "build3_distribue")}}, not yet distributed{{end}}): “Close the conversation” sends a polite message and stops sending for both of you. Reading, reporting and blocking remain; only the person who closed it can reopen it.</li>
+    <li><strong>Close</strong> (from build 3{{if not (on "build3_distribue")}}, not yet distributed{{end}}): “Close the conversation” sends a polite message and stops sending for both of you. Reading, reporting and blocking remain; only the person who closed it can reopen it. From build 5{{if not (on "build5_distribue")}}, not yet distributed{{end}}, you can also close without sending anything; the conversation stays visible under “Extinguished constellation”.</li>
     <li><strong>Block in advance</strong> (from build 3{{if not (on "build3_distribue")}}, not yet distributed{{end}}): “Blocked addresses” stops the owner of a given email address from finding you, before any contact. Another address is not covered, and an existing contact is cut with “Block”.</li>
     <li><strong>Passing a star is not blocking</strong>: the same person can light up yours again from 24 hours later, but cannot write to you by direct message. If they insist, block them, and report them if it is harassment.</li>
-    <li><strong>Direct message</strong> (from build 4{{if not (on "build4_distribue")}}, not yet distributed{{end}}): a compatible person can write to you without your prior agreement. Nothing obliges you to reply: as long as you do not, they can send 3 messages at most, with no photo, album or meeting suggestion. You can close, hide, block or report. A direct message can also arrive on an older version of the app.</li>
+    <li><strong>Direct message</strong> (from build 4{{if not (on "build4_distribue")}}, not yet distributed{{end}}): a compatible person can write to you without your prior agreement. Nothing obliges you to reply: as long as you do not, they can send 3 messages at most, with no photo, album or meeting suggestion. From the December 2026 server update, one person can write to as many people as they like; a daily limit may be brought back in case of abuse. You can close, hide, block or report. A direct message can also arrive on an older version of the app.</li>
     <li><strong>Report</strong> a profile, a photo, a conversation or a lit star, with a reason: seems to be under 18, harassment or threats, unwanted sexual content,{{if on "lot7_serveur_deploye"}} content involving a minor,{{end}} scam or request for money, fake profile or impersonation, hateful or discriminatory remarks, other. The reported person is not told who reported them.</li>
     <li>For a conversation, the last 20 messages are attached only if you tick the box. Remember to do so if they show the problem.</li>
     <li>From build 3{{if not (on "build3_distribue")}}, not yet distributed{{end}}, specific reasons are added: misgendering or transphobia, biphobia, fetishisation, account run by two people or shared, account outside its space.</li>
     <li>You can still report after a block. A message deleted by its sender is still kept for 30 days: if you report the conversation and attach the messages, moderators can read it.</li>
+    <li>From build 5{{if not (on "build5_distribue")}}, not yet distributed{{end}}, a written message can be edited for 10 minutes; it shows “edited”. The old text is kept for 30 days, longer if a report holds it, and only moderators can read it, from a report that attaches the messages or concerns a minor.</li>
     <li>From build 3{{if not (on "build3_distribue")}}, not yet distributed{{end}}, “My reports” shows the status and outcome of each, with no details about the person concerned. A conversation that is no longer accessible can still be reported for 180 days after the last exchange (“Past conversations”).</li>
     <li>Reports are reviewed by a person. We aim to handle them within 24 hours, but cannot guarantee it: if you are in danger, do not wait for our reply.</li>
     <li>Without the app, write to {{mail}} (see <a href="{{page "contact"}}#signaler">how to report</a>).</li>
@@ -185,5 +186,5 @@
 
 <section id="versions">
   <h2>Previous version</h2>
-  <p><a href="{{page "safety-v2"}}">The page replaced by this one</a> and <a href="{{page "safety-v1"}}">an older version</a> remain available.</p>
+  <p><a href="{{page "safety-v3"}}">The page replaced by this one</a>, <a href="{{page "safety-v2"}}">the one from before sign-in with Google or Apple</a> and <a href="{{page "safety-v1"}}">an older version</a> remain available.</p>
 </section>

@@ -38,6 +38,9 @@
       <h3>Ton ciel d'étoiles</h3>
       {{- if on "build4_distribue"}}
       <p>Les personnes compatibles apparaissent comme des étoiles : 50 au maximum, réparties en constellations de 10, les plus proches au centre d'après la seule tranche de distance affichée. La place d'une étoile n'indique ni une direction ni une distance exacte ; celle d'une personne qui masque sa distance est tirée au hasard.</p>
+      {{- if on "build5_distribue"}}
+      <p>La carte d'une personne montre une question de son profil avec sa réponse ou, à défaut, le début de sa présentation, ce qu'elle cherche et jusqu'à 3 centres d'intérêt.</p>
+      {{- end}}
       {{- else}}
       <p>Les personnes compatibles apparaissent comme des étoiles : 50 au maximum, réparties en constellations de 10, des plus proches aux plus éloignées. La place d'une étoile à l'écran est décorative : elle n'indique ni une direction ni une distance exacte.</p>
       {{- end}}
@@ -81,11 +84,14 @@
     </div>
     <div class="carte">
       <h3>Écrire directement</h3>
-      <p>Depuis une fiche, tu peux aussi écrire sans accord préalable, à 5 nouvelles personnes par jour au plus. Tant qu'il n'y a pas de réponse : 3 messages au maximum, sans photo ni proposition de moment. Selon les réglages de la personne contactée, un message peut ne pas lui être remis, sans que tu en sois informé·e.</p>
+      <p>Depuis une fiche, tu peux aussi écrire sans accord préalable, à autant de personnes que tu veux ; une limite quotidienne peut être rétablie en cas d'abus. Tant qu'il n'y a pas de réponse : 3 messages au maximum, sans photo ni proposition de moment. Selon les réglages de la personne contactée, un message peut ne pas lui être remis, sans que tu en sois informé·e.</p>
     </div>
     <div class="carte">
       <h3>Discuter, puis se voir</h3>
-      <p>Messagerie en texte{{if on "photos_privees"}}, photos privées et albums (sans contrôle préalable ; captures d'écran bloquées sur Android seulement){{end}} et proposition d'un moment (activité, date, heure), sans partage de lieu. Les notifications, facultatives, disent seulement « Tu as du nouveau ».</p>
+      <p>Messagerie en texte{{if on "photos_privees"}}, photos privées et albums (sans contrôle préalable ; captures d'écran bloquées sur Android seulement){{end}} et proposition d'un moment (activité, date, heure), sans partage de lieu : 2 propositions par compte sur 7 jours, toutes conversations confondues. Les notifications, facultatives, disent seulement « Tu as du nouveau ».</p>
+      {{- if on "build5_distribue"}}
+      <p>Tu peux aussi laisser l'autre personne choisir le jour et l'heure, modifier un message écrit pendant 10 minutes (il affiche « modifié »){{if on "photos_privees"}}, réagir à une photo éphémère reçue sans la rouvrir{{end}} et clore une conversation sans rien envoyer.</p>
+      {{- end}}
     </div>
   </div>
   {{- else}}
@@ -101,7 +107,7 @@
     </div>
     <div class="carte">
       <h3>Discuter, puis se voir</h3>
-      <p>Messagerie en texte{{if on "photos_privees"}}, photos privées et albums (sans contrôle préalable ; captures d'écran bloquées sur Android seulement){{end}} et proposition d'un moment (activité, date, heure), sans partage de lieu. Les notifications, facultatives, disent seulement « Tu as du nouveau ».</p>
+      <p>Messagerie en texte{{if on "photos_privees"}}, photos privées et albums (sans contrôle préalable ; captures d'écran bloquées sur Android seulement){{end}} et proposition d'un moment (activité, date, heure), sans partage de lieu : 2 propositions par compte sur 7 jours, toutes conversations confondues. Les notifications, facultatives, disent seulement « Tu as du nouveau ».</p>
     </div>
   </div>
   {{- end}}

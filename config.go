@@ -69,6 +69,7 @@ var fields = []fieldSpec{
 	{"lot8_serveur_deploye", toggle, "API du lot 8 déployée (favoris, « vu », saisie en cours, mise à jour)"},
 	{"build3_distribue", toggle, "build 3 distribué aux testeurs (Android seulement tant que lien_testflight est vide)"},
 	{"build4_distribue", toggle, "build 4 distribué : nouveautés annoncées sur l'accueil, sans « pas encore distribué »"},
+	{"build5_distribue", toggle, "build 5 distribué : nouveautés annoncées sur l'accueil, sans « pas encore distribué »"},
 	{"connexion_google_apple", toggle, "connexion avec Google ou Apple ouverte (au moins un fournisseur) : citée sur l'accueil"},
 }
 
@@ -178,6 +179,9 @@ func (c *Config) validate() error {
 	}
 	if c.On("build4_distribue") && !c.On("build3_distribue") {
 		return fmt.Errorf("site.conf : build4_distribue = oui exige build3_distribue = oui")
+	}
+	if c.On("build5_distribue") && !c.On("build4_distribue") {
+		return fmt.Errorf("site.conf : build5_distribue = oui exige build4_distribue = oui")
 	}
 	if c.On("connexion_google_apple") && !c.On("build4_distribue") {
 		return fmt.Errorf("site.conf : connexion_google_apple = oui exige build4_distribue = oui")

@@ -38,6 +38,9 @@
       <h3>Your sky of stars</h3>
       {{- if on "build4_distribue"}}
       <p>Compatible people appear as stars: 50 at most, grouped in constellations of 10, the closest in the centre based only on the distance band shown. Where a star sits shows neither a direction nor an exact distance; people who hide their distance are placed at random.</p>
+      {{- if on "build5_distribue"}}
+      <p>A person's card shows a question from their profile with the answer or, failing that, the start of their About me, what they are looking for and up to 3 interests.</p>
+      {{- end}}
       {{- else}}
       <p>Compatible people appear as stars: 50 at most, grouped in constellations of 10, from the nearest to the farthest. Where a star sits on screen is decorative: it shows neither a direction nor an exact distance.</p>
       {{- end}}
@@ -81,11 +84,14 @@
     </div>
     <div class="carte">
       <h3>Write directly</h3>
-      <p>From a profile, you can also write without prior agreement, to 5 new people a day at most. Until there is a reply: 3 messages at most, with no photo and no meeting suggestion. Depending on the settings of the person contacted, a message may not be delivered to them, without you being told.</p>
+      <p>From a profile, you can also write without prior agreement, to as many people as you like; a daily limit may be brought back in case of abuse. Until there is a reply: 3 messages at most, with no photo and no meeting suggestion. Depending on the settings of the person contacted, a message may not be delivered to them, without you being told.</p>
     </div>
     <div class="carte">
       <h3>Chat, then meet</h3>
-      <p>Text messaging{{if on "photos_privees"}}, private photos and albums (not checked beforehand; screenshots blocked on Android only){{end}} and a way to suggest a time to meet (activity, date, hour), without sharing a location. Notifications are optional and only say “You have something new”.</p>
+      <p>Text messaging{{if on "photos_privees"}}, private photos and albums (not checked beforehand; screenshots blocked on Android only){{end}} and a way to suggest a time to meet (activity, date, hour), without sharing a location: 2 suggestions per account over 7 days, across all conversations. Notifications are optional and only say “You have something new”.</p>
+      {{- if on "build5_distribue"}}
+      <p>You can also let the other person choose the day and time, edit a written message for 10 minutes (it shows “edited”){{if on "photos_privees"}}, react to a disappearing photo you received without reopening it{{end}} and close a conversation without sending anything.</p>
+      {{- end}}
     </div>
   </div>
   {{- else}}
@@ -101,7 +107,7 @@
     </div>
     <div class="carte">
       <h3>Chat, then meet</h3>
-      <p>Text messaging{{if on "photos_privees"}}, private photos and albums (not checked beforehand; screenshots blocked on Android only){{end}} and a way to suggest a time to meet (activity, date, hour), without sharing a location. Notifications are optional and only say “You have something new”.</p>
+      <p>Text messaging{{if on "photos_privees"}}, private photos and albums (not checked beforehand; screenshots blocked on Android only){{end}} and a way to suggest a time to meet (activity, date, hour), without sharing a location: 2 suggestions per account over 7 days, across all conversations. Notifications are optional and only say “You have something new”.</p>
     </div>
   </div>
   {{- end}}

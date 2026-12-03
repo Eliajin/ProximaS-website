@@ -15,9 +15,9 @@ for _ in $(seq 1 30); do curl -fsS "$BASE/api/health" >/dev/null 2>&1 && break; 
 health="$(curl -fsS "$BASE/api/health")" || fail "/api/health"
 echo "sante : $health"
 
-for p in / /mentions-legales /confidentialite /conditions /conditions/version-1 /confidentialite/version-1 /confidentialite/version-2 /confidentialite/version-3 /confidentialite/version-4 /securite/version-1 /securite/version-2 \
+for p in / /mentions-legales /confidentialite /conditions /conditions/version-1 /confidentialite/version-1 /confidentialite/version-2 /confidentialite/version-3 /confidentialite/version-4 /confidentialite/version-5 /securite/version-1 /securite/version-2 /securite/version-3 \
   /suppression-compte /securite /securite-enfants /contact /devenir-testeur \
-  /en/ /en/become-a-tester /en/legal-notice /en/privacy /en/terms /en/account-deletion /en/safety /en/child-safety /en/contact /en/privacy/version-1 /en/privacy/version-2 /en/privacy/version-3 /en/privacy/version-4 /en/safety/version-1 /en/safety/version-2 /en/terms/version-1 \
+  /en/ /en/become-a-tester /en/legal-notice /en/privacy /en/terms /en/account-deletion /en/safety /en/child-safety /en/contact /en/privacy/version-1 /en/privacy/version-2 /en/privacy/version-3 /en/privacy/version-4 /en/privacy/version-5 /en/safety/version-1 /en/safety/version-2 /en/safety/version-3 /en/terms/version-1 \
   /robots.txt /sitemap.xml /favicon.ico /static/style.css /static/fonts/Jost-Variable.ttf; do
   [ "$(curl -s -o /dev/null -w '%{http_code}' "$BASE$p")" = 200 ] || fail "$p"
 done

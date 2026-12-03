@@ -24,6 +24,10 @@ func load(t *testing.T, change map[string]string) *Config {
 	if _, asked := change["connexion_google_apple"]; !asked && c.values["build4_distribue"] == "non" {
 		c.values["connexion_google_apple"] = "non"
 	}
+	// Même règle pour le build 5, qui exige le build 4.
+	if _, asked := change["build5_distribue"]; !asked && c.values["build4_distribue"] == "non" {
+		c.values["build5_distribue"] = "non"
+	}
 	if err := c.validate(); err != nil {
 		t.Fatal(err)
 	}
@@ -66,6 +70,7 @@ func variants(t *testing.T) map[string]*Config {
 		"lot 8":              load(t, map[string]string{"lot8_serveur_deploye": "oui"}),
 		"build 3 distribué":  load(t, map[string]string{"build3_distribue": "oui"}),
 		"build 4 distribué":  load(t, map[string]string{"build4_distribue": "oui", "connexion_google_apple": "non"}),
+		"build 5 distribué":  load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui"}),
 		"connexion ouverte":  load(t, map[string]string{"build4_distribue": "oui", "connexion_google_apple": "oui"}),
 	}
 }
@@ -620,6 +625,60 @@ func TestExternalSignInFollowsConfiguration(t *testing.T) {
 		for _, id := range []string{"privacy", "safety", "deletion", "contact"} {
 			has(now, lang, id, `datetime="2026-12-01">`+w[2], true)
 		}
+	}
+}
+
+// Retours du 03/12 : les règles du serveur sont dites sans réserve de distribution, les nouveautés de l'application
+// suivent build5_distribue ; la limite quotidienne de message direct a disparu des pages en vigueur.
+func TestBuild5FollowsConfiguration(t *testing.T) {
+	old := build(t, load(t, map[string]string{"build4_distribue": "non"}))
+	before := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "non"}))
+	after := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui"}))
+	has := func(s *Site, lang, id, needle string, want bool) {
+		t.Helper()
+		if got := strings.Contains(html.UnescapeString(htmlOf(t, s, lang, id)), needle); got != want {
+			t.Errorf("%s/%s : présence de « %s » = %v, attendu %v", lang, id, needle, got, want)
+		}
+	}
+	for lang, w := range map[string]struct {
+		gone, pending, extinct, quota string
+		home                          []string
+		current                       [2]string
+	}{
+		"fr": {"5 nouvelles personnes", "build 5, pas encore distribué", "Constellation éteinte", "2 propositions par compte sur 7 jours",
+			[]string{"modifier un message écrit pendant 10 minutes", "clore une conversation sans rien envoyer", "La carte d'une personne"},
+			[2]string{"/confidentialite", "/securite"}},
+		"en": {"5 new people", "build 5, not yet distributed", "Extinguished constellation", "2 suggestions per account over 7 days",
+			[]string{"edit a written message for 10 minutes", "close a conversation without sending anything", "A person's card"},
+			[2]string{"/en/privacy", "/en/safety"}},
+	} {
+		for _, s := range []*Site{old, before, after} {
+			for _, id := range []string{"home", "privacy", "safety", "contact", "deletion", "terms"} {
+				has(s, lang, id, w.gone, false)
+			}
+			has(s, lang, "home", w.quota, true)
+			for _, id := range []string{"privacy", "safety"} {
+				has(s, lang, id, w.extinct, true)
+			}
+		}
+		for _, needle := range w.home {
+			has(old, lang, "home", needle, false)
+			has(before, lang, "home", needle, false)
+			has(after, lang, "home", needle, true)
+		}
+		for _, id := range []string{"privacy", "safety"} {
+			has(before, lang, id, w.pending, true)
+			has(after, lang, id, w.pending, false)
+		}
+		for id, current := range map[string]string{"privacy-v5": w.current[0], "safety-v3": w.current[1]} {
+			has(before, lang, id, w.extinct, false)
+			has(before, lang, id, `href="`+current+`"`, true)
+			has(before, lang, id, `datetime="2026-12-01"`, true)
+		}
+		has(before, lang, "privacy", `href="`+w.current[0]+`/version-5"`, true)
+		has(before, lang, "safety", `href="`+w.current[1]+`/version-3"`, true)
+		has(before, lang, "safety-v3", `href="`+w.current[0]+`#`, false)
+		has(before, lang, "safety-v3", `href="`+w.current[0]+`/version-5#connexion"`, true)
 	}
 }
 

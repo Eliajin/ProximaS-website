@@ -1,7 +1,7 @@
 <h1>Ta sécurité</h1>
 <p class="chapo">Ce que fait ProximaS, ce qu'il ne peut pas faire, et les réflexes à garder.</p>
 {{- if and (on "build3_distribue") (not (val "lien_testflight"))}}
-<p class="note" id="distribution"><strong>Sur Android seulement pour l'instant</strong> : le build {{if on "build4_distribue"}}4{{else}}3{{end}} de l'application est distribué aux testeurs sur Android. La version iPhone n'est pas encore proposée : aucune des fonctions décrites comme arrivant avec le build 3 ou un build suivant n'y est disponible.</p>
+<p class="note" id="distribution"><strong>Sur Android seulement pour l'instant</strong> : le build {{if on "build5_distribue"}}5{{else if on "build4_distribue"}}4{{else}}3{{end}} de l'application est distribué aux testeurs sur Android. La version iPhone n'est pas encore proposée : aucune des fonctions décrites comme arrivant avec le build 3 ou un build suivant n'y est disponible.</p>
 {{- end}}
 
 <section id="urgence">
@@ -54,14 +54,15 @@
   <ul>
     <li><strong>Bloquer</strong>, depuis un profil, une conversation ou un astre reçu (appelé « signal » avant le build 4) : vous ne vous voyez plus et ne pouvez plus échanger. La personne n'est pas prévenue.</li>
     <li><strong>Masquer</strong> (à partir du build 3{{if not (on "build3_distribue")}}, pas encore distribué{{end}}) : « Masquer ce profil » fait que tu ne vois plus la personne. Elle n'est pas prévenue et peut toujours te voir et t'écrire : pour couper tout contact, bloque-la.</li>
-    <li><strong>Clore</strong> (à partir du build 3{{if not (on "build3_distribue")}}, pas encore distribué{{end}}) : « Clore la conversation » envoie un message courtois et ferme les envois pour vous deux. La lecture, le signalement et le blocage restent ; seule la personne qui a clos peut rouvrir.</li>
+    <li><strong>Clore</strong> (à partir du build 3{{if not (on "build3_distribue")}}, pas encore distribué{{end}}) : « Clore la conversation » envoie un message courtois et ferme les envois pour vous deux. La lecture, le signalement et le blocage restent ; seule la personne qui a clos peut rouvrir. À partir du build 5{{if not (on "build5_distribue")}}, pas encore distribué{{end}}, tu peux aussi clore sans rien envoyer ; la conversation reste visible dans « Constellation éteinte ».</li>
     <li><strong>Bloquer d'avance</strong> (à partir du build 3{{if not (on "build3_distribue")}}, pas encore distribué{{end}}) : « Adresses bloquées » empêche la personne qui possède une adresse e-mail précise de te trouver, avant tout contact. Une autre adresse n'est pas couverte, et un contact déjà établi se coupe avec « Bloquer ».</li>
     <li><strong>Passer un astre ne bloque pas</strong> : la même personne peut rallumer le tien à partir de 24 heures plus tard, mais elle ne peut pas t'écrire par message direct. Si elle insiste, bloque-la, et signale-la en cas de harcèlement.</li>
-    <li><strong>Message direct</strong> (à partir du build 4{{if not (on "build4_distribue")}}, pas encore distribué{{end}}) : une personne compatible peut t'écrire sans ton accord préalable. Rien ne t'oblige à répondre : tant que tu ne réponds pas, elle envoie 3 messages au plus, sans photo, album ni proposition de moment. Tu peux clore, masquer, bloquer ou signaler. Un message direct peut aussi arriver sur une version plus ancienne de l'application.</li>
+    <li><strong>Message direct</strong> (à partir du build 4{{if not (on "build4_distribue")}}, pas encore distribué{{end}}) : une personne compatible peut t'écrire sans ton accord préalable. Rien ne t'oblige à répondre : tant que tu ne réponds pas, elle envoie 3 messages au plus, sans photo, album ni proposition de moment. À partir de la mise à jour du serveur de décembre 2026, une même personne peut écrire à autant de personnes qu'elle veut ; une limite quotidienne peut être rétablie en cas d'abus. Tu peux clore, masquer, bloquer ou signaler. Un message direct peut aussi arriver sur une version plus ancienne de l'application.</li>
     <li><strong>Signaler</strong> un profil, une photo, une conversation ou un astre, avec un motif : semble avoir moins de 18 ans, harcèlement ou menaces, contenu sexuel non désiré,{{if on "lot7_serveur_deploye"}} contenu impliquant un mineur,{{end}} arnaque ou demande d'argent, faux profil ou usurpation, propos haineux ou discriminatoires, autre. La personne signalée n'apprend pas qui l'a signalée.</li>
     <li>Pour une conversation, les 20 derniers messages ne sont joints que si tu coches la case. Pense à le faire s'ils montrent le problème.</li>
     <li>À partir du build 3{{if not (on "build3_distribue")}}, pas encore distribué{{end}}, des motifs précis s'ajoutent : mégenrage ou transphobie, biphobie, fétichisation, compte tenu à deux ou partagé, compte hors de son espace.</li>
     <li>Signaler reste possible après un blocage. Un message supprimé par son auteur est encore gardé 30 jours : si tu signales la conversation en joignant les messages, la modération peut le lire.</li>
+    <li>À partir du build 5{{if not (on "build5_distribue")}}, pas encore distribué{{end}}, un message écrit peut être modifié pendant 10 minutes ; il affiche « modifié ». L'ancien texte est gardé 30 jours, plus longtemps si un signalement le retient, et seule la modération peut le lire, à partir d'un signalement qui joint les messages ou concerne un mineur.</li>
     <li>À partir du build 3{{if not (on "build3_distribue")}}, pas encore distribué{{end}}, « Mes signalements » montre l'état et l'issue de chacun, sans détail sur la personne visée. Une conversation devenue inaccessible peut encore être signalée pendant 180 jours après le dernier échange (« Conversations passées »).</li>
     <li>Les signalements sont examinés par une personne. Nous visons un traitement sous 24 heures, sans pouvoir le garantir : en cas de danger, n'attends pas notre réponse.</li>
     <li>Sans l'application, écris à {{mail}} (voir <a href="{{page "contact"}}#signaler">comment signaler</a>).</li>
@@ -185,5 +186,5 @@
 
 <section id="versions">
   <h2>Version précédente</h2>
-  <p><a href="{{page "safety-v2"}}">La page remplacée par celle-ci</a> et <a href="{{page "safety-v1"}}">une version plus ancienne</a> restent consultables.</p>
+  <p><a href="{{page "safety-v3"}}">La page remplacée par celle-ci</a>, <a href="{{page "safety-v2"}}">celle d'avant la connexion avec Google ou Apple</a> et <a href="{{page "safety-v1"}}">une version plus ancienne</a> restent consultables.</p>
 </section>

@@ -10,6 +10,8 @@ Sommaire :
 - D. Texte proposé en français (version qui ferait foi)
 - E. Texte proposé en anglais
 
+Retouche du 03/12/2026 : la limite quotidienne du message direct est retirée du texte proposé. Le reste du projet n'a pas été revu pour les changements du 03/12 (messages modifiables, propositions de moment limitées et au choix, clôture sans message, carte du ciel, heure des réactions) : à reprendre avant publication, voir la politique de confidentialité en vigueur.
+
 ## A. Pour comprendre en deux minutes
 
 - **ProximaS** est une application de rencontres de proximité réservée aux adultes, éditée par une personne seule établie en Belgique. Elle est en bêta (test), gratuite, sans achat ni publicité à ce jour. Un lancement en Europe est visé.
@@ -277,7 +279,7 @@ Ces réglages réduisent ce que les autres voient ; ils n'effacent pas ce qui a 
 
 #### Message direct
 
-- Une personne compatible peut t'écrire depuis ta fiche **sans accord préalable**, et toi de même : 2000 caractères au maximum, 5 nouvelles personnes par jour au plus.
+- Une personne compatible peut t'écrire depuis ta fiche **sans accord préalable**, et toi de même : 2000 caractères au maximum, sans limite quotidienne de personnes ; une limite peut être rétablie en cas d'abus.
 - Tant que la personne contactée n'a pas répondu, celle qui a ouvert la conversation envoie **3 messages au plus**, le premier compris, sans photo, album ni proposition de moment. Supprimer un message ne rend pas de place ; un message de clôture compte parmi eux. Une réaction ou la clôture par la personne contactée ne valent pas réponse.
 - Pas de message direct si une conversation existe déjà, ou si ton astre vers cette personne est en attente, a été passé, ou est resté sans réponse et date de moins de 30 jours. Si c'est elle qui a allumé le tien, ton message y répond.
 - Rien ne t'oblige à répondre. Tu peux clore la conversation, masquer, bloquer ou signaler.
@@ -576,7 +578,7 @@ These settings reduce what others see; they do not erase what has already been s
 
 #### Direct message
 
-- A compatible person can write to you from your profile **without your prior agreement**, and you can do the same: 2000 characters at most, 5 new people a day at most.
+- A compatible person can write to you from your profile **without your prior agreement**, and you can do the same: 2000 characters at most, with no daily limit on people; a limit may be brought back in case of abuse.
 - Until the person contacted has replied, whoever opened the conversation can send **3 messages at most**, including the first one, with no photo, album or meeting suggestion. Deleting a message does not free up a place; a closing message counts as one of them. A reaction or a closure by the person contacted is not a reply.
 - No direct message if a conversation already exists, or if your lit star to that person is pending, was passed, or went unanswered and is less than 30 days old. If they are the one who lit yours, your message replies to it.
 - You never have to reply. You can close the conversation, hide, block or report.

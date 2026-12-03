@@ -16,6 +16,8 @@ Page de présentation honnête de l'application (concept, Mon ciel, envie du mom
 - Projet de conditions version 3 (FR et EN), non publié : `docs/PROJET_CONDITIONS_V3.md`, à faire relire par un juriste.
 - Champs à remplir : `make champs`.
 
+- 03/12 : textes des retours du 03/12 prêts en local (site à déployer juste avant l'API) : plus de limite quotidienne de message direct, message modifiable, propositions de moment, clôture sans message, carte du ciel, notifications ; archives `confidentialite/version-5` et `securite/version-3`. `build5_distribue = non`.
+
 ## Pile
 
 Go (bibliothèque standard), HTML et CSS, Docker, Cloudflared. Port 127.0.0.1:8098.
