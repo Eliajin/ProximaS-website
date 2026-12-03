@@ -34,17 +34,20 @@ var pageDefs = []pageDef{
 	// Normes de sécurité des enfants (exigence de Google Play) : adresse stable, donnée à la Play Console. Date propre à la page.
 	{id: "child-safety", legal: true, date: "2026-12-02", paths: map[string]string{"fr": "/securite-enfants", "en": "/en/child-safety"}},
 	// Conditions : date de leur dernier changement, à mettre à jour ici avec le texte (date_textes ne les concerne pas).
-	{id: "terms", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/conditions", "en": "/en/terms"}},
+	{id: "terms", legal: true, date: "2026-12-04", paths: map[string]string{"fr": "/conditions", "en": "/en/terms"}},
 	// Archives : texte figé (content/<langue>/<id>.html), jamais modifié après publication.
 	{id: "terms-v1", legal: true, date: "2026-11-26", paths: map[string]string{"fr": "/conditions/version-1", "en": "/en/terms/version-1"}},
+	{id: "terms-v2", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/conditions/version-2", "en": "/en/terms/version-2"}},
 	{id: "privacy-v1", legal: true, date: "2026-11-26", paths: map[string]string{"fr": "/confidentialite/version-1", "en": "/en/privacy/version-1"}},
 	{id: "privacy-v2", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/confidentialite/version-2", "en": "/en/privacy/version-2"}},
 	{id: "privacy-v3", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/confidentialite/version-3", "en": "/en/privacy/version-3"}},
 	{id: "privacy-v4", legal: true, date: "2026-11-29", paths: map[string]string{"fr": "/confidentialite/version-4", "en": "/en/privacy/version-4"}},
 	{id: "privacy-v5", legal: true, date: "2026-12-01", paths: map[string]string{"fr": "/confidentialite/version-5", "en": "/en/privacy/version-5"}},
+	{id: "privacy-v6", legal: true, date: "2026-12-03", paths: map[string]string{"fr": "/confidentialite/version-6", "en": "/en/privacy/version-6"}},
 	{id: "safety-v1", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/securite/version-1", "en": "/en/safety/version-1"}},
 	{id: "safety-v2", legal: true, date: "2026-11-29", paths: map[string]string{"fr": "/securite/version-2", "en": "/en/safety/version-2"}},
 	{id: "safety-v3", legal: true, date: "2026-12-01", paths: map[string]string{"fr": "/securite/version-3", "en": "/en/safety/version-3"}},
+	{id: "safety-v4", legal: true, date: "2026-12-03", paths: map[string]string{"fr": "/securite/version-4", "en": "/en/safety/version-4"}},
 	{id: "deletion", legal: true, paths: map[string]string{"fr": "/suppression-compte", "en": "/en/account-deletion"}},
 	{id: "contact", legal: true, paths: map[string]string{"fr": "/contact", "en": "/en/contact"}},
 	{id: "legal", legal: true, paths: map[string]string{"fr": "/mentions-legales", "en": "/en/legal-notice"}},

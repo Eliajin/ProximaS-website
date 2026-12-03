@@ -23,6 +23,8 @@ Retouche du 03/12/2026 : la limite quotidienne du message direct est retirée du
 - **Ce que ce projet ne fait pas** : il n'affirme aucune base légale et ne tranche aucune question de droit (voir partie C). Les articles marqués « inchangé » sont recopiés de la version en vigueur ; ils n'ont jamais été relus par un juriste non plus.
 - **Repères** : les mots entre crochets en majuscules sont à compléter avant publication. La numérotation des 17 articles ne change pas (des pages et l'application renvoient vers certains d'entre eux) ; les nouveautés sont des sous-parties.
 
+Retouche du 04/12/2026 : les règles des photos en vigueur depuis le 04/12 sont reprises (articles 5, 6 et 9, FR et EN). Le mode test de la bêta (version en vigueur, article 7) n'est pas repris : à décider selon que l'outil existe encore à la publication. L'adresse `/conditions/version-2` est prise : la version remplacée par la version 3 sera archivée en `/conditions/version-3`.
+
 ## B. Ce qui change, article par article
 
 | Article | Ancien (version en vigueur) | Nouveau (projet) | Pourquoi |
@@ -34,7 +36,7 @@ Retouche du 03/12/2026 : la limite quotidienne du message direct est retirée du
 | 3. Réservé aux adultes | Âge de 18 ans, compte unique, empreinte de l'adresse e-mail | Mêmes règles quel que soit le moyen d'inscription ; empreinte du compte Google ou Apple lié aussi ; recréation interdite par tout moyen | Création de compte avec Google ou Apple (build 4) |
 | 4. Ton compte | Mot de passe, trois accords séparés, rectification | Mot de passe ou, quand l'application le propose, Google ou Apple (sous-partie : ajout, retrait, retrait automatique, services de tiers) ; blocage de la connexion par mot de passe et e-mail d'avertissement ; accords facultatifs « Sans lendemain » et « Position » | Nouveaux moyens de connexion ; mesure automatique sur le compte ; nouveaux accords |
 | 5. Règles | Liste d'interdits, nudité, enfants | Ajout des règles de la charte (compte tenu à plusieurs ou prêté, se présenter faussement, mégenrage et haine, fétichisation, apparence) ; « signaux » devient « astres allumés » ; présentation, note privée et sorties citées | La charte est affichée dans l'application et annonce que les conditions font foi : les règles sanctionnables doivent y figurer |
-| 6. Tes contenus | | Inchangé | |
+| 6. Tes contenus | « Tes photos ne doivent montrer que toi » (jusqu'au 03/12) | Renvoi aux règles des photos de l'article 5 ; photos privées : soi seul (comme la version du 04/12) | Moments entre amis admis en photos secondaires |
 | 7. Ton ciel | 5 constellations, ordre mélangé chaque jour ; peu de filtres | Ordre selon la tranche de distance affichée (les plus proches d'abord), hasard dans une même tranche ; liste complète des filtres ; exclusions à jour ; mode voyage | L'ordre décrit n'est plus exact ; filtres et exclusions ajoutés |
 | 7, sous-parties « Qui peut te voir », « Pays à risque », « Mode voyage » | Absent (une ligne sur les profils invisibles) | Réglages de visibilité ; masquage automatique dans les pays à risque et ses limites ; voyage | Réglages qui changent ce que les autres voient ; mesure automatique |
 | 8. « Signaux et limites », devenu « Allumer l'astre, messages directs et limites » | 5 signaux par jour, expiration, délais | Mêmes limites sous le nouveau nom ; mise en avant ; fin du « coup d'œil » ; message direct et ses limites | Nouveau nom, nouveau moyen d'écrire sans accord préalable |
@@ -189,7 +191,7 @@ Il est interdit :
 - de publier ou d'envoyer des propos haineux ou discriminatoires, notamment transphobes, biphobes ou homophobes, et de mégenrer volontairement une personne : utilise le prénom et le genre qu'elle donne ;
 - de réduire une personne à son identité, son corps ou son origine (fétichisation) ;
 - de publier ou d'envoyer de la nudité ou un contenu sexuellement explicite, où que ce soit ;
-- de publier la photo d'une autre personne, d'usurper une identité ou de créer un faux profil ;
+- de publier la photo d'une autre personne sans toi, ou de montrer une personne sans son accord (voir les règles des photos ci-dessous), d'usurper une identité ou de créer un faux profil ;
 - de tenir un compte à plusieurs, de prêter ton compte ou d'en créer un pour quelqu'un d'autre. L'indication « à deux » d'un profil personnel est permise : le compte reste celui d'une seule personne ;
 - de te présenter faussement, sur qui tu es ou sur ce que tu cherches, pour atteindre des personnes qui ne le cherchent pas ;
 - de demander de l'argent, des cadeaux, des codes ou des placements, de faire de la publicité, du démarchage, de la prostitution ou toute activité commerciale ;
@@ -199,6 +201,16 @@ Il est interdit :
 - de faire quoi que ce soit d'illégal.
 
 Personne n'a à « ressembler » à un genre. Une photo, une voix ou un corps ne suffisent pas pour signaler un compte, et la modération ne sanctionne rien sur la seule apparence.
+
+#### Photos de profil
+
+- **Photo principale** : tu dois y apparaître, visage visible.
+- **Photos secondaires** : elles peuvent montrer, par exemple, un animal, un lieu ou un moment entre amis.
+- **Les autres personnes** : une photo sur laquelle quelqu'un d'autre est reconnaissable n'est admise qu'en photo secondaire, si tu y apparais aussi et si chaque personne reconnaissable est adulte et d'accord pour que la photo soit publiée. Si une personne retire son accord, retire la photo.
+- **Toujours interdit** : la photo d'une autre personne sans toi, te faire passer pour quelqu'un d'autre, et toute photo montrant un mineur, même de ta famille et même avec l'accord de ses parents.
+- **Examen automatique** : sur nos propres serveurs, un examen détecte seulement si un visage se voit, sans reconnaissance ni identification. Il ne prouve pas que ce visage est le tien et ne remplace pas le contrôle par une personne.
+- **En cas d'erreur** : quand une photo est refusée parce qu'aucun visage n'est reconnu, tu peux demander une vérification dans l'application ; une personne de la modération regarde la photo, puis l'accepte ou la refuse avec un motif.
+- **Photos déjà envoyées** : elles sont examinées aussi. L'examen ne les retire pas et ne les déplace pas.
 
 #### Nudité et contenu sexuellement explicite : interdits partout
 
@@ -223,9 +235,9 @@ ProximaS interdit tout abus et toute exploitation sexuels des enfants : tout con
 
 Tes photos et tes textes restent à toi. Tu nous autorises seulement, gratuitement et sans exclusivité, à les enregistrer, les redimensionner, les contrôler et les montrer aux personnes concernées, dans la mesure nécessaire au fonctionnement et à la sécurité du service. Cette autorisation prend fin avec leur suppression, sous réserve des durées de conservation de la politique de confidentialité (https://proximas.be/confidentialite#durees).
 
-Tu garantis avoir le droit de publier ce que tu publies. Tes photos ne doivent montrer que toi.
+Tu garantis avoir le droit de publier ce que tu publies. Tes photos de profil doivent respecter les règles des photos (article 5).
 
-Les photos privées (https://proximas.be/confidentialite#photos-privees) et les albums sont facultatifs. Ils ne sont contrôlés par personne avant leur envoi : tu es responsable de ce que tu envoies, et les règles ci-dessus s'y appliquent, dont l'interdiction du contenu sexuellement explicite. N'envoie que des images que tu as le droit de partager, à une personne qui souhaite les recevoir. Les captures d'écran sont bloquées sur Android seulement, pas sur iPhone.
+Les photos privées (https://proximas.be/confidentialite#photos-privees) et les albums sont facultatifs. Tes photos privées et tes albums ne doivent montrer aucune autre personne que toi. Ils ne sont contrôlés par personne avant leur envoi : tu es responsable de ce que tu envoies, et les règles ci-dessus s'y appliquent, dont l'interdiction du contenu sexuellement explicite. N'envoie que des images que tu as le droit de partager, à une personne qui souhaite les recevoir. Les captures d'écran sont bloquées sur Android seulement, pas sur iPhone.
 
 ### 7. Comment ton ciel est composé et qui peut te voir
 
@@ -311,6 +323,7 @@ Ces valeurs peuvent évoluer ; cette page est alors mise à jour.
 **Contrôles et examen**
 
 - Les photos de profil sont contrôlées par une personne avant publication. Les photos privées ne sont pas contrôlées avant leur envoi, et la modération n'y accède qu'au travers d'un signalement.
+- Une détection automatique vérifie qu'un visage se voit avant qu'une photo de profil devienne la photo principale ; une vérification par une personne peut être demandée (article 5).
 - Le prénom, les réponses de profil, la présentation, la note privée et les annonces de sorties peuvent être repérés par une liste de mots pour relecture. Les messages privés ne sont pas relus automatiquement.
 - Les signalements sont examinés par une personne ; nous visons un traitement sous 24 heures, sans pouvoir le garantir.
 
@@ -488,7 +501,7 @@ It is forbidden to:
 - post or send hateful or discriminatory statements, including transphobic, biphobic or homophobic ones, or deliberately misgender a person: use the name and gender they give;
 - reduce a person to their identity, body or origin (fetishisation);
 - post or send nudity or sexually explicit content, anywhere;
-- post someone else's photo, impersonate anyone or create a fake profile;
+- post a photo of someone else without you, or show a person without their agreement (see the photo rules below), impersonate anyone or create a fake profile;
 - run an account as several people, lend your account or create one for someone else. The “as a couple” note on a personal profile is allowed: the account still belongs to one person;
 - misrepresent who you are or what you are looking for in order to reach people who are not looking for it;
 - ask for money, gifts, codes or investments, advertise, solicit, engage in prostitution or any commercial activity;
@@ -498,6 +511,16 @@ It is forbidden to:
 - do anything illegal.
 
 Nobody has to “look like” a gender. A photo, a voice or a body is not enough to report an account, and moderation sanctions nothing on appearance alone.
+
+#### Profile photos
+
+- **Main photo**: you must appear on it, with your face visible.
+- **Secondary photos**: they can show, for example, a pet, a place or time with friends.
+- **Other people**: a photo on which someone else can be recognised is only allowed as a secondary photo, if you appear on it too and if every recognisable person is an adult and agrees to the photo being published. If a person withdraws their agreement, remove the photo.
+- **Always forbidden**: a photo of someone else without you, passing yourself off as someone else, and any photo showing a minor, even from your family and even with their parents' agreement.
+- **Automatic check**: on our own servers, a check only detects whether a face can be seen, with no recognition or identification. It does not prove that the face is yours and does not replace checking by a person.
+- **In case of error**: when a photo is refused because no face is recognised, you can ask for a review in the app; a moderator looks at the photo, then accepts or refuses it with a reason.
+- **Photos already uploaded**: they are checked too. The check does not remove or move them.
 
 #### Nudity and sexually explicit content: forbidden everywhere
 
@@ -522,9 +545,9 @@ ProximaS prohibits all child sexual abuse and exploitation: any sexual content i
 
 Your photos and texts remain yours. You only allow us, free of charge and on a non-exclusive basis, to store, resize, check and show them to the people concerned, as far as needed to run and secure the service. This permission ends when they are deleted, subject to the retention periods in the privacy policy (https://proximas.be/en/privacy#durees).
 
-You guarantee that you have the right to post what you post. Your photos must only show you.
+You guarantee that you have the right to post what you post. Your profile photos must follow the photo rules (section 5).
 
-Private photos (https://proximas.be/en/privacy#photos-privees) and albums are optional. Nobody checks them before they are sent: you are responsible for what you send, and the rules above apply to them, including the ban on sexually explicit content. Only send images you have the right to share, to a person who wishes to receive them. Screenshots are blocked on Android only, not on iPhone.
+Private photos (https://proximas.be/en/privacy#photos-privees) and albums are optional. Your private photos and albums must not show anyone but you. Nobody checks them before they are sent: you are responsible for what you send, and the rules above apply to them, including the ban on sexually explicit content. Only send images you have the right to share, to a person who wishes to receive them. Screenshots are blocked on Android only, not on iPhone.
 
 ### 7. How your sky is put together and who can see you
 
@@ -610,6 +633,7 @@ These values may change; this page is then updated.
 **Checks and review**
 
 - Profile photos are checked by a person before they are published. Private photos are not checked before they are sent, and moderation can only access them through a report.
+- An automatic detection checks that a face can be seen before a profile photo becomes the main photo; a review by a person can be requested (section 5).
 - First names, profile answers, “About me” texts, private notes and outing listings may be flagged by a word list for review. Private messages are not automatically reviewed.
 - Reports are reviewed by a person; we aim to handle them within 24 hours, but cannot guarantee it.
 

@@ -28,6 +28,10 @@ func load(t *testing.T, change map[string]string) *Config {
 	if _, asked := change["build5_distribue"]; !asked && c.values["build4_distribue"] == "non" {
 		c.values["build5_distribue"] = "non"
 	}
+	// Et pour le build 6, qui exige le build 5.
+	if _, asked := change["build6_distribue"]; !asked && c.values["build5_distribue"] == "non" {
+		c.values["build6_distribue"] = "non"
+	}
 	if err := c.validate(); err != nil {
 		t.Fatal(err)
 	}
@@ -71,6 +75,7 @@ func variants(t *testing.T) map[string]*Config {
 		"build 3 distribué":  load(t, map[string]string{"build3_distribue": "oui"}),
 		"build 4 distribué":  load(t, map[string]string{"build4_distribue": "oui", "connexion_google_apple": "non"}),
 		"build 5 distribué":  load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui"}),
+		"build 6 distribué":  load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui", "build6_distribue": "oui"}),
 		"connexion ouverte":  load(t, map[string]string{"build4_distribue": "oui", "connexion_google_apple": "oui"}),
 	}
 }
@@ -551,10 +556,15 @@ func TestTextsFollowConfiguration(t *testing.T) {
 	check(before, "fr", "home", "Un signal, puis une conversation", true)
 	check(before, "en", "home", "A signal, then a conversation", true)
 	// Les conditions gardent la date de leur dernier changement.
-	check(now, "fr", "terms", `datetime="2026-11-27"`, true)
-	// L'outil de test « Voir tout le monde » n'est jamais mentionné.
+	check(now, "fr", "terms", `datetime="2026-12-04"`, true)
+	// L'outil de test « Voir tout le monde » est décrit dans la confidentialité (04/12), jamais mis en avant sur
+	// l'accueil ni la page des testeurs.
 	for _, s := range []*Site{off, on} {
-		for _, id := range allIDs() {
+		check(s, "fr", "privacy", "Voir tout le monde", true)
+		check(s, "en", "privacy", "See everyone", true)
+		check(s, "fr", "privacy", "fermé en production", true)
+		check(s, "en", "privacy", "closed in production", true)
+		for _, id := range []string{"home", "tester"} {
 			check(s, "fr", id, "Voir tout le monde", false)
 			check(s, "en", id, "See everyone", false)
 		}
@@ -790,5 +800,82 @@ func TestPrivacyAlwaysCoversBuild5Data(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+// Photo principale (04/12) : la règle du serveur est dite sans réserve, la demande de vérification suit
+// build6_distribue ; moments entre amis admis en secondaire, mineurs et tiers sans accord toujours interdits.
+func TestMainPhotoRules(t *testing.T) {
+	before := build(t, load(t, map[string]string{"build6_distribue": "non"}))
+	after := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui", "build6_distribue": "oui"}))
+	has := func(s *Site, lang, id, needle string, want bool) {
+		t.Helper()
+		if got := strings.Contains(html.UnescapeString(htmlOf(t, s, lang, id)), needle); got != want {
+			t.Errorf("%s/%s : présence de « %s » = %v, attendu %v", lang, id, needle, got, want)
+		}
+	}
+	for lang, w := range map[string]struct {
+		pending, onlyYou, minor, template, privacy, terms string
+	}{
+		"fr": {"build 6, pas encore distribué", "Tes photos ne doivent montrer que toi", "toute photo montrant un mineur", "aucun gabarit biométrique", "/confidentialite", "/conditions"},
+		"en": {"build 6, not yet distributed", "Your photos must only show you", "any photo showing a minor", "no biometric template", "/en/privacy", "/en/terms"},
+	} {
+		for _, id := range []string{"privacy", "terms"} {
+			has(before, lang, id, w.pending, true)
+			has(after, lang, id, w.pending, false)
+			has(before, lang, id, w.onlyYou, false)
+			has(before, lang, id, `datetime="2026-12-04"`, true)
+		}
+		has(before, lang, "terms", w.minor, true)
+		has(before, lang, "terms", `id="photos"`, true)
+		has(before, lang, "privacy", w.template, true)
+		has(before, lang, "privacy", `id="photo-principale"`, true)
+		has(before, lang, "privacy", `href="`+w.privacy+`/version-6"`, true)
+		has(before, lang, "terms", `href="`+w.terms+`/version-2"`, true)
+		has(before, lang, "privacy-v6", `id="photo-principale"`, false)
+		has(before, lang, "privacy-v6", `datetime="2026-12-03"`, true)
+		has(before, lang, "terms-v2", `id="photos"`, false)
+		has(before, lang, "terms-v2", w.onlyYou, true)
+		has(before, lang, "terms-v2", `href="`+w.privacy+`#`, false)
+		has(before, lang, "privacy-v6", `href="`+w.terms+`#`, false)
+	}
+}
+
+// Notifications (04/12) : plus aucune page en vigueur ne dit qu'elles disent seulement « Tu as du nouveau » ou
+// qu'un like n'en envoie aucune ; le réglage dans l'application suit build6_distribue.
+func TestDetailedNotifications(t *testing.T) {
+	before := build(t, load(t, map[string]string{"build6_distribue": "non"}))
+	after := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui", "build6_distribue": "oui"}))
+	has := func(s *Site, lang, id, needle string, want bool) {
+		t.Helper()
+		if got := strings.Contains(html.UnescapeString(htmlOf(t, s, lang, id)), needle); got != want {
+			t.Errorf("%s/%s : présence de « %s » = %v, attendu %v", lang, id, needle, got, want)
+		}
+	}
+	for lang, w := range map[string]struct {
+		pending, setting, safety string
+		gone                     []string
+	}{
+		"fr": {"build 6, pas encore distribué", "couper certains types", "/securite",
+			[]string{"disent seulement « Tu as du nouveau »", "dit seulement « Tu as du nouveau », sans nom", "La notification reste neutre", "un message générique"}},
+		"en": {"build 6, not yet distributed", "turn off certain types", "/en/safety",
+			[]string{"only say “You have something new”.", "only says “You have something new”, with no name", "The notification stays neutral", "a generic message"}},
+	} {
+		for _, s := range []*Site{before, after} {
+			for _, g := range w.gone[1:] {
+				has(s, lang, "privacy", g, false)
+			}
+			has(s, lang, "home", w.gone[0], false)
+			has(s, lang, "privacy", `id="notifications"`, true)
+		}
+		has(before, lang, "home", w.setting, false)
+		has(after, lang, "home", w.setting, true)
+		for _, id := range []string{"privacy", "safety"} {
+			has(before, lang, id, w.pending, true)
+			has(after, lang, id, w.pending, false)
+		}
+		has(before, lang, "safety", `href="`+w.safety+`/version-4"`, true)
+		has(before, lang, "safety-v4", "#notifications", false)
+		has(before, lang, "safety-v4", `datetime="2026-12-03"`, true)
 	}
 }

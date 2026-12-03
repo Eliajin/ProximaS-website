@@ -38,11 +38,21 @@
     <li>harass, threaten, intimidate, stalk or blackmail anyone;</li>
     <li>post hateful or discriminatory statements;</li>
     <li>post or send nudity or <a href="#sexuel">sexually explicit content</a>, anywhere;</li>
-    <li>post someone else's photo, impersonate anyone or create a fake profile;</li>
+    <li>post a photo of someone else without you, or show a person without their agreement (see the <a href="#photos">photo rules</a>), impersonate anyone or create a fake profile;</li>
     <li>ask for money, gifts, codes or investments, advertise, solicit, engage in prostitution or any commercial activity;</li>
     <li>share another person's messages, photos{{if on "photos_privees"}} (including private photos received, intimate or not){{end}} or information without their consent, or reveal their sexual orientation;</li>
     <li>try to locate someone precisely, harvest profiles, automate use of the service or get around its protections;</li>
     <li>do anything illegal.</li>
+  </ul>
+  <h3 id="photos">Profile photos</h3>
+  <ul>
+    <li><strong>Main photo</strong>: you must appear on it, with your face visible.</li>
+    <li><strong>Secondary photos</strong>: they can show, for example, a pet, a place or time with friends.</li>
+    <li><strong>Other people</strong>: a photo on which someone else can be recognised is only allowed as a secondary photo, if you appear on it too and if every recognisable person is an adult and agrees to the photo being published. If a person withdraws their agreement, remove the photo.</li>
+    <li><strong>Always forbidden</strong>: a photo of someone else without you, passing yourself off as someone else, and any photo showing a minor, even from your family and even with their parents' agreement. The other rules, including those on <a href="#sexuel">nudity and sexually explicit content</a>, apply to every photo.</li>
+    <li><strong>Automatic check</strong>: on our own servers, a check only detects whether a face can be seen, with no recognition or identification (see the <a href="{{page "privacy"}}#photo-principale">privacy policy</a>). It does not prove that the face is yours and does not replace checking by a person.</li>
+    <li><strong>In case of error</strong>: when a photo is refused because no face is recognised, you can ask for a review (in the app, from build 6{{if not (on "build6_distribue")}}, not yet distributed{{end}}); a moderator looks at the photo, then accepts or refuses it with a reason. <a href="{{page "privacy"}}#photo-principale">Limits and retention</a>.</li>
+    <li><strong>Photos already uploaded</strong>: they are checked too. The check does not remove or move them; if needed, you are only invited to change your main photo.</li>
   </ul>
   <h3 id="sexuel">Nudity and sexually explicit content: forbidden everywhere</h3>
   <ul>
@@ -66,9 +76,9 @@
 <section id="contenus">
   <h2>6. Your content</h2>
   <p>Your photos and texts remain yours. You only allow us, free of charge and on a non-exclusive basis, to store, resize, check and show them to the people concerned, as far as needed to run and secure the service. This permission ends when they are deleted, subject to the retention periods in the <a href="{{page "privacy"}}#durees">privacy policy</a>.</p>
-  <p>You guarantee that you have the right to post what you post. Your photos must only show you.</p>
+  <p>You guarantee that you have the right to post what you post. Your profile photos must follow the <a href="#photos">photo rules</a>.</p>
   {{- if on "photos_privees"}}
-  <p><a href="{{page "privacy"}}#photos-privees">Private photos</a> and albums are optional. Nobody checks them before they are sent: you are responsible for what you send, and the rules above apply to them, including the <a href="#sexuel">ban on sexually explicit content</a>. Only send images you have the right to share, to a person who wishes to receive them. Screenshots are blocked on Android only, not on iPhone.</p>
+  <p><a href="{{page "privacy"}}#photos-privees">Private photos</a> and albums are optional. Your private photos and albums must not show anyone but you. Nobody checks them before they are sent: you are responsible for what you send, and the rules above apply to them, including the <a href="#sexuel">ban on sexually explicit content</a>. Only send images you have the right to share, to a person who wishes to receive them. Screenshots are blocked on Android only, not on iPhone.</p>
   {{- end}}
 </section>
 
@@ -85,6 +95,7 @@
     <li>blocked, invisible or suspended profiles, and those without a recent location, are not shown in the sky or the grid (for invisible profiles and those without a recent location, see <a href="{{page "privacy"}}#fiche">who can still open the profile</a>).</li>
   </ul>
   <p>Nobody can pay to be ranked higher, and neither your messages nor your visits are used to rank profiles.</p>
+  <p>During the beta, a <a href="{{page "privacy"}}#mode-test">test mode</a> is an exception: designated testers can see profiles beyond compatibility and filters, between testers, among test accounts or with the person's agreement.</p>
 </section>
 
 <section id="signaux">
@@ -105,7 +116,7 @@
 
 <section id="moderation">
   <h2>9. Moderation</h2>
-  <p>{{if on "photos_privees"}}Profile photos are checked by a person before they are published; private photos are not checked before they are sent, and moderation can only access them through a report.{{else}}Photos are checked by a person before they are published.{{end}} Profile texts may be flagged by a word list for review.{{if on "relecture_messages_prives"}} Messages and signals may be flagged in the same way.{{else}} Private messages are not automatically reviewed.{{end}} Reports are reviewed by a person; we aim to handle them within 24 hours, but cannot guarantee it.</p>
+  <p>{{if on "photos_privees"}}Profile photos are checked by a person before they are published; private photos are not checked before they are sent, and moderation can only access them through a report.{{else}}Photos are checked by a person before they are published.{{end}} An automatic detection also checks that a face can be seen before a profile photo becomes the main photo; you can ask for a review by a person (see the <a href="#photos">photo rules</a>). Profile texts may be flagged by a word list for review.{{if on "relecture_messages_prives"}} Messages and signals may be flagged in the same way.{{else}} Private messages are not automatically reviewed.{{end}} Reports are reviewed by a person; we aim to handle them within 24 hours, but cannot guarantee it.</p>
   <p>Depending on how serious the matter is, we may: refuse or remove content, issue a warning, suspend an account (for example for 24 hours, 7 days, 30 days or with no end date) or ban it. If someone is suspected of being a minor, the account may be suspended, with no end date, pending an age check, including automatically after matching reports. While an account's age needs to be checked, moderation sees none of its images and none of its pending photos can be approved (see the <a href="{{page "privacy"}}#moderation">privacy policy</a>).{{if on "masquage_photos_age"}} When more than 5 different accounts have an age report awaiting a decision against an account, its photos are temporarily hidden from other people, until a moderator makes a decision.{{if on "lot8_serveur_deploye"}} During that time, nobody can send it a photo or share an album with it either.{{end}}{{end}}{{if on "lot8_serveur_deploye"}} An account whose age report against a person has been dismissed no longer counts against them for the same reason in these automatic measures, as long as that file is kept.{{end}} The text of a removed message, signal or profile answer is kept with the file (see the <a href="{{page "privacy"}}#moderation">privacy policy</a>). Decisions take into account seriousness, repetition, context and the rights of the people concerned.</p>
 </section>
 
@@ -148,7 +159,8 @@
 
 <section id="changements">
   <h2>16. Changes to these terms</h2>
-  <p>The terms and the text to accept about gender and orientation have a new version: the app asks existing accounts to accept them. The previous texts remain available: <a href="{{page "terms-v1"}}">former terms</a> and <a href="{{page "privacy-v1"}}">former privacy policy</a>.</p>
+  <p>The 4 December 2026 update concerns <a href="#photos">profile photos</a>: main photo with your face, automatic check, review by a person in case of error, and time with friends allowed as secondary photos under certain conditions. It also mentions the beta test mode. No new acceptance is asked for: the app shows a notice. The version it replaces remains available: <a href="{{page "terms-v2"}}">the terms of 27 November 2026</a>.</p>
+  <p>An earlier update of the terms and of the text to accept about gender and orientation asked existing accounts to accept them. The texts from before remain available: <a href="{{page "terms-v1"}}">former terms</a> and <a href="{{page "privacy-v1"}}">former privacy policy</a>.</p>
   {{- if on "lot7_serveur_deploye"}}
   <p>We may change these terms, for example to follow the law or new features. Depending on the change, the app:</p>
   <ul>

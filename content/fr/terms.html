@@ -38,11 +38,21 @@
     <li>de harceler, menacer, intimider, suivre ou faire chanter quelqu'un ;</li>
     <li>de publier des propos haineux ou discriminatoires ;</li>
     <li>de publier ou d'envoyer de la nudité ou un <a href="#sexuel">contenu sexuellement explicite</a>, où que ce soit ;</li>
-    <li>de publier la photo d'une autre personne, d'usurper une identité ou de créer un faux profil ;</li>
+    <li>de publier la photo d'une autre personne sans toi, ou de montrer une personne sans son accord (voir les <a href="#photos">règles des photos</a>), d'usurper une identité ou de créer un faux profil ;</li>
     <li>de demander de l'argent, des cadeaux, des codes ou des placements, de faire de la publicité, du démarchage, de la prostitution ou toute activité commerciale ;</li>
     <li>de diffuser les messages, photos{{if on "photos_privees"}} (y compris les photos privées reçues, intimes ou non){{end}} ou informations d'une autre personne sans son accord, ou de révéler son orientation ;</li>
     <li>de tenter de localiser précisément une personne, de collecter des profils, d'automatiser l'utilisation du service ou de contourner ses protections ;</li>
     <li>de faire quoi que ce soit d'illégal.</li>
+  </ul>
+  <h3 id="photos">Photos de profil</h3>
+  <ul>
+    <li><strong>Photo principale</strong> : tu dois y apparaître, visage visible.</li>
+    <li><strong>Photos secondaires</strong> : elles peuvent montrer, par exemple, un animal, un lieu ou un moment entre amis.</li>
+    <li><strong>Les autres personnes</strong> : une photo sur laquelle quelqu'un d'autre est reconnaissable n'est admise qu'en photo secondaire, si tu y apparais aussi et si chaque personne reconnaissable est adulte et d'accord pour que la photo soit publiée. Si une personne retire son accord, retire la photo.</li>
+    <li><strong>Toujours interdit</strong> : la photo d'une autre personne sans toi, te faire passer pour quelqu'un d'autre, et toute photo montrant un mineur, même de ta famille et même avec l'accord de ses parents. Les autres règles, dont celles sur la <a href="#sexuel">nudité et le contenu sexuellement explicite</a>, s'appliquent à chaque photo.</li>
+    <li><strong>Examen automatique</strong> : sur nos propres serveurs, un examen détecte seulement si un visage se voit, sans reconnaissance ni identification (voir la <a href="{{page "privacy"}}#photo-principale">politique de confidentialité</a>). Il ne prouve pas que ce visage est le tien et ne remplace pas le contrôle par une personne.</li>
+    <li><strong>En cas d'erreur</strong> : quand une photo est refusée parce qu'aucun visage n'est reconnu, tu peux demander une vérification (dans l'application, à partir du build 6{{if not (on "build6_distribue")}}, pas encore distribué{{end}}) ; une personne de la modération regarde la photo, puis l'accepte ou la refuse avec un motif. <a href="{{page "privacy"}}#photo-principale">Limites et conservation</a>.</li>
+    <li><strong>Photos déjà envoyées</strong> : elles sont examinées aussi. L'examen ne les retire pas et ne les déplace pas ; si besoin, tu es seulement invité·e à changer ta photo principale.</li>
   </ul>
   <h3 id="sexuel">Nudité et contenu sexuellement explicite : interdits partout</h3>
   <ul>
@@ -66,9 +76,9 @@
 <section id="contenus">
   <h2>6. Tes contenus</h2>
   <p>Tes photos et tes textes restent à toi. Tu nous autorises seulement, gratuitement et sans exclusivité, à les enregistrer, les redimensionner, les contrôler et les montrer aux personnes concernées, dans la mesure nécessaire au fonctionnement et à la sécurité du service. Cette autorisation prend fin avec leur suppression, sous réserve des durées de conservation de la <a href="{{page "privacy"}}#durees">politique de confidentialité</a>.</p>
-  <p>Tu garantis avoir le droit de publier ce que tu publies. Tes photos ne doivent montrer que toi.</p>
+  <p>Tu garantis avoir le droit de publier ce que tu publies. Tes photos de profil doivent respecter les <a href="#photos">règles des photos</a>.</p>
   {{- if on "photos_privees"}}
-  <p>Les <a href="{{page "privacy"}}#photos-privees">photos privées</a> et les albums sont facultatifs. Ils ne sont contrôlés par personne avant leur envoi : tu es responsable de ce que tu envoies, et les règles ci-dessus s'y appliquent, dont l'<a href="#sexuel">interdiction du contenu sexuellement explicite</a>. N'envoie que des images que tu as le droit de partager, à une personne qui souhaite les recevoir. Les captures d'écran sont bloquées sur Android seulement, pas sur iPhone.</p>
+  <p>Les <a href="{{page "privacy"}}#photos-privees">photos privées</a> et les albums sont facultatifs. Tes photos privées et tes albums ne doivent montrer aucune autre personne que toi. Ils ne sont contrôlés par personne avant leur envoi : tu es responsable de ce que tu envoies, et les règles ci-dessus s'y appliquent, dont l'<a href="#sexuel">interdiction du contenu sexuellement explicite</a>. N'envoie que des images que tu as le droit de partager, à une personne qui souhaite les recevoir. Les captures d'écran sont bloquées sur Android seulement, pas sur iPhone.</p>
   {{- end}}
 </section>
 
@@ -85,6 +95,7 @@
     <li>les profils bloqués, invisibles, suspendus ou sans position récente ne sont pas montrés dans le ciel ni dans la grille (pour les profils invisibles ou sans position récente, voir <a href="{{page "privacy"}}#fiche">qui peut encore ouvrir la fiche</a>).</li>
   </ul>
   <p>Personne ne peut payer pour être mieux placé, et ni tes messages ni tes visites ne servent à classer les profils.</p>
+  <p>Pendant la bêta, un <a href="{{page "privacy"}}#mode-test">mode test</a> fait exception : des testeurs désignés peuvent voir des profils hors compatibilité et hors filtres, entre testeurs, parmi les comptes de test ou avec l'accord de la personne.</p>
 </section>
 
 <section id="signaux">
@@ -105,7 +116,7 @@
 
 <section id="moderation">
   <h2>9. Modération</h2>
-  <p>{{if on "photos_privees"}}Les photos de profil sont contrôlées par une personne avant publication ; les photos privées ne sont pas contrôlées avant leur envoi, et la modération n'y accède qu'au travers d'un signalement.{{else}}Les photos sont contrôlées par une personne avant publication.{{end}} Les textes de profil peuvent être repérés par une liste de mots pour relecture.{{if on "relecture_messages_prives"}} Les messages et les signaux peuvent aussi être repérés de cette manière.{{else}} Les messages privés ne sont pas relus automatiquement.{{end}} Les signalements sont examinés par une personne ; nous visons un traitement sous 24 heures, sans pouvoir le garantir.</p>
+  <p>{{if on "photos_privees"}}Les photos de profil sont contrôlées par une personne avant publication ; les photos privées ne sont pas contrôlées avant leur envoi, et la modération n'y accède qu'au travers d'un signalement.{{else}}Les photos sont contrôlées par une personne avant publication.{{end}} Une détection automatique vérifie aussi qu'un visage se voit avant qu'une photo de profil devienne la photo principale ; tu peux demander une vérification par une personne (voir les <a href="#photos">règles des photos</a>). Les textes de profil peuvent être repérés par une liste de mots pour relecture.{{if on "relecture_messages_prives"}} Les messages et les signaux peuvent aussi être repérés de cette manière.{{else}} Les messages privés ne sont pas relus automatiquement.{{end}} Les signalements sont examinés par une personne ; nous visons un traitement sous 24 heures, sans pouvoir le garantir.</p>
   <p>Selon la gravité, nous pouvons : refuser ou retirer un contenu, adresser un avertissement, suspendre un compte (par exemple 24 heures, 7 jours, 30 jours ou sans échéance) ou le bannir. En cas de soupçon de minorité, un compte peut être suspendu, sans échéance, dans l'attente d'une vérification de l'âge, y compris automatiquement après des signalements concordants. Tant que l'âge d'un compte est à vérifier, la modération ne voit aucune de ses images et aucune de ses photos en attente ne peut être validée (voir la <a href="{{page "privacy"}}#moderation">politique de confidentialité</a>).{{if on "masquage_photos_age"}} Quand plus de 5 comptes distincts ont un signalement d'âge en attente de décision contre un compte, ses photos sont masquées temporairement aux autres personnes, jusqu'à la décision d'un modérateur.{{if on "lot8_serveur_deploye"}} Pendant ce temps, personne ne peut non plus lui envoyer de photo ni partager un album avec lui.{{end}}{{end}}{{if on "lot8_serveur_deploye"}} Un compte dont un signalement d'âge a été classé contre une personne ne compte plus contre elle pour ce même motif dans ces mesures automatiques, tant que ce dossier est conservé.{{end}} Le texte d'un message, d'un signal ou d'une réponse de profil retiré est conservé avec le dossier (voir la <a href="{{page "privacy"}}#moderation">politique de confidentialité</a>). Les décisions tiennent compte de la gravité, de la répétition, du contexte et des droits des personnes concernées.</p>
 </section>
 
@@ -148,7 +159,8 @@
 
 <section id="changements">
   <h2>16. Changements de ces conditions</h2>
-  <p>Les conditions et le texte à accepter sur le genre et l'orientation ont une nouvelle version : l'application demande aux comptes existants de les accepter. Les textes précédents restent consultables : <a href="{{page "terms-v1"}}">anciennes conditions</a> et <a href="{{page "privacy-v1"}}">ancienne politique de confidentialité</a>.</p>
+  <p>La mise à jour du 4 décembre 2026 concerne les <a href="#photos">photos de profil</a> : photo principale avec ton visage, examen automatique, vérification par une personne en cas d'erreur, et moments entre amis admis en photos secondaires à certaines conditions. Elle mentionne aussi le mode test de la bêta. Aucune nouvelle acceptation n'est demandée : l'application affiche une information. La version qu'elle remplace reste consultable : <a href="{{page "terms-v2"}}">les conditions du 27 novembre 2026</a>.</p>
+  <p>Une mise à jour antérieure des conditions et du texte à accepter sur le genre et l'orientation a demandé aux comptes existants de les accepter. Les textes d'avant restent consultables : <a href="{{page "terms-v1"}}">anciennes conditions</a> et <a href="{{page "privacy-v1"}}">ancienne politique de confidentialité</a>.</p>
   {{- if on "lot7_serveur_deploye"}}
   <p>Nous pouvons modifier ces conditions, par exemple pour suivre la loi ou de nouvelles fonctions. Selon le changement, l'application :</p>
   <ul>
