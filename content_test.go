@@ -780,8 +780,8 @@ func TestPrivacyAlwaysCoversBuild5Data(t *testing.T) {
 	for _, c := range []struct{ build5, period string }{{"non", "oui"}, {"non", "non"}, {"oui", "oui"}, {"oui", "non"}} {
 		s := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": c.build5, "periode_de_test": c.period}))
 		for lang, needles := range map[string][]string{
-			"fr": {"1000 caractères au plus", "au plus tard 180 jours après l'envoi", "les 3 dernières personnes", "sans le nom des personnes", "Tes contacts ne sont pas lus"},
-			"en": {"1000 characters at most", "at the latest 180 days after you send it", "the last 3 people", "without people's names", "Your contacts are not read"},
+			"fr": {"1000 caractères au plus", "au plus tard 180 jours après l'envoi", "les 3 dernières personnes", "toutes les personnes qui ont liké ses photos", "sans le nom des personnes", "Tes contacts ne sont pas lus"},
+			"en": {"1000 characters at most", "at the latest 180 days after you send it", "the last 3 people", "everyone who liked their photos", "without people's names", "Your contacts are not read"},
 		} {
 			page := html.UnescapeString(htmlOf(t, s, lang, "privacy"))
 			for _, n := range append(needles, `id="retours"`, `id="likes"`, `id="premiere-etoile"`) {
