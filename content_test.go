@@ -460,7 +460,7 @@ func TestTextsFollowConfiguration(t *testing.T) {
 	// iPhone : sans lien TestFlight, rien n'annonce la version iPhone ; une fois un build distribué, le site dit
 	// « Android seulement ». Avec un lien, la note disparaît.
 	androidOnly := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "non", "lien_testflight": ""}))
-	android4 := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "lien_testflight": ""}))
+	android4 := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "non", "lien_testflight": ""}))
 	both := build(t, load(t, map[string]string{"build3_distribue": "oui", "lien_testflight": "https://exemple.invalid/tf"}))
 	notYet := build(t, load(t, map[string]string{"build3_distribue": "non", "build4_distribue": "non", "lien_testflight": ""}))
 	for lang, w := range map[string][5]string{
@@ -564,6 +564,16 @@ func TestTextsFollowConfiguration(t *testing.T) {
 		check(s, "en", "privacy", "See everyone", true)
 		check(s, "fr", "privacy", "fermé en production", true)
 		check(s, "en", "privacy", "closed in production", true)
+		// Les conversations nées de la dérogation restent ouvertes après sa fin.
+		check(s, "fr", "privacy", "cette dérogation restent ouvertes", true)
+		check(s, "en", "privacy", "born of this exception stay open", true)
+		check(s, "fr", "privacy", "dérogation deviennent inaccessibles", false)
+		check(s, "en", "privacy", "become inaccessible", false)
+		// La paire de testeurs non compatibles n'est plus enregistrée (ProximaS, migration 0067).
+		check(s, "fr", "privacy", "leur paire est enregistrée", false)
+		check(s, "en", "privacy", "their pair is recorded", false)
+		check(s, "fr", "terms", "restent ouvertes après sa fin", true)
+		check(s, "en", "terms", "stay open after it ends", true)
 		for _, id := range []string{"home", "tester"} {
 			check(s, "fr", id, "Voir tout le monde", false)
 			check(s, "en", id, "See everyone", false)

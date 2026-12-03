@@ -18,6 +18,7 @@ Page de présentation honnête de l'application (concept, Mon ciel, envie du mom
 
 - 03/12 : textes des retours du 03/12 prêts en local (site à déployer juste avant l'API) : plus de limite quotidienne de message direct, message modifiable, propositions de moment, clôture sans message, carte du ciel, notifications ; archives `confidentialite/version-5` et `securite/version-3`. `build5_distribue = non`.
 - 03/12 : textes du build 5 suite (retours « Une idée ? Un bug ? », likes de photo, badge « Première étoile », invitations, démarrage guidé) prêts en local ; confidentialité à publier avant ou avec l'API (migrations 0060 et 0061). Réglage `periode_de_test = oui` (à passer à « non » à la fermeture de la période de test) ; accueil et page des testeurs n'en disent rien tant que `build5_distribue = non`. Conditions inchangées.
+- 03/12 : build 5 validé et en ligne (propriétaire) : `build5_distribue = oui`, l'accueil et la page des testeurs annoncent ses nouveautés et le badge « Première étoile ». `build6_distribue = non`. Mode test : les conversations entre testeurs restent ouvertes après sa fin (textes datés du 04/12, pas encore déployés).
 
 ## Pile
 
