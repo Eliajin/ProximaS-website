@@ -8,6 +8,12 @@
     <li>The app is being tested: it may contain errors, change or be interrupted.</li>
     <li>Read the <a href="{{page "terms"}}">terms of use</a>, the <a href="{{page "privacy"}}">privacy policy</a> and the <a href="{{page "safety"}}">safety advice</a>.</li>
   </ul>
+  {{- if on "build5_distribue"}}
+  {{- if on "periode_de_test"}}
+  <p id="premiere-etoile"><strong>First Star.</strong> While ProximaS is being tested, every account receives the “First Star” badge (“Joined ProximaS in its early days”), which you can hide. It gives premium benefits, with no end date, for as long as your account exists and the service is offered.</p>
+  {{- end}}
+  <p>Like a photo. Only that person sees their likes.</p>
+  {{- end}}
 </section>
 
 <section id="android">

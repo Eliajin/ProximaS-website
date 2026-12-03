@@ -28,6 +28,12 @@
     <a class="btn" href="mailto:{{val "contact_email"}}?subject={{"ProximaS beta"}}">Ask to take part</a>
   </div>
   {{- end}}
+  {{- if on "build5_distribue"}}
+  {{- if on "periode_de_test"}}
+  <p id="premiere-etoile"><strong>First Star.</strong> While ProximaS is being tested, every account receives the “First Star” badge (“Joined ProximaS in its early days”), which you can hide. It gives premium benefits, with no end date, for as long as your account exists and the service is offered.</p>
+  {{- end}}
+  <p>You can invite people with a link or a QR code, and send us an idea or a bug from the app.</p>
+  {{- end}}
   <p class="note">The app is being tested (beta) on Android{{if val "lien_testflight"}} and iPhone{{else}}; the iPhone version is not offered yet{{end}}.{{if not (on "app_en_anglais")}} For now the app itself is in French only.{{else}} The app is available in French and English.{{end}} It is for people aged 18 and over.</p>
 </section>
 
@@ -77,6 +83,9 @@
     <div class="carte">
       <h3>Start from a detail</h3>
       <p>“Light up their star” means replying to one precise item on a profile: a question, a photo or a mood. 240 characters at most, 5 stars a day (reset at midnight, your local time). What you send is highlighted for the person until they have seen your profile or marked it as seen; you are not told.</p>
+      {{- if on "build5_distribue"}}
+      <p>Like a photo. Only that person sees their likes.</p>
+      {{- end}}
     </div>
     <div class="carte">
       <h3>Reply or pass</h3>

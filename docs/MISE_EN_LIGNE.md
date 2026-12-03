@@ -289,6 +289,19 @@ Notification des réactions (information `2026-12-notification-reactions`, migra
 
 Les conditions ne changent pas (décision du propriétaire). À faire valider (juriste) : base légale des anciens textes gardés et du compteur des propositions, empreinte de l'adresse gardée sur le téléphone.
 
+## Retours, invitations, likes et « Première étoile » (textes du build 5, 03/12)
+
+Ordre : **le site d'abord (ou en même temps), l'API ensuite** : la confidentialité doit parler des retours, des likes et du badge dès que l'API avec les migrations 0060 et 0061 est en ligne, et l'application y renvoie (informations `2026-12-retours-invitations` et `2026-12-likes-premiere-etoile`).
+
+1. Si la publication a lieu après le 03/12/2026 : mettre à jour `date_textes` (`site.conf`) et les dates écrites dans `content/*/privacy.html` (section « Changements »), et côté ProximaS celle des deux informations (`documents.json` et son essai). Si une version du 03/12 a été mise en ligne entre-temps, l'archiver avant (`privacy-v6`).
+2. `make test`, `make docker`, commit, push, `deploy/build-prod.sh` du site.
+3. Relire `/confidentialite#retours`, `/confidentialite#likes`, `/confidentialite#premiere-etoile`, `/confidentialite#telephone` et leurs équivalents anglais ; sur `/`, `/devenir-testeur` et en anglais, rien du build 5 ne doit être annoncé.
+4. Déployer l'API.
+5. Quand le build 5 est distribué sur Android **et** sur iPhone : `build5_distribue = oui` (l'accueil annonce alors les likes, les invitations, « Une idée ? Un bug ? » et, tant que la période de test est ouverte, le badge).
+6. **Le jour où tu fermes la période de test au back-office** (« Période de test », « Fermer ») : `periode_de_test = non` dans `site.conf`, puis `date_textes`, `make test`, `make docker`, commit, push, `deploy/build-prod.sh`. La présentation du badge disparaît de l'accueil et de la page des testeurs ; la confidentialité garde ses textes. En cas de réouverture, remettre `oui`. Vérification possible : `curl -s https://api.proximas.be/api/v1/meta/config` (`test_period`, présent quand l'API avec la migration 0061 est en ligne).
+
+Les conditions ne changent pas. À faire valider (juriste) **avant publication dans les conditions** : formulation sur les « avantages premium sans date de fin » (proposition dans `../_suivi/proximas_web-passage.md`, section 9, non publiée) ; la même promesse figure sur l'accueil et la page des testeurs quand ils présentent le badge. Aussi : bases légales des retours, des likes et du badge, export des likes reçus sans les noms.
+
 ## Lot 7 (photos privées, conditions qui changent)
 
 Les textes sont écrits mais masqués. Dans `site.conf` :

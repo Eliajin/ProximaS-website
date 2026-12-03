@@ -744,3 +744,51 @@ func TestNoEmptyPromises(t *testing.T) {
 		}
 	}
 }
+
+// Badge « Première étoile » : présenté sur l'accueil et la page des testeurs seulement tant que la période de test est
+// ouverte ET que le build 5 est distribué. Les likes et les invitations suivent build5_distribue. Les conditions n'en disent rien.
+func TestFirstStarFollowsTestPeriod(t *testing.T) {
+	for _, c := range []struct{ build5, period string }{{"non", "oui"}, {"non", "non"}, {"oui", "oui"}, {"oui", "non"}} {
+		s := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": c.build5, "periode_de_test": c.period}))
+		has := func(lang, id, needle string, want bool) {
+			t.Helper()
+			if got := strings.Contains(html.UnescapeString(htmlOf(t, s, lang, id)), needle); got != want {
+				t.Errorf("[build 5 %s, période %s] %s/%s : présence de « %s » = %v, attendu %v", c.build5, c.period, lang, id, needle, got, want)
+			}
+		}
+		for lang, w := range map[string]struct{ badge, like, invite, terms string }{
+			"fr": {"A rejoint ProximaS dans ses débuts", "Like une photo.", "inviter des proches", "Première étoile"},
+			"en": {"Joined ProximaS in its early days", "Like a photo.", "You can invite people", "First Star"},
+		} {
+			for _, id := range []string{"home", "tester"} {
+				has(lang, id, w.badge, c.build5 == "oui" && c.period == "oui")
+				has(lang, id, w.like, c.build5 == "oui")
+			}
+			has(lang, "home", w.invite, c.build5 == "oui")
+			// L'application partage l'adresse de l'accueil : elle doit mener à la page des testeurs.
+			p, _ := pageByID("tester")
+			has(lang, "home", `href="`+p.paths[lang]+`"`, true)
+			has(lang, "terms", w.terms, false)
+			has(lang, "terms", "premiere-etoile", false)
+		}
+	}
+}
+
+// La confidentialité décrit les retours, les likes et le badge dans tous les états : le serveur les traite dès sa mise
+// à jour, avant la distribution du build 5 et après la fermeture de la période de test.
+func TestPrivacyAlwaysCoversBuild5Data(t *testing.T) {
+	for _, c := range []struct{ build5, period string }{{"non", "oui"}, {"non", "non"}, {"oui", "oui"}, {"oui", "non"}} {
+		s := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": c.build5, "periode_de_test": c.period}))
+		for lang, needles := range map[string][]string{
+			"fr": {"1000 caractères au plus", "au plus tard 180 jours après l'envoi", "les 3 dernières personnes", "sans le nom des personnes", "Tes contacts ne sont pas lus"},
+			"en": {"1000 characters at most", "at the latest 180 days after you send it", "the last 3 people", "without people's names", "Your contacts are not read"},
+		} {
+			page := html.UnescapeString(htmlOf(t, s, lang, "privacy"))
+			for _, n := range append(needles, `id="retours"`, `id="likes"`, `id="premiere-etoile"`) {
+				if !strings.Contains(page, n) {
+					t.Errorf("[build 5 %s, période %s] %s/privacy : « %s » absent", c.build5, c.period, lang, n)
+				}
+			}
+		}
+	}
+}

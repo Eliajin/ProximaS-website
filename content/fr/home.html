@@ -28,6 +28,12 @@
     <a class="btn" href="mailto:{{val "contact_email"}}?subject={{"Bêta ProximaS"}}">Demander à participer</a>
   </div>
   {{- end}}
+  {{- if on "build5_distribue"}}
+  {{- if on "periode_de_test"}}
+  <p id="premiere-etoile"><strong>Première étoile.</strong> Tant que ProximaS est en test, chaque compte reçoit le badge « Première étoile » (« A rejoint ProximaS dans ses débuts »), que tu peux masquer. Il donne les avantages premium, sans date de fin, tant que ton compte existe et que le service est proposé.</p>
+  {{- end}}
+  <p>Tu peux inviter des proches avec un lien ou un code QR, et nous envoyer une idée ou un bug depuis l'application.</p>
+  {{- end}}
   <p class="note">L'application est en test (bêta) sur Android{{if val "lien_testflight"}} et sur iPhone{{else}} ; la version iPhone n'est pas encore proposée{{end}}.{{if not (on "app_en_anglais")}} L'application est pour l'instant en français.{{else}} L'application existe en français et en anglais.{{end}} Elle est réservée aux personnes de 18 ans et plus.</p>
 </section>
 
@@ -77,6 +83,9 @@
     <div class="carte">
       <h3>Aborder à partir d'un détail</h3>
       <p>« Allumer l'astre », c'est répondre à un élément précis d'un profil : une question, une photo ou une envie. 240 caractères au maximum, 5 astres par jour (remise à zéro à minuit, à ton heure). Ton envoi est mis en avant chez la personne jusqu'à ce qu'elle ait vu ta fiche ou l'ait marqué comme vu ; tu n'en es pas informé·e.</p>
+      {{- if on "build5_distribue"}}
+      <p>Like une photo. La personne est la seule à voir ses likes.</p>
+      {{- end}}
     </div>
     <div class="carte">
       <h3>Répondre ou passer</h3>

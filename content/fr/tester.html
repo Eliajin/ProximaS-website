@@ -8,6 +8,12 @@
     <li>L'application est en cours de test : elle peut contenir des erreurs, changer ou être interrompue.</li>
     <li>Lis les <a href="{{page "terms"}}">conditions d'utilisation</a>, la <a href="{{page "privacy"}}">politique de confidentialité</a> et les <a href="{{page "safety"}}">conseils de sécurité</a>.</li>
   </ul>
+  {{- if on "build5_distribue"}}
+  {{- if on "periode_de_test"}}
+  <p id="premiere-etoile"><strong>Première étoile.</strong> Tant que ProximaS est en test, chaque compte reçoit le badge « Première étoile » (« A rejoint ProximaS dans ses débuts »), que tu peux masquer. Il donne les avantages premium, sans date de fin, tant que ton compte existe et que le service est proposé.</p>
+  {{- end}}
+  <p>Like une photo. La personne est la seule à voir ses likes.</p>
+  {{- end}}
 </section>
 
 <section id="android">
