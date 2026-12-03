@@ -12,7 +12,7 @@ Page de présentation honnête de l'application (concept, Mon ciel, envie du mom
 - Textes du lot « Europe, français et anglais » : publier le site après l'API correspondante (voir `docs/MISE_EN_LIGNE.md`).
 - 27/11 : masquage des photos après des signalements d'âge et retrait de contenus (texte conservé) décrits (API `0c83f24` déployée).
 - Lot 8 (favoris, « vu », saisie en cours, mise à jour, export élargi) : textes publiés (`lot8_serveur_deploye = oui`).
-- Build 3 proposé aux testeurs sur Android et sur iPhone par lien public TestFlight (`build3_distribue = oui`, `lien_testflight` rempli : page des testeurs avec les étapes iPhone, confidentialité avec « Test sur iPhone »). `build4_distribue = non` jusqu'à sa distribution sur les deux (il fait apparaître les nouveautés sur l'accueil).
+- Build 3 proposé aux testeurs sur Android et sur iPhone par lien public TestFlight (`build3_distribue = oui`, `lien_testflight` rempli : page des testeurs avec les étapes iPhone, confidentialité avec « Test sur iPhone »). `build4_distribue = oui` (03/12 : build 4 en test fermé sur Android et iPhone, confirmé par le propriétaire) : l'accueil annonce ses nouveautés. `connexion_google_apple = non` tant qu'un essai réussi sur téléphone n'est pas confirmé.
 - Projet de conditions version 3 (FR et EN), non publié : `docs/PROJET_CONDITIONS_V3.md`, à faire relire par un juriste.
 - Champs à remplir : `make champs`.
 

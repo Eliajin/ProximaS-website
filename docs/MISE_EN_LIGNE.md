@@ -274,6 +274,8 @@ Les conditions ne changent pas : leur article 4 demande encore de choisir un mot
 
 ## Retours du 03/12 (messagerie, propositions de moment, carte du ciel)
 
+`build4_distribue = oui` est passé le 03/12 (build 4 en test fermé sur Android et iPhone) et part dans la même publication. `connexion_google_apple` reste à « non » : il manque la confirmation d'un essai réussi sur téléphone (point 5 de « Connexion avec Google ou Apple »).
+
 Ordre : **le site d'abord, l'API aussitôt après** (l'information `2026-12-messages-propositions` de l'application renvoie vers proximas.be, et les textes disent les règles du serveur « à partir de la mise à jour de décembre 2026 » ; l'accueil, lui, les affirme sans date), puis le build 5.
 
 1. Avant l'API, sur le serveur : `grep -n '^DIRECT_CONTACTS_PER_DAY' ~/websites/prod/proximas/.env`. Une ligne présente garderait la limite que le site dit supprimée : la retirer. Ne pas ajouter `MEETUP_PROPOSALS_PER_WEEK` avec une autre valeur que 2 sans changer les textes.
@@ -281,7 +283,9 @@ Ordre : **le site d'abord, l'API aussitôt après** (l'information `2026-12-mess
 3. `make test`, `make docker`, commit, push, `deploy/build-prod.sh` du site.
 4. Relire `/`, `/confidentialite#message-direct`, `/confidentialite#messagerie`, `/securite`, `/confidentialite/version-5`, `/securite/version-3` et leurs équivalents anglais.
 5. Déployer l'API.
-6. Quand le build 5 est distribué sur Android **et** sur iPhone (tant que `lien_testflight` est rempli) : `build4_distribue = oui` et `build5_distribue = oui`, mettre à jour `date_textes`, `make test`, `make docker`, commit, push, `deploy/build-prod.sh`. `build5_distribue = oui` est refusé sans `build4_distribue = oui`.
+6. Quand le build 5 est distribué sur Android **et** sur iPhone (tant que `lien_testflight` est rempli) : `build5_distribue = oui`, mettre à jour `date_textes`, `make test`, `make docker`, commit, push, `deploy/build-prod.sh`. `build5_distribue = oui` est refusé sans `build4_distribue = oui`.
+
+Notification des réactions (information `2026-12-notification-reactions`, migration 0059) : décrite dans la confidentialité (`#notification-reactions`) sous `build5_distribue` ; même ordre, site puis API.
 
 Les conditions ne changent pas (décision du propriétaire). À faire valider (juriste) : base légale des anciens textes gardés et du compteur des propositions, empreinte de l'adresse gardée sur le téléphone.
 

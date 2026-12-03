@@ -533,13 +533,20 @@ func TestTextsFollowConfiguration(t *testing.T) {
 	build4 := build(t, load(t, map[string]string{"build4_distribue": "oui"}))
 	before := build(t, load(t, map[string]string{"build4_distribue": "non"}))
 	for lang, news := range map[string][]string{
-		"fr": {"Allumer l'astre", "Écrire directement", "Qui peut m'aborder", "au centre", "Masquer mon statut"},
-		"en": {"Light up their star", "Write directly", "Who can approach me", "in the centre", "Hide my status"},
+		"fr": {"Allumer l'astre", "Écrire directement", "Qui peut m'aborder", "tranche de distance affichée", "Masquer mon statut"},
+		"en": {"Light up their star", "Write directly", "Who can approach me", "distance band shown", "Hide my status"},
 	} {
 		for _, needle := range news {
 			check(before, lang, "home", needle, false)
 			check(build4, lang, "home", needle, true)
 		}
+	}
+	// Le dessin du ciel dépend de la version installée (ProximaS ed9ba80) : l'accueil ne promet aucune place au centre.
+	for _, s := range []*Site{before, build4} {
+		check(s, "fr", "home", "au centre", false)
+		check(s, "en", "home", "in the centre", false)
+		check(s, "fr", "privacy", "dépend de la version installée", true)
+		check(s, "en", "privacy", "depends on the version installed", true)
 	}
 	check(before, "fr", "home", "Un signal, puis une conversation", true)
 	check(before, "en", "home", "A signal, then a conversation", true)
@@ -674,6 +681,12 @@ func TestBuild5FollowsConfiguration(t *testing.T) {
 			has(before, lang, id, w.extinct, false)
 			has(before, lang, id, `href="`+current+`"`, true)
 			has(before, lang, id, `datetime="2026-12-01"`, true)
+		}
+		// Notification des réactions : réglage du build 5 ; plus aucune page en vigueur ne dit qu'elles ne notifient jamais.
+		for _, s := range []*Site{before, after} {
+			has(s, lang, "privacy", `id="notification-reactions"`, true)
+			has(s, lang, "privacy", "sees it, with no notification", false)
+			has(s, lang, "privacy", "la voit, sans notification", false)
 		}
 		has(before, lang, "privacy", `href="`+w.current[0]+`/version-5"`, true)
 		has(before, lang, "safety", `href="`+w.current[1]+`/version-3"`, true)
