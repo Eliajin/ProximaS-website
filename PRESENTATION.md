@@ -22,6 +22,7 @@ Page de présentation honnête de l'application (concept, Mon ciel, envie du mom
 - 04/12 : build 6 accepté sur les deux magasins, Android et iPhone (propriétaire) : `build6_distribue = oui`, plus de « pas encore distribué » sur les pages en vigueur, l'accueil cite le réglage des notifications.
 - 04/12 : textes du build 7 prêts en local (participation volontaire aux tests, comptes de test fictifs retirés ; archives `/confidentialite/version-7` et `/conditions/version-3`, `build7_distribue = non`). À publier avant l'API.
 - 04/12 : retours avant publication du build 7 ajoutés (photos facultatives et cadrage, badge lié à la photo principale, « Couper le signal », vocabulaire « signal », like direct, étoile bleue) ; archive `/securite/version-5`. Même publication, avant l'API.
+- 04/12 : build 7 accepté sur les magasins (propriétaire) : `build7_distribue = oui`, plus de « pas encore distribué » sur les pages en vigueur, l'accueil annonce ses nouveautés et le vocabulaire « signal ».
 
 ## Pile
 

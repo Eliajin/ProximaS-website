@@ -665,11 +665,22 @@ func TestExternalSignInFollowsConfiguration(t *testing.T) {
 func TestBuild5FollowsConfiguration(t *testing.T) {
 	old := build(t, load(t, map[string]string{"build4_distribue": "non"}))
 	before := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "non"}))
-	after := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui"}))
+	// Vocabulaire d'avant le build 7 : l'accueil dit ensuite « signal écrit » et « quitter l'astre ».
+	after := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui", "build7_distribue": "non"}))
+	build7 := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui", "build6_distribue": "oui", "build7_distribue": "oui"}))
 	has := func(s *Site, lang, id, needle string, want bool) {
 		t.Helper()
 		if got := strings.Contains(html.UnescapeString(htmlOf(t, s, lang, id)), needle); got != want {
 			t.Errorf("%s/%s : présence de « %s » = %v, attendu %v", lang, id, needle, got, want)
+		}
+	}
+	for lang, needles := range map[string][]string{
+		"fr": {"modifier un signal écrit pendant 10 minutes", "quitter l'astre sans rien envoyer"},
+		"en": {"edit a written signal for 10 minutes", "leave the star without sending anything"},
+	} {
+		for _, needle := range needles {
+			has(after, lang, "home", needle, false)
+			has(build7, lang, "home", needle, true)
 		}
 	}
 	for lang, w := range map[string]struct {
