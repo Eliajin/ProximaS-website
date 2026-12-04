@@ -57,7 +57,10 @@
     </div>
     <div class="carte">
       <h3>Your filters, and a grid</h3>
-      <p>Age, with a photo, same mood, recently active, and “Limit the distance” (optional, from 1 to 100 km), which only affects what you see. Prefer a grid? It shows the same people, constellation by constellation, with their photo if they have one, their first name and their age. Distance and moods are shown on their profile.</p>
+      <p>{{if on "build7_distribue"}}Age, “Hide profiles without a photo”, same mood,{{else}}Age, with a photo, same mood,{{end}} recently active, and “Limit the distance” (optional, from 1 to 100 km), which only affects what you see. Prefer a grid? It shows the same people, constellation by constellation, with their photo if they have one, their first name and their age. Distance and moods are shown on their profile.</p>
+      {{- if on "build7_distribue"}}
+      <p>Photos are optional. You choose what is seen first of each one; tapping it opens it in full. A blue star marks a new profile.</p>
+      {{- end}}
     </div>
   </div>
 </section>
@@ -78,7 +81,7 @@
 
 <section id="signaux">
   {{- if on "build4_distribue"}}
-  <h2>Light up a star, or write directly</h2>
+  <h2>{{if on "build7_distribue"}}Light up a star, or send a signal{{else}}Light up a star, or write directly{{end}}</h2>
   <div class="grille">
     <div class="carte">
       <h3>Start from a detail</h3>
@@ -86,20 +89,38 @@
       {{- if on "build5_distribue"}}
       <p>Like a photo. Only that person sees their likes.</p>
       {{- end}}
+      {{- if on "build7_distribue"}}
+      <p>In ProximaS, a message between two people is called a “signal”. On a profile with no photo, answer or mood, there is nothing to reply to in order to light up their star: you can send a direct signal. A like is sent with one tap, without confirmation.</p>
+      {{- end}}
     </div>
     <div class="carte">
       <h3>Reply or pass</h3>
       <p>After a lit star, a conversation only opens if the other person replies, or lights up yours. Passing does not notify anyone. A star with no reply expires after 14 days and you must wait 30 days after sending it before lighting up the same person's star again. After a passed star, this is possible after 24 hours: the sender can then guess that the earlier one had been passed.</p>
+      {{- if on "build7_distribue"}}
+      <p>Stars are sorted under three tabs: “Receivers” for those you receive, “Transmitters” for those you light up and “Observatory” for visits to your profile.</p>
+      {{- end}}
     </div>
     <div class="carte">
       <h3>Write directly</h3>
+      {{- if on "build7_distribue"}}
+      <p>From a profile, you can also send a signal without prior agreement, to as many people as you like; a daily limit may be brought back in case of abuse. Until there is a reply: 3 signals at most, with no photo and no meeting suggestion. Depending on the settings of the person contacted, a signal may not be delivered to them, without you being told.</p>
+      {{- else}}
       <p>From a profile, you can also write without prior agreement, to as many people as you like; a daily limit may be brought back in case of abuse. Until there is a reply: 3 messages at most, with no photo and no meeting suggestion. Depending on the settings of the person contacted, a message may not be delivered to them, without you being told.</p>
+      {{- end}}
     </div>
     <div class="carte">
       <h3>Chat, then meet</h3>
+      {{- if on "build7_distribue"}}
+      <p>Text signals{{if on "photos_privees"}}, private photos and albums (not checked beforehand; screenshots blocked on Android only){{end}} and a way to suggest a time to meet (activity, date, hour), without sharing a location: 2 suggestions per account over 7 days, across all conversations. Notifications are optional and contain no first name, signal or photo: at most they say what type of event it is.{{if on "build6_distribue"}} You can choose “You have something new” instead, and turn off certain types.{{end}}</p>
+      {{- if on "build5_distribue"}}
+      <p>You can also let the other person choose the day and time, edit a written signal for 10 minutes (it shows “edited”){{if on "photos_privees"}}, react to a disappearing photo you received without reopening it{{end}} and leave the star without sending anything.</p>
+      {{- end}}
+      <p>“Mute this signal” stops the notifications from a conversation, without the other person knowing.</p>
+      {{- else}}
       <p>Text messaging{{if on "photos_privees"}}, private photos and albums (not checked beforehand; screenshots blocked on Android only){{end}} and a way to suggest a time to meet (activity, date, hour), without sharing a location: 2 suggestions per account over 7 days, across all conversations. Notifications are optional and contain no first name, message or photo: at most they say what type of event it is.{{if on "build6_distribue"}} You can choose “You have something new” instead, and turn off certain types.{{end}}</p>
       {{- if on "build5_distribue"}}
       <p>You can also let the other person choose the day and time, edit a written message for 10 minutes (it shows “edited”){{if on "photos_privees"}}, react to a disappearing photo you received without reopening it{{end}} and close a conversation without sending anything.</p>
+      {{- end}}
       {{- end}}
     </div>
   </div>
@@ -135,7 +156,7 @@
     {{- else}}
     <li>Photos are checked before they become visible, and reports are reviewed by a person. Our target is to handle them within 24 hours.</li>
     {{- end}}
-    <li>Photos in swimwear or bare-chested are allowed, including on profiles, provided that female breasts are covered: bare female breasts are nudity. Nudity and sexually explicit content are <a href="{{page "terms"}}#sexuel">forbidden everywhere</a>: profiles, {{if on "photos_privees"}}public and private photos, albums{{else}}photos{{end}}, messages and {{if on "build4_distribue"}}lit stars{{else}}signals{{end}}, even between adults and even on request.{{if on "photos_privees"}} As private photos are not checked before they are sent, the rule is enforced there following a report.{{end}}</li>
+    <li>Photos in swimwear or bare-chested are allowed, including on profiles, provided that female breasts are covered: bare female breasts are nudity. Nudity and sexually explicit content are <a href="{{page "terms"}}#sexuel">forbidden everywhere</a>: profiles, {{if on "photos_privees"}}public and private photos, albums{{else}}photos{{end}}, {{if on "build7_distribue"}}signals{{else}}messages{{end}} and {{if on "build4_distribue"}}lit stars{{else}}signals{{end}}, even between adults and even on request.{{if on "photos_privees"}} As private photos are not checked before they are sent, the rule is enforced there following a report.{{end}}</li>
     <li>Moderation decisions come with reasons and can be challenged.</li>
     <li>The service is forbidden to anyone under 18. During the beta, age is calculated from the date of birth you declare: no external check is in place yet.</li>
   </ul>
@@ -149,7 +170,7 @@
     <li>Others never receive your location: only an approximate distance band, never an exact distance.</li>
     <li>While the publisher keeps the “no limit” option open, compatible people who do not limit the distance can see your profile even if they are far away, whatever your own limit. The publisher may restore a maximum limit of 100 km later.</li>
     <li>You can hide your distance: it then appears neither in the sky, nor on your profile, nor in your conversations. You can still appear, in a randomly chosen spot, to compatible people: if they limit the distance, only when you are less than 25 km from them; otherwise, whatever the distance.</li>
-    <li>You can switch to invisible mode: your profile disappears from other people's sky and grid, and your conversations remain, with no distance. People you have an open conversation with{{if on "build4_distribue"}} (a direct message received without a reply does not count), or whose star you lit, still pending and not expired{{else}}, or you sent a signal that is still pending and has not expired{{end}}, can still open your profile and see your profile photos.</li>
+    <li>You can switch to invisible mode: your profile disappears from other people's sky and grid, and your conversations remain, with no distance. People you have an open conversation with{{if on "build4_distribue"}} (a direct {{if on "build7_distribue"}}signal{{else}}message{{end}} received without a reply does not count), or whose star you lit, still pending and not expired{{else}}, or you sent a signal that is still pending and has not expired{{end}}, can still open your profile and see your profile photos.</li>
     {{- if on "build4_distribue"}}
     <li>People who can see your profile see “Online” or roughly how long ago you were active, never the time. “Hide my status” hides both.</li>
     {{- end}}

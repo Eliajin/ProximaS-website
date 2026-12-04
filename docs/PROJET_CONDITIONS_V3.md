@@ -23,14 +23,15 @@ Retouche du 03/12/2026 : la limite quotidienne du message direct est retirée du
 - **Ce que ce projet ne fait pas** : il n'affirme aucune base légale et ne tranche aucune question de droit (voir partie C). Les articles marqués « inchangé » sont recopiés de la version en vigueur ; ils n'ont jamais été relus par un juriste non plus.
 - **Repères** : les mots entre crochets en majuscules sont à compléter avant publication. La numérotation des 17 articles ne change pas (des pages et l'application renvoient vers certains d'entre eux) ; les nouveautés sont des sous-parties.
 
-Retouche du 04/12/2026 : les règles des photos en vigueur depuis le 04/12 sont reprises (articles 5, 6 et 9, FR et EN). Le mode test de la bêta (version en vigueur, article 7) n'est pas repris : à décider selon que l'outil existe encore à la publication. L'adresse `/conditions/version-2` est prise : la version remplacée par la version 3 sera archivée en `/conditions/version-3`.
+Retouche du 04/12/2026 : les règles des photos en vigueur depuis le 04/12 sont reprises (articles 5, 6 et 9, FR et EN). Le mode test de la bêta (version en vigueur, article 7) n'est pas repris : à décider selon que l'outil existe encore à la publication. L'adresse `/conditions/version-2` et `/conditions/version-3` sont prises : la version remplacée par le projet v3 sera archivée en `/conditions/version-4`. Les profils de test fictifs, retirés le 04/12, sont sortis du projet.
+Build 7 (04/12) : à reprendre aussi des conditions en vigueur, photos facultatives, cadrage d'affichage, badge « Photo vérifiée » lié à la photo principale ; vocabulaire « signal » (message) contre « signal » (ancien nom des astres), à harmoniser.
 
 ## B. Ce qui change, article par article
 
 | Article | Ancien (version en vigueur) | Nouveau (projet) | Pourquoi |
 |---|---|---|---|
 | 1. Qui propose le service | Identité et contact de l'éditeur | Inchangé | |
-| 2. Le service | Découverte, envies, « signaux », messagerie, proposition de moment ; visites de profil | Liste à jour (Allumer l'astre, message direct, informations facultatives, réglages, photo vérifiée, voyage, sorties) ; ancien nom « signal » signalé ; visites complétées ; profils de test | Les fonctions ont changé ; des profils fictifs peuvent être montrés aux testeurs |
+| 2. Le service | Découverte, envies, « signaux », messagerie, proposition de moment ; visites de profil | Liste à jour (Allumer l'astre, message direct, informations facultatives, réglages, photo vérifiée, voyage, sorties) ; ancien nom « signal » signalé ; visites complétées | Les fonctions ont changé |
 | 2, sous-partie « Photo vérifiée » | Absent | Fonctionnement, règles pour le selfie, portée du badge, retrait et contestation | Nouvelle fonction (build 3) ; le badge ne doit pas être pris pour une vérification d'identité ou d'âge |
 | 2, sous-partie « Sorties » | Absent | Annonces proposées par des membres, règles, relecture, limites, retrait ; ni organisées ni garanties | Nouvelle fonction (build 3) : contenus de membres publiés et modérés |
 | 3. Réservé aux adultes | Âge de 18 ans, compte unique, empreinte de l'adresse e-mail | Mêmes règles quel que soit le moyen d'inscription ; empreinte du compte Google ou Apple lié aussi ; recréation interdite par tout moyen | Création de compte avec Google ou Apple (build 4) |
@@ -84,7 +85,7 @@ Aucune réponse n'est supposée. Merci de corriger le texte en conséquence.
 15. Pays à risque et mode voyage : les limites décrites sont-elles opposables ? Quelle responsabilité si la liste est incomplète ou dépassée ? Le masquage automatique doit-il pouvoir être contesté ?
 16. Les clauses de l'article 12 (aucune garantie du badge, des protections, de la remise d'un envoi) risquent-elles d'être jugées abusives ?
 17. « Position » (actif·ve, passif·ve, polyvalent·e) et « Sans lendemain » : faut-il des clauses propres, au regard de l'article 9 du RGPD, de l'interdiction du contenu sexuellement explicite et des règles des magasins d'applications ?
-18. Profils de test montrés aux seuls testeurs : la phrase de l'article 2 suffit-elle ?
+18. (Sans objet : les profils de test fictifs ont été retirés le 04/12.)
 19. Blocage de la connexion après des mots de passe erronés : faut-il une clause, ou la sortir des conditions ?
 
 **Connexion avec Google ou Apple (articles 3 et 4)**
@@ -130,7 +131,7 @@ Elle est aujourd'hui gratuite, sans achat intégré. Elle existe en français et
 
 Quand tu ouvres la fiche d'une personne, elle peut le voir dans « A vu ton profil » pendant 30 jours. « Visiter discrètement » et le mode invisible empêchent l'enregistrement de tes visites ; en contrepartie, tu ne vois pas qui a vu ton profil. Une visite peut aussi ne pas être montrée, notamment dans le cas décrit à l'article 8. Voir « Visites de profil » dans la politique de confidentialité.
 
-Le service est en **bêta** : il est en cours de test, peut contenir des erreurs, changer ou être interrompu, et certaines fonctions peuvent être modifiées ou retirées. Pendant les essais, des profils fictifs marqués « Test », dont l'image ne montre personne, peuvent être montrés aux seuls comptes désignés comme testeurs par l'éditeur. Les autres membres ne les voient pas. Ces profils ne se connectent pas et ne répondent pas.
+Le service est en **bêta** : il est en cours de test, peut contenir des erreurs, changer ou être interrompu, et certaines fonctions peuvent être modifiées ou retirées.
 
 Le lancement est prévu en Europe. Le service est destiné aux personnes résidant dans la zone suivante : Union européenne, Islande, Norvège, Liechtenstein et Suisse.
 

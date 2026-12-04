@@ -20,6 +20,8 @@ Page de présentation honnête de l'application (concept, Mon ciel, envie du mom
 - 03/12 : textes du build 5 suite (retours « Une idée ? Un bug ? », likes de photo, badge « Première étoile », invitations, démarrage guidé) prêts en local ; confidentialité à publier avant ou avec l'API (migrations 0060 et 0061). Réglage `periode_de_test = oui` (à passer à « non » à la fermeture de la période de test) ; accueil et page des testeurs n'en disent rien tant que `build5_distribue = non`. Conditions inchangées.
 - 03/12 : build 5 validé et en ligne (propriétaire) : `build5_distribue = oui`, l'accueil et la page des testeurs annoncent ses nouveautés et le badge « Première étoile ». `build6_distribue = non`. Mode test : les conversations entre testeurs restent ouvertes après sa fin (textes datés du 04/12, pas encore déployés).
 - 04/12 : build 6 accepté sur les deux magasins, Android et iPhone (propriétaire) : `build6_distribue = oui`, plus de « pas encore distribué » sur les pages en vigueur, l'accueil cite le réglage des notifications.
+- 04/12 : textes du build 7 prêts en local (participation volontaire aux tests, comptes de test fictifs retirés ; archives `/confidentialite/version-7` et `/conditions/version-3`, `build7_distribue = non`). À publier avant l'API.
+- 04/12 : retours avant publication du build 7 ajoutés (photos facultatives et cadrage, badge lié à la photo principale, « Couper le signal », vocabulaire « signal », like direct, étoile bleue) ; archive `/securite/version-5`. Même publication, avant l'API.
 
 ## Pile
 

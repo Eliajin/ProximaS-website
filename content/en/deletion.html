@@ -63,7 +63,7 @@
   <h2>3. What is erased</h2>
   <ul>
     <li>the account, email address, password if there is one and Google or Apple sign-ins;</li>
-    <li>the profile, photos, answers to questions and current moods;</li>
+    <li>the profile, photos (with their framing), answers to questions and current moods;</li>
     {{- if on "photos_privees"}}
     <li>your private photos and albums; what you sent or shared can no longer be opened, from the deletion request on (a copy of photos already shown is kept for a while, see below);</li>
     {{- end}}
@@ -74,7 +74,7 @@
     {{- if on "lot8_serveur_deploye"}}
     <li>your favourites, and your presence in other people's favourites;</li>
     {{- end}}
-    <li><strong>entire conversations</strong>, including both people's messages, and meeting suggestions;</li>
+    <li><strong>entire conversations</strong>, including both people's messages, meeting suggestions and the fact that you muted them;</li>
     <li>former glances, the profiles you hid, the addresses you blocked, your photo verification, your travel mode and the outings you suggested;</li>
     <li>blocks, sessions and devices registered for notifications.</li>
   </ul>
@@ -111,5 +111,5 @@
 
 <section id="autres">
   <h2>6. Erasing only part of it</h2>
-  <p>Without deleting your account, you can also remove photos, erase profile answers or your moods, turn notifications off, remove a Google or Apple sign-in if you still have another way in, or withdraw a consent (withdrawing the location one erases your location; withdrawing the one for the active, passive or versatile position erases that information). “Visit discreetly” stops new visits from being recorded; earlier ones are erased 30 days after the latest visit. For anything else, write to us. See <a href="{{page "privacy"}}#droits">your rights</a>.</p>
+  <p>Without deleting your account, you can also remove photos (including the last one from build 7{{if not (on "build7_distribue")}}, not yet distributed{{end}}), erase profile answers or your moods, turn notifications off, remove a Google or Apple sign-in if you still have another way in, or withdraw a consent (withdrawing the location one erases your location; withdrawing the one for the active, passive or versatile position erases that information). “Visit discreetly” stops new visits from being recorded; earlier ones are erased 30 days after the latest visit. For anything else, write to us. See <a href="{{page "privacy"}}#droits">your rights</a>.</p>
 </section>

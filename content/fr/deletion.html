@@ -63,7 +63,7 @@
   <h2>3. Ce qui est effacé</h2>
   <ul>
     <li>le compte, l'adresse e-mail, le mot de passe s'il y en a un et les connexions Google ou Apple ;</li>
-    <li>le profil, les photos, les réponses aux questions et les envies du moment ;</li>
+    <li>le profil, les photos (avec leur cadrage), les réponses aux questions et les envies du moment ;</li>
     {{- if on "photos_privees"}}
     <li>tes photos privées et tes albums ; les envois et les partages ne s'ouvrent plus, dès la demande de suppression (une copie des photos déjà montrées est gardée un temps, voir ci-dessous) ;</li>
     {{- end}}
@@ -74,7 +74,7 @@
     {{- if on "lot8_serveur_deploye"}}
     <li>tes favoris, et ta présence dans ceux des autres personnes ;</li>
     {{- end}}
-    <li>les <strong>conversations entières</strong>, messages des deux personnes compris, et les propositions de moment ;</li>
+    <li>les <strong>conversations entières</strong>, messages des deux personnes compris, les propositions de moment et la sourdine que tu y as mise ;</li>
     <li>les anciens coups d'œil, les profils que tu as masqués, les adresses que tu as bloquées, la vérification de tes photos, ton mode voyage et les sorties que tu as proposées ;</li>
     <li>les blocages, les sessions et les appareils enregistrés pour les notifications.</li>
   </ul>
@@ -111,5 +111,5 @@
 
 <section id="autres">
   <h2>6. Effacer seulement une partie</h2>
-  <p>Tu peux aussi, sans supprimer le compte, retirer des photos, effacer des réponses de profil ou tes envies, couper les notifications, retirer une connexion Google ou Apple s'il te reste un autre moyen d'entrer, ou retirer un consentement (retirer celui de la position efface ta position ; retirer celui pour la position actif, passif ou polyvalent efface cette information). « Visiter discrètement » arrête l'enregistrement de nouvelles visites ; les anciennes sont effacées 30 jours après la dernière visite. Pour une autre demande, écris-nous. Voir <a href="{{page "privacy"}}#droits">tes droits</a>.</p>
+  <p>Tu peux aussi, sans supprimer le compte, retirer des photos (la dernière comprise à partir du build 7{{if not (on "build7_distribue")}}, pas encore distribué{{end}}), effacer des réponses de profil ou tes envies, couper les notifications, retirer une connexion Google ou Apple s'il te reste un autre moyen d'entrer, ou retirer un consentement (retirer celui de la position efface ta position ; retirer celui pour la position actif, passif ou polyvalent efface cette information). « Visiter discrètement » arrête l'enregistrement de nouvelles visites ; les anciennes sont effacées 30 jours après la dernière visite. Pour une autre demande, écris-nous. Voir <a href="{{page "privacy"}}#droits">tes droits</a>.</p>
 </section>

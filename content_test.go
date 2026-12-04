@@ -32,6 +32,10 @@ func load(t *testing.T, change map[string]string) *Config {
 	if _, asked := change["build6_distribue"]; !asked && c.values["build5_distribue"] == "non" {
 		c.values["build6_distribue"] = "non"
 	}
+	// Et pour le build 7, qui exige le build 6.
+	if _, asked := change["build7_distribue"]; !asked && c.values["build6_distribue"] == "non" {
+		c.values["build7_distribue"] = "non"
+	}
 	if err := c.validate(); err != nil {
 		t.Fatal(err)
 	}
@@ -76,6 +80,7 @@ func variants(t *testing.T) map[string]*Config {
 		"build 4 distribué":  load(t, map[string]string{"build4_distribue": "oui", "connexion_google_apple": "non"}),
 		"build 5 distribué":  load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui"}),
 		"build 6 distribué":  load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui", "build6_distribue": "oui"}),
+		"build 7 distribué":  load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui", "build6_distribue": "oui", "build7_distribue": "oui"}),
 		"connexion ouverte":  load(t, map[string]string{"build4_distribue": "oui", "connexion_google_apple": "oui"}),
 	}
 }
@@ -715,20 +720,20 @@ func TestBuild5FollowsConfiguration(t *testing.T) {
 	}
 }
 
-// Le « signal » n'est plus que l'ancien nom : les pages courantes ne l'emploient qu'entre guillemets, ou dans l'ancien
-// nom d'un réglage. L'accueil suit le réglage build4_distribue ; les conditions et les archives restent telles quelles.
+// Hors des conditions, « signal » ne s'écrit qu'entre guillemets (ancien nom des astres, ou nom des messages depuis le
+// build 7) ou dans le nom d'un réglage ou d'un bouton. L'accueil suit le réglage build4_distribue ; les conditions et les archives restent telles quelles.
 func TestSignalIsOnlyTheFormerName(t *testing.T) {
 	old := map[string]struct {
 		allowed *strings.Replacer
 		word    *regexp.Regexp
 	}{
-		"fr": {strings.NewReplacer("« signal »", "", "« signaux »", "", "« Signaux »", "", "« Visible seulement après mon signal »", "",
+		"fr": {strings.NewReplacer("« signal »", "", "« signaux »", "", "« Signaux »", "", "« Visible seulement après mon signal »", "", "« Couper le signal »", "", "« Masquer les profils sans photo »", "",
 			"« Seuls les profils vérifiés peuvent m'envoyer un signal »", ""), regexp.MustCompile(`(?i)signa(l|ux)([^\p{L}]|$)`)},
-		"en": {strings.NewReplacer("“signal”", "", "“signals”", "", "“Signals”", "", "“Visible only after my signal”", "",
+		"en": {strings.NewReplacer("“signal”", "", "“signals”", "", "“Signals”", "", "“Visible only after my signal”", "", "“Mute this signal”", "",
 			"“Only verified profiles can send me a signal”", ""), regexp.MustCompile(`(?i)signals?([^\p{L}]|$)`)},
 	}
 	for _, state := range []string{"non", "oui"} {
-		s := build(t, load(t, map[string]string{"build4_distribue": state}))
+		s := build(t, load(t, map[string]string{"build4_distribue": state, "build7_distribue": "non"}))
 		ids := []string{"privacy", "safety", "contact", "deletion"}
 		if state == "oui" {
 			ids = append(ids, "home")
@@ -887,5 +892,87 @@ func TestDetailedNotifications(t *testing.T) {
 		has(before, lang, "safety", `href="`+w.safety+`/version-4"`, true)
 		has(before, lang, "safety-v4", "#notifications", false)
 		has(before, lang, "safety-v4", `datetime="2026-12-03"`, true)
+	}
+}
+
+// Build 7 (04/12) : participation volontaire aux tests et retrait des comptes de test fictifs. Seul le message de
+// l'application suit build7_distribue ; les versions remplacées le même jour restent consultables.
+func TestTestParticipation(t *testing.T) {
+	values := map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui", "build6_distribue": "oui", "build7_distribue": "non"}
+	before := build(t, load(t, values))
+	values["build7_distribue"] = "oui"
+	after := build(t, load(t, values))
+	has := func(s *Site, lang, id, needle string, want bool) {
+		t.Helper()
+		if got := strings.Contains(html.UnescapeString(htmlOf(t, s, lang, id)), needle); got != want {
+			t.Errorf("%s/%s : présence de « %s » = %v, attendu %v", lang, id, needle, got, want)
+		}
+	}
+	for lang, w := range map[string]struct {
+		pending, join, never, fictitious, former, privacy, terms string
+	}{
+		"fr": {"build 7, pas encore distribué", "J'accepte de participer aux tests", "n'est jamais montrée hors compatibilité", "sont retirés depuis le 4 décembre 2026", "leur réserver des profils de test", "/confidentialite", "/conditions"},
+		"en": {"build 7, not yet distributed", "I agree to take part in the tests", "is never shown beyond compatibility", "have been withdrawn since 4 December 2026", "reserve test profiles", "/en/privacy", "/en/terms"},
+	} {
+		for _, id := range []string{"privacy", "terms"} {
+			has(before, lang, id, w.pending, true)
+			has(after, lang, id, w.pending, false)
+			has(before, lang, id, w.never, true)
+			has(before, lang, id, `datetime="2026-12-04"`, true)
+		}
+		has(before, lang, "privacy", w.join, true)
+		has(before, lang, "privacy", w.fictitious, true)
+		has(before, lang, "privacy", w.former, false)
+		has(before, lang, "privacy", `href="`+w.privacy+`/version-7"`, true)
+		has(before, lang, "terms", `href="`+w.terms+`/version-3"`, true)
+		has(before, lang, "privacy-v7", w.former, true)
+		has(before, lang, "privacy-v7", w.join, false)
+		has(before, lang, "privacy-v7", `datetime="2026-12-04"`, true)
+		has(before, lang, "privacy-v7", `href="`+w.terms+`#`, false)
+		has(before, lang, "terms-v3", w.never, false)
+		has(before, lang, "terms-v3", `href="`+w.privacy+`#`, false)
+	}
+}
+
+// Retours du build 7 (04/12) : photos facultatives et cadrage, badge lié à la photo principale, « Couper le signal ».
+// La page sécurité remplacée reste consultable.
+func TestBuild7Returns(t *testing.T) {
+	values := map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui", "build6_distribue": "oui", "build7_distribue": "non"}
+	before := build(t, load(t, values))
+	values["build7_distribue"] = "oui"
+	after := build(t, load(t, values))
+	has := func(s *Site, lang, id, needle string, want bool) {
+		t.Helper()
+		if got := strings.Contains(html.UnescapeString(htmlOf(t, s, lang, id)), needle); got != want {
+			t.Errorf("%s/%s : présence de « %s » = %v, attendu %v", lang, id, needle, got, want)
+		}
+	}
+	for lang, w := range map[string]struct {
+		pending, mute, badge, oldBadge, newStar, safety string
+	}{
+		"fr": {"build 7, pas encore distribué", "Couper le signal", "seule photo principale", "Jusqu'à cette mise à jour du serveur", "Une étoile bleue signale un nouveau profil", "/securite"},
+		"en": {"build 7, not yet distributed", "Mute this signal", "main photo only", "Until that server update", "A blue star marks a new profile", "/en/safety"},
+	} {
+		for _, id := range []string{"privacy", "terms", "safety", "deletion"} {
+			has(before, lang, id, w.pending, true)
+			has(after, lang, id, w.pending, false)
+		}
+		for _, id := range []string{"privacy", "terms", "safety"} {
+			has(before, lang, id, w.badge, true)
+		}
+		for id, archive := range map[string]string{"privacy": "privacy-v7", "safety": "safety-v5"} {
+			has(before, lang, id, w.mute, true)
+			has(before, lang, archive, w.mute, false)
+		}
+		has(before, lang, "privacy", w.oldBadge, true)
+		has(after, lang, "privacy", w.oldBadge, false)
+		has(before, lang, "privacy", `id="cadrage"`, true)
+		has(before, lang, "privacy", `id="sourdine"`, true)
+		has(before, lang, "home", w.mute, false)
+		has(before, lang, "home", w.newStar, false)
+		has(after, lang, "home", w.mute, true)
+		has(after, lang, "home", w.newStar, true)
+		has(before, lang, "safety", `href="`+w.safety+`/version-5"`, true)
+		has(before, lang, "safety-v5", `datetime="2026-12-04"`, true)
 	}
 }

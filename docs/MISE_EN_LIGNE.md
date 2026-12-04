@@ -302,6 +302,15 @@ Ordre : **le site d'abord (ou en même temps), l'API ensuite** : la confidential
 
 Les conditions ne changent pas. À faire valider (juriste) **avant publication dans les conditions** : formulation sur les « avantages premium sans date de fin » (proposition dans `../_suivi/proximas_web-passage.md`, section 9, non publiée) ; la même promesse figure sur l'accueil et la page des testeurs quand ils présentent le badge. Aussi : bases légales des retours, des likes et du badge, export des likes reçus sans les noms.
 
+## Participation aux tests (textes du build 7, 04/12)
+
+1. Publier le site (`deploy/build-prod.sh`) **avant** de déployer l'API (migration 0068 et effacement des comptes de test fictifs).
+2. Vérifier `/confidentialite#mode-test`, `/confidentialite#essais`, `/conditions#ciel`, `/confidentialite/version-7`, `/conditions/version-3` et leurs équivalents anglais.
+3. Déployer l'API le jour même ; sinon, redater l'information `2026-12-participation-tests` (ProximaS) et les textes du site.
+Même publication, retours avant publication du build 7 : vérifier aussi `/confidentialite#cadrage`, `/confidentialite#sourdine`, `/conditions#photos`, `/securite`, `/securite/version-5` et leurs équivalents anglais. La règle du badge change dès le déploiement de l'API (migrations 0069 et 0070).
+
+4. Build 7 distribué sur Android **et** iPhone : `build7_distribue = oui`, `make test`, `make docker`, commit, push, `deploy/build-prod.sh`.
+
 ## Lot 7 (photos privées, conditions qui changent)
 
 Les textes sont écrits mais masqués. Dans `site.conf` :

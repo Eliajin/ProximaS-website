@@ -50,6 +50,9 @@
     <li><strong>Secondary photos</strong>: they can show, for example, a pet, a place or time with friends.</li>
     <li><strong>Other people</strong>: a photo on which someone else can be recognised is only allowed as a secondary photo, if you appear on it too and if every recognisable person is an adult and agrees to the photo being published. If a person withdraws their agreement, remove the photo.</li>
     <li><strong>Always forbidden</strong>: a photo of someone else without you, passing yourself off as someone else, and any photo showing a minor, even from your family and even with their parents' agreement. The other rules, including those on <a href="#sexuel">nudity and sexually explicit content</a>, apply to every photo.</li>
+    <li><strong>Optional photos</strong> (from build 7{{if not (on "build7_distribue")}}, not yet distributed{{end}}): no photo is required, at sign-up or later. The main photo rule applies as soon as your profile has photos.</li>
+    <li><strong>Framing</strong> (from build 7{{if not (on "build7_distribue")}}, not yet distributed{{end}}): you can choose what is seen first of a photo. The uploaded photo is kept and opens in full: these rules apply to the whole picture. On a main photo on which a face is detected, the frame must keep it.</li>
+    <li><strong>“Photo verified” badge</strong> (optional): it only says that a member of the team compared a selfie with the profile photos; it verifies neither identity, age nor behaviour. With build 7{{if not (on "build7_distribue")}}, not yet distributed{{end}} and the server update that comes with it, it covers the main photo only: it stays when secondary photos, possibly never compared, are added, and it is removed if the main photo becomes one that was not compared or if there is no photo left. <a href="{{page "privacy"}}#photo-verifiee">Details</a>.</li>
     <li><strong>Automatic check</strong>: on our own servers, a check only detects whether a face can be seen, with no recognition or identification (see the <a href="{{page "privacy"}}#photo-principale">privacy policy</a>). It does not prove that the face is yours and does not replace checking by a person.</li>
     <li><strong>In case of error</strong>: when a photo is refused because no face is recognised, you can ask for a review (in the app, from build 6{{if not (on "build6_distribue")}}, not yet distributed{{end}}); a moderator looks at the photo, then accepts or refuses it with a reason. <a href="{{page "privacy"}}#photo-principale">Limits and retention</a>.</li>
     <li><strong>Photos already uploaded</strong>: they are checked too. The check does not remove or move them; if needed, you are only invited to change your main photo.</li>
@@ -95,11 +98,12 @@
     <li>blocked, invisible or suspended profiles, and those without a recent location, are not shown in the sky or the grid (for invisible profiles and those without a recent location, see <a href="{{page "privacy"}}#fiche">who can still open the profile</a>).</li>
   </ul>
   <p>Nobody can pay to be ranked higher, and neither your messages nor your visits are used to rank profiles.</p>
-  <p>During the beta, a <a href="{{page "privacy"}}#mode-test">test mode</a> is an exception: designated testers can see profiles beyond compatibility and filters, between testers, among test accounts or with the person's agreement. Conversations between testers born of this exception stay open after it ends.</p>
+  <p>During the beta, a <a href="{{page "privacy"}}#mode-test">test mode</a> is an exception: people taking part in the tests, appointed by the team with their agreement or having accepted in the app (from build 7{{if not (on "build7_distribue")}}, not yet distributed{{end}}), can see and contact one another beyond compatibility and filters. Someone who does not take part is never shown beyond compatibility. Conversations born of this exception stay open after it ends.</p>
 </section>
 
 <section id="signaux">
   <h2>8. Signals and limits</h2>
+  <p>In this section and these terms, “signal” means what the app has called “lighting up a star” since build 4. From build 7{{if not (on "build7_distribue")}}, not yet distributed{{end}}, the app also calls a message between two people a “signal”, which these terms call a “message”.</p>
   <ul>
     <li>A signal replies to one item on a profile, in 240 characters at most.</li>
     <li>5 signals a day, reset at midnight your local time (your phone's time zone; Brussels time with an older version of the app); only one pending signal per person.</li>
@@ -159,6 +163,8 @@
 
 <section id="changements">
   <h2>16. Changes to these terms</h2>
+  <p>A third update of 4 December 2026 concerns <a href="#photos">profile photos</a> with build 7{{if not (on "build7_distribue")}}, not yet distributed{{end}}: optional photos, display framing and the “Photo verified” badge tied to the main photo only. It also clarifies the meaning of the word <a href="#signaux">“signal”</a>. No new acceptance is asked for.</p>
+  <p>A second update of 4 December 2026 concerns the beta <a href="#ciel">test mode</a>: it now only applies to people taking part in the tests, appointed or volunteers, and the fictitious test accounts are withdrawn. No new acceptance is asked for: the app shows a notice. The version it replaces remains available: <a href="{{page "terms-v3"}}">the terms of 4 December 2026 before this change</a>.</p>
   <p>The 4 December 2026 update concerns <a href="#photos">profile photos</a>: main photo with your face, automatic check, review by a person in case of error, and time with friends allowed as secondary photos under certain conditions. It also mentions the beta test mode. No new acceptance is asked for: the app shows a notice. The version it replaces remains available: <a href="{{page "terms-v2"}}">the terms of 27 November 2026</a>.</p>
   <p>An earlier update of the terms and of the text to accept about gender and orientation asked existing accounts to accept them. The texts from before remain available: <a href="{{page "terms-v1"}}">former terms</a> and <a href="{{page "privacy-v1"}}">former privacy policy</a>.</p>
   {{- if on "lot7_serveur_deploye"}}
