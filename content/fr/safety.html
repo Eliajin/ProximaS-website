@@ -74,7 +74,7 @@
   <h2>Qui peut t'aborder</h2>
   <p>La tranche d'âge arrive à partir du build 4{{if not (on "build4_distribue")}}, pas encore distribué{{end}}.</p>
   <ul>
-    <li><strong>« Qui peut m'aborder »</strong> : dans Profil, limite l'âge des personnes qui t'abordent en premier (astre allumé ou message direct). Ce réglage est facultatif, désactivé au départ, distinct des filtres de ton ciel, et tu peux le couper à tout moment. Les conversations déjà ouvertes continuent.</li>
+    <li><strong>« Qui peut m'aborder »</strong> : dans Profil (sous la tuile « Paramètres » à partir du build 8{{if not (on "build8_distribue")}}, pas encore distribué{{end}}), limite l'âge des personnes qui t'abordent en premier (astre allumé ou message direct). Ce réglage est facultatif, désactivé au départ, distinct des filtres de ton ciel, et tu peux le couper à tout moment. Les conversations déjà ouvertes continuent.</li>
     <li><strong>Si tu l'actives</strong> : l'envoi d'une personne hors de la tranche ne t'est pas remis, sans message ni notification, et ses visites de ta fiche ne te sont pas montrées tant que cet envoi reste sans suite. Il ne réapparaît pas, même si tu changes ou coupes le réglage.</li>
     <li><strong>Quand tu abordes quelqu'un</strong> : selon les réglages de la personne contactée, ton envoi peut ne pas lui être remis, sans que tu en sois informé·e.</li>
     <li>Ce réglage ne remplace ni le blocage ni le signalement.</li>
@@ -148,15 +148,16 @@
     <li>Après 3 mots de passe différents erronés, la connexion par mot de passe est bloquée 15 minutes. Si l'adresse de ton compte est confirmée, un e-mail t'en avertit, au plus un par 24 heures. Si ce n'était pas toi, choisis un nouveau mot de passe avec « Mot de passe oublié ».</li>
     <li>Ne donne à personne ton mot de passe ni un code reçu par e-mail, même à quelqu'un qui dit écrire au nom de ProximaS.</li>
     <li><strong>Connexion avec Google ou Apple</strong>{{if not (on "connexion_google_apple")}} (seulement quand l'application la propose ; il faut le build 4{{if not (on "build4_distribue")}}, pas encore distribué{{end}}){{end}} : qui prend ton compte Google ou Apple peut ouvrir ton compte ProximaS. Protège-le avec un mot de passe unique et la validation en deux étapes, et ne donne à personne un code de Google ou d'Apple.</li>
-    <li><strong>Retirer une connexion</strong> : dans Profil, « Connexion et mot de passe ». Si c'est ton seul moyen d'entrer, choisis d'abord un mot de passe. Un e-mail te prévient quand une connexion est ajoutée ou retirée.</li>
-    <li><strong>En cas de doute sur ton compte Google ou Apple</strong> : sécurise-le d'abord chez Google ou Apple, puis utilise « Mot de passe oublié » : tous les appareils sont déconnectés de ProximaS. Si tu avais déjà un mot de passe, les connexions Google et Apple sont retirées ; si c'est ton premier, retire-les ensuite dans Profil.</li>
+    <li><strong>Retirer une connexion</strong> : dans Profil, « Connexion et mot de passe » (sous la tuile « Paramètres » à partir du build 8{{if not (on "build8_distribue")}}, pas encore distribué{{end}}). Si c'est ton seul moyen d'entrer, choisis d'abord un mot de passe. Un e-mail te prévient quand une connexion est ajoutée ou retirée.</li>
+    <li><strong>En cas de doute sur ton compte Google ou Apple</strong> : sécurise-le d'abord chez Google ou Apple, puis utilise « Mot de passe oublié » : tous les appareils sont déconnectés de ProximaS. Si tu avais déjà un mot de passe, les connexions Google et Apple sont retirées ; si c'est ton premier, retire-les ensuite dans Profil, « Connexion et mot de passe » (sous la tuile « Paramètres » à partir du build 8{{if not (on "build8_distribue")}}, pas encore distribué{{end}}).</li>
+    <li><strong>Téléphone perdu ou accès douteux</strong> : à partir du build 8{{if not (on "build8_distribue")}}, pas encore distribué{{end}}, « Déconnecter tous mes appareils », en bas de la tuile « Paramètres » de Mon profil, ferme toutes tes sessions, celle de ton téléphone comprise. Ton mot de passe ne change pas : si quelqu'un le connaît, passe ensuite par « Mot de passe oublié ».</li>
   </ul>
   <p><a href="{{page "privacy"}}#connexion">Ce qui est enregistré à la connexion</a> · <a href="{{page "privacy"}}#connexion-externe">La connexion avec Google ou Apple</a>.</p>
 </section>
 
 <section id="visites">
   <h2>Visites de profil</h2>
-  <p>Quand tu ouvres la fiche d'une personne, elle peut le voir dans « A vu ton profil » pendant 30 jours. Si tu ne le souhaites pas, active « Visiter discrètement » (dans Mon profil, version à jour de l'application), le mode invisible ou « Visible seulement si j'allume l'astre » <strong>avant</strong> d'ouvrir la fiche. Tu ne verras alors pas qui a vu la tienne. <a href="{{page "privacy"}}#visites">Comment fonctionnent les visites</a>.</p>
+  <p>Quand tu ouvres la fiche d'une personne, elle peut le voir dans « A vu ton profil » pendant 30 jours. Si tu ne le souhaites pas, active « Visiter discrètement » (dans Mon profil, version à jour de l'application ; sous la tuile « Paramètres » à partir du build 8{{if not (on "build8_distribue")}}, pas encore distribué{{end}}), le mode invisible ou « Visible seulement si j'allume l'astre » <strong>avant</strong> d'ouvrir la fiche. Tu ne verras alors pas qui a vu la tienne. <a href="{{page "privacy"}}#visites">Comment fonctionnent les visites</a>.</p>
   <p>À partir du build 4{{if not (on "build4_distribue")}}, pas encore distribué{{end}}, les personnes qui peuvent voir ta fiche voient aussi environ depuis combien de temps tu t'es connecté·e, jamais l'heure ; « Masquer mon statut » le cache. <a href="{{page "privacy"}}#statut">Le statut et la dernière connexion</a>.</p>
 </section>
 
@@ -189,5 +190,5 @@
 
 <section id="versions">
   <h2>Version précédente</h2>
-  <p><a href="{{page "safety-v5"}}">La page remplacée par celle-ci</a>, <a href="{{page "safety-v4"}}">celle d'avant la mise à jour du 4 décembre 2026 sur les notifications</a>, <a href="{{page "safety-v3"}}">celle d'avant la mise à jour du 3 décembre 2026</a>, <a href="{{page "safety-v2"}}">celle d'avant la connexion avec Google ou Apple</a> et <a href="{{page "safety-v1"}}">une version plus ancienne</a> restent consultables.</p>
+  <p><a href="{{page "safety-v6"}}">La page remplacée par celle-ci</a>, <a href="{{page "safety-v5"}}">celle d'avant la mise à jour sur le build 7</a>, <a href="{{page "safety-v4"}}">celle d'avant la mise à jour du 4 décembre 2026 sur les notifications</a>, <a href="{{page "safety-v3"}}">celle d'avant la mise à jour du 3 décembre 2026</a>, <a href="{{page "safety-v2"}}">celle d'avant la connexion avec Google ou Apple</a> et <a href="{{page "safety-v1"}}">une version plus ancienne</a> restent consultables.</p>
 </section>

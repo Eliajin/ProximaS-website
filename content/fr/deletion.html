@@ -6,7 +6,7 @@
   {{- if on "suppression_dans_app"}}
   <div class="carte">
     <h3>Dans l'application</h3>
-    <p>Ouvre <strong>Mon profil</strong>, puis <strong>Supprimer mon compte</strong>, et confirme avec ton mot de passe. Un <a href="#sans-mot-de-passe">compte sans mot de passe</a> se confirme autrement.</p>
+    <p>Ouvre <strong>Mon profil</strong>, puis <strong>Supprimer mon compte</strong> (à partir du build 8{{if not (on "build8_distribue")}}, pas encore distribué{{end}} : ouvre d'abord la tuile <strong>Paramètres</strong>, le bouton est en bas), et confirme avec ton mot de passe. Un <a href="#sans-mot-de-passe">compte sans mot de passe</a> se confirme autrement.</p>
   </div>
   {{- else}}
   <div class="carte">
@@ -103,7 +103,7 @@
 <section id="export">
   <h2>5. Récupérer tes données avant de partir</h2>
   {{- if on "export_dans_app"}}
-  <p>Dans l'application, ouvre <strong>Mon profil</strong>, puis <strong>Télécharger mes données</strong>, et confirme avec ton mot de passe ou, pour un compte qui n'en a pas, avec Google ou Apple et un code reçu par e-mail. Tu obtiens une archive avec tes données, dont les visites de profil (tes visiteurs tels que l'application te les montre), et tes photos{{if on "photos_privees"}} (pour les privées : les tiennes en galerie ou encore visibles, jamais celles que tu as reçues){{end}} ; les messages et les textes écrits par d'autres personnes n'y sont pas (sauf le titre d'une sortie que tu as signalée), mais tes textes retirés par la modération y figurent (sauf dossier « Contenu impliquant un mineur »).{{if on "lot8_serveur_deploye"}} Elle contient aussi tes favoris, la langue et le fuseau horaire enregistrés et les réglages « Accusés de lecture » et « En train d'écrire ».{{end}} Fais-le avant de supprimer ton compte.</p>
+  <p>Dans l'application, ouvre <strong>Mon profil</strong>, puis <strong>Télécharger mes données</strong> (à partir du build 8{{if not (on "build8_distribue")}}, pas encore distribué{{end}} : en bas de la tuile <strong>Paramètres</strong>), et confirme avec ton mot de passe ou, pour un compte qui n'en a pas, avec Google ou Apple et un code reçu par e-mail. Tu obtiens une archive avec tes données, dont les visites de profil (tes visiteurs tels que l'application te les montre), et tes photos{{if on "photos_privees"}} (pour les privées : les tiennes en galerie ou encore visibles, jamais celles que tu as reçues){{end}} ; les messages et les textes écrits par d'autres personnes n'y sont pas (sauf le titre d'une sortie que tu as signalée), mais tes textes retirés par la modération y figurent (sauf dossier « Contenu impliquant un mineur »).{{if on "lot8_serveur_deploye"}} Elle contient aussi tes favoris, la langue et le fuseau horaire enregistrés et les réglages « Accusés de lecture » et « En train d'écrire ».{{end}} Fais-le avant de supprimer ton compte.</p>
   {{- else}}
   <p>Demande une copie de tes données à {{mail}} <strong>avant</strong> de demander la suppression : le téléchargement dans l'application n'est pas encore disponible.</p>
   {{- end}}

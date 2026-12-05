@@ -72,6 +72,7 @@ var fields = []fieldSpec{
 	{"build5_distribue", toggle, "build 5 distribué : nouveautés annoncées sur l'accueil, sans « pas encore distribué »"},
 	{"build6_distribue", toggle, "build 6 distribué : réglage des notifications et vérification d'une photo principale, sans « pas encore distribué »"},
 	{"build7_distribue", toggle, "build 7 distribué : retours du build 7 annoncés sur l'accueil, sans « pas encore distribué »"},
+	{"build8_distribue", toggle, "build 8 distribué : nouveautés annoncées sur l'accueil, sans « pas encore distribué »"},
 	{"periode_de_test", toggle, "période de test ouverte au back-office : badge « Première étoile » présenté (avec build5_distribue = oui)"},
 	{"connexion_google_apple", toggle, "connexion avec Google ou Apple ouverte (au moins un fournisseur) : citée sur l'accueil"},
 }
@@ -191,6 +192,9 @@ func (c *Config) validate() error {
 	}
 	if c.On("build7_distribue") && !c.On("build6_distribue") {
 		return fmt.Errorf("site.conf : build7_distribue = oui exige build6_distribue = oui")
+	}
+	if c.On("build8_distribue") && !c.On("build7_distribue") {
+		return fmt.Errorf("site.conf : build8_distribue = oui exige build7_distribue = oui")
 	}
 	if c.On("connexion_google_apple") && !c.On("build4_distribue") {
 		return fmt.Errorf("site.conf : connexion_google_apple = oui exige build4_distribue = oui")

@@ -311,6 +311,14 @@ Même publication, retours avant publication du build 7 : vérifier aussi `/conf
 
 4. Build 7 distribué sur Android **et** iPhone : `build7_distribue = oui`, `make test`, `make docker`, commit, push, `deploy/build-prod.sh`.
 
+## Retours du 05/12 (build 8 : personnes trans, photos, « Mon profil » en tuiles)
+
+1. Publication après le 05/12/2026 : mettre à jour `date_textes` (`site.conf`), la date de la section « Changements » de `content/*/privacy.html`, celle des archives `privacy-v8` et `safety-v6` (bandeaux, `content/ui.json`) seulement si le texte du 05/12 n'est pas le suivant publié, et `legalDates` dans `content_test.go`.
+2. `make test`, `make docker`, commit, push, `deploy/build-prod.sh` du site **avant** l'API.
+3. Vérifier `/confidentialite#personnes-trans`, `/confidentialite#retrait-emetteurs`, `/securite`, `/suppression-compte`, `/confidentialite/version-8`, `/securite/version-6` et leurs équivalents anglais ; l'accueil ne doit rien annoncer du build 8.
+4. Déployer l'API (migrations 0071 à 0073), puis envoyer le build 8 aux magasins (formulaires sur l'identité de genre à jour avant).
+5. Build 8 distribué sur Android **et** iPhone : `build8_distribue = oui`, `make test`, `make docker`, commit, push, `deploy/build-prod.sh`.
+
 ## Lot 7 (photos privées, conditions qui changent)
 
 Les textes sont écrits mais masqués. Dans `site.conf` :

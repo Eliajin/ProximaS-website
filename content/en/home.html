@@ -53,13 +53,19 @@
     </div>
     <div class="carte">
       <h3>Compatible both ways</h3>
-      <p>You only see people whose gender matches what you are looking for, and who are also looking for people of your gender. The age ranges each person chooses apply both ways.</p>
+      <p>{{if on "build8_distribue"}}You only see people who match what you are looking for, and whose search matches you too.{{else}}You only see people whose gender matches what you are looking for, and who are also looking for people of your gender.{{end}} The age ranges each person chooses apply both ways.</p>
+      {{- if on "build8_distribue"}}
+      <p>Under “I want to meet”, you can also choose “Trans people”. If you are trans or transitioning, you can say so, with a separate consent, and choose whether to show it on your profile.</p>
+      {{- end}}
     </div>
     <div class="carte">
       <h3>Your filters, and a grid</h3>
       <p>{{if on "build7_distribue"}}Age, “Hide profiles without a photo”, same mood,{{else}}Age, with a photo, same mood,{{end}} recently active, and “Limit the distance” (optional, from 1 to 100 km), which only affects what you see. Prefer a grid? It shows the same people, constellation by constellation, with their photo if they have one, their first name and their age. Distance and moods are shown on their profile.</p>
       {{- if on "build7_distribue"}}
       <p>Photos are optional. You choose what is seen first of each one; tapping it opens it in full. A blue star marks a new profile.</p>
+      {{- if on "build8_distribue"}}
+      <p>You can pick several at once.</p>
+      {{- end}}
       {{- end}}
     </div>
   </div>
@@ -98,6 +104,9 @@
       <p>After a lit star, a conversation only opens if the other person replies, or lights up yours. Passing does not notify anyone. A star with no reply expires after 14 days and you must wait 30 days after sending it before lighting up the same person's star again. After a passed star, this is possible after 24 hours: the sender can then guess that the earlier one had been passed.</p>
       {{- if on "build7_distribue"}}
       <p>Stars are sorted under three tabs: “Receivers” for those you receive, “Transmitters” for those you light up and “Observatory” for visits to your profile.</p>
+      {{- if on "build8_distribue"}}
+      <p>You can remove a star from your “Transmitters” list; the other person keeps it.</p>
+      {{- end}}
       {{- end}}
     </div>
     <div class="carte">

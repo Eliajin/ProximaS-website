@@ -36,6 +36,10 @@ func load(t *testing.T, change map[string]string) *Config {
 	if _, asked := change["build7_distribue"]; !asked && c.values["build6_distribue"] == "non" {
 		c.values["build7_distribue"] = "non"
 	}
+	// Et pour le build 8, qui exige le build 7.
+	if _, asked := change["build8_distribue"]; !asked && c.values["build7_distribue"] == "non" {
+		c.values["build8_distribue"] = "non"
+	}
 	if err := c.validate(); err != nil {
 		t.Fatal(err)
 	}
@@ -850,7 +854,7 @@ func TestMainPhotoRules(t *testing.T) {
 			has(before, lang, id, w.pending, true)
 			has(after, lang, id, w.pending, false)
 			has(before, lang, id, w.onlyYou, false)
-			has(before, lang, id, `datetime="2026-12-04"`, true)
+			has(before, lang, id, `datetime="`+legalDates[id]+`"`, true)
 		}
 		has(before, lang, "terms", w.minor, true)
 		has(before, lang, "terms", `id="photos"`, true)
@@ -906,6 +910,9 @@ func TestDetailedNotifications(t *testing.T) {
 	}
 }
 
+// legalDates : date en bas des pages en vigueur (confidentialité : date_textes ; conditions : date figée).
+var legalDates = map[string]string{"privacy": "2026-12-05", "terms": "2026-12-04"}
+
 // Build 7 (04/12) : participation volontaire aux tests et retrait des comptes de test fictifs. Seul le message de
 // l'application suit build7_distribue ; les versions remplacées le même jour restent consultables.
 func TestTestParticipation(t *testing.T) {
@@ -929,7 +936,7 @@ func TestTestParticipation(t *testing.T) {
 			has(before, lang, id, w.pending, true)
 			has(after, lang, id, w.pending, false)
 			has(before, lang, id, w.never, true)
-			has(before, lang, id, `datetime="2026-12-04"`, true)
+			has(before, lang, id, `datetime="`+legalDates[id]+`"`, true)
 		}
 		has(before, lang, "privacy", w.join, true)
 		has(before, lang, "privacy", w.fictitious, true)
@@ -985,5 +992,47 @@ func TestBuild7Returns(t *testing.T) {
 		has(after, lang, "home", w.newStar, true)
 		has(before, lang, "safety", `href="`+w.safety+`/version-5"`, true)
 		has(before, lang, "safety-v5", `datetime="2026-12-04"`, true)
+	}
+}
+
+// Retours du 05/12 (build 8) : personnes trans, plusieurs photos, « Mon profil » en tuiles. La confidentialité les
+// décrit toujours ; la réserve et l'accueil suivent build8_distribue. Les pages remplacées restent consultables.
+func TestBuild8Returns(t *testing.T) {
+	values := map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui", "build6_distribue": "oui", "build7_distribue": "oui", "build8_distribue": "non"}
+	before := build(t, load(t, values))
+	values["build8_distribue"] = "oui"
+	after := build(t, load(t, values))
+	has := func(s *Site, lang, id, needle string, want bool) {
+		t.Helper()
+		if got := strings.Contains(html.UnescapeString(htmlOf(t, s, lang, id)), needle); got != want {
+			t.Errorf("%s/%s : présence de « %s » = %v, attendu %v", lang, id, needle, got, want)
+		}
+	}
+	for lang, w := range map[string]struct {
+		pending, show, tile, home, privacy, safety string
+	}{
+		"fr": {"build 8, pas encore distribué", "Afficher sur ma fiche", "tuile « Paramètres »", "Des personnes trans", "/confidentialite", "/securite"},
+		"en": {"build 8, not yet distributed", "Show on my profile", "“Settings” tile", "Trans people", "/en/privacy", "/en/safety"},
+	} {
+		for _, id := range []string{"privacy", "safety", "contact", "deletion"} {
+			has(before, lang, id, w.pending, true)
+			has(after, lang, id, w.pending, false)
+		}
+		for _, s := range []*Site{before, after} {
+			has(s, lang, "privacy", `id="personnes-trans"`, true)
+			has(s, lang, "privacy", w.show, true)
+			has(s, lang, "privacy", `datetime="2026-12-05"`, true)
+			has(s, lang, "safety", w.tile, true)
+		}
+		has(before, lang, "home", w.home, false)
+		has(after, lang, "home", w.home, true)
+		has(before, lang, "privacy", `href="`+w.privacy+`/version-8"`, true)
+		has(before, lang, "safety", `href="`+w.safety+`/version-6"`, true)
+		for _, id := range []string{"privacy-v8", "safety-v6"} {
+			has(before, lang, id, `datetime="2026-12-04"`, true)
+			has(before, lang, id, `id="personnes-trans"`, false)
+			has(before, lang, id, w.pending, false)
+		}
+		has(before, lang, "safety-v6", `href="`+w.privacy+`#`, false)
 	}
 }

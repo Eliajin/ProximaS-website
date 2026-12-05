@@ -53,13 +53,19 @@
     </div>
     <div class="carte">
       <h3>Compatibles des deux côtés</h3>
-      <p>Tu ne vois que des personnes dont le genre correspond à ce que tu cherches, et qui cherchent aussi des personnes de ton genre. Les âges choisis par chacun comptent dans les deux sens.</p>
+      <p>{{if on "build8_distribue"}}Tu ne vois que des personnes qui correspondent à ce que tu cherches, et dont la recherche te correspond aussi.{{else}}Tu ne vois que des personnes dont le genre correspond à ce que tu cherches, et qui cherchent aussi des personnes de ton genre.{{end}} Les âges choisis par chacun comptent dans les deux sens.</p>
+      {{- if on "build8_distribue"}}
+      <p>Dans « Je veux rencontrer », tu peux aussi choisir « Des personnes trans ». Si tu es une personne trans ou en transition, tu peux l'indiquer, avec un accord à part, et choisir ou non de l'afficher sur ta fiche.</p>
+      {{- end}}
     </div>
     <div class="carte">
       <h3>Tes filtres, et une grille</h3>
       <p>{{if on "build7_distribue"}}Âge, « Masquer les profils sans photo », même envie,{{else}}Âge, avec photo, même envie,{{end}} actifs récemment, et « Limiter la distance » (facultatif, de 1 à 100 km), qui ne porte que sur ce que toi tu vois. Tu préfères une grille ? Les mêmes personnes s'y affichent, constellation par constellation, avec leur photo si elles en ont une, leur prénom et leur âge. La distance et les envies se lisent sur leur fiche.</p>
       {{- if on "build7_distribue"}}
       <p>Les photos sont facultatives. Tu choisis ce qu'on voit d'abord de chacune ; la toucher l'ouvre en entier. Une étoile bleue signale un nouveau profil.</p>
+      {{- if on "build8_distribue"}}
+      <p>Tu peux en choisir plusieurs d'un coup.</p>
+      {{- end}}
       {{- end}}
     </div>
   </div>
@@ -98,6 +104,9 @@
       <p>Après un astre, la conversation ne s'ouvre que si l'autre personne répond, ou allume le tien. Passer ne prévient personne. Un astre sans réponse expire après 14 jours et il faut attendre 30 jours après son envoi pour rallumer celui de la même personne. Après un astre passé, c'est possible au bout de 24 heures : la personne qui l'a allumé peut alors deviner que le précédent avait été passé.</p>
       {{- if on "build7_distribue"}}
       <p>Les astres se rangent sous trois onglets : « Récepteurs » pour ceux que tu reçois, « Émetteurs » pour ceux que tu allumes et « Observatoire » pour les visites de ton profil.</p>
+      {{- if on "build8_distribue"}}
+      <p>Tu peux retirer un astre de ta liste « Émetteurs » ; la personne le garde.</p>
+      {{- end}}
       {{- end}}
     </div>
     <div class="carte">
