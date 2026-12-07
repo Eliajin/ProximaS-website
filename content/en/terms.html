@@ -8,7 +8,7 @@
 
 <section id="service">
   <h2>2. The service</h2>
-  <p>ProximaS is a local dating app: discovering compatible people, sharing what you feel like doing, signals, text messaging{{if on "photos_privees"}}, private photos and albums{{end}} and meeting suggestions. It is currently free, with no in-app purchases.{{if on "app_en_anglais"}} It is available in French and English.{{end}}</p>
+  <p>ProximaS is a local dating app: discovering compatible people, sharing what you feel like doing, signals, text messaging{{if on "photos_privees"}}, private photos and albums{{end}} and meeting suggestions. It is currently free, with no in-app purchases or subscription. It may show <a href="#publicites">ads</a>, and some features may then require watching one.{{if on "app_en_anglais"}} It is available in French and English.{{end}}</p>
   <p>When you open a person's profile, they can see it under “Viewed your profile” for 30 days. “Visit discreetly” and invisible mode stop your visits from being recorded; in return, you do not see who viewed your profile. See <a href="{{page "privacy"}}#visites">profile visits</a>.</p>
   <p>The service is in <strong>beta</strong>: it is being tested, may contain errors, change or be interrupted, and some features may be modified or removed.</p>
   <p>The launch is planned in Europe. The service is intended for people living in the following area: {{champ "zone"}}.</p>
@@ -92,7 +92,7 @@
     <li><strong>compatibility both ways</strong>: each person's gender matches what the other is looking for;</li>
     <li><strong>age both ways</strong>: each person falls within the age range chosen by the other;</li>
     <li><strong>your filters</strong>: “Limit the distance” (optional, from 1 to 100 km), with a photo, same mood (at least one wish in common, for overlapping times), active in the last 7 days;</li>
-    <li><strong>proximity</strong>: the 50 nearest profiles at most, grouped in 5 constellations of 10; within a constellation, the order is shuffled every day;</li>
+    <li><strong>proximity</strong>: the 50 nearest profiles at most, grouped in 5 constellations of 10 (up to 100 profiles with <a href="#publicites">rewarded ads</a> or premium benefits); within a constellation, the order is shuffled every day;</li>
     <li><strong>distance</strong>: your limit only affects what you see. While the publisher keeps the “no limit” option open, there is no maximum as long as you have not chosen or saved one, and people far away who do not limit the distance can see your profile. Distances shown are approximate bands, never exact. The publisher may restore a maximum limit of 100 km later;</li>
     <li>profiles that hide their distance are placed at random, not ranked by distance: if you limit the distance, they are searched within a 25 km radius, whatever your limit; otherwise, they are drawn at random from all compatible profiles;</li>
     <li>blocked, invisible or suspended profiles, and those without a recent location, are not shown in the sky or the grid (for invisible profiles and those without a recent location, see <a href="{{page "privacy"}}#fiche">who can still open the profile</a>).</li>
@@ -116,6 +116,22 @@
     {{- end}}
   </ul>
   <p>These values may change; this page is then updated.</p>
+  <h3 id="publicites">Ads</h3>
+  <p>The app may show ads, provided by Google AdMob, in a version that contains this ad network. The publisher opens and closes the banner and rewarded ads separately, from its server. As long as rewarded ads are not open, the rules below about them do not apply.</p>
+  <ul>
+    <li><strong>Banner</strong>: at the bottom of the screen, below the tabs, labelled “Ad”. Never inside an open conversation.</li>
+    <li><strong>Rewarded ads</strong>: you choose to watch one. The reward is granted only after the ad network confirms it to our server: an ad closed before the end, unavailable or not confirmed gives nothing. At most 10 per day and per account, the day changing at midnight, Brussels time.</li>
+    <li><strong>Visits and likes</strong>: “Viewed your profile” shows the last 3 visits, and your likes the last 3 people. One ad opens the whole list of one or the other for 24 hours.</li>
+    <li><strong>My sky</strong>: 50 profiles to start with; each ad adds 10 for the day, up to 100. Back to 50 the next day.</li>
+    <li><strong>Discretion settings</strong>: invisible mode, “Visible only once I light up their star”, “Visit discreetly”, “Hide my status”, hiding your read receipts and hiding “typing” are each turned on with one ad, for 24 hours. After that the setting stays on; when you open the app again, you choose to watch an ad or to turn it off. If no ad is available or the daily maximum is reached, it stays on. Turning it off is always possible. A setting already on when rewarded ads are opened follows the same rule.</li>
+    <li><strong>Travel mode</strong>: 3 changes of destination are included, once per account (the first activation counts); after that, one ad per change. The limit of 3 changes per 24 hours remains.</li>
+    <li><strong>Moods</strong>: 2 shares a week, reset on Thursdays at midnight, Brussels time; after that, one ad per share. Editing a current mood does not count; a mood you remove is not given back.</li>
+    <li><strong>“Little light” badge</strong>: confirmed rewarded ads also count towards it. 5 a day for 3 days in a row give it; it removes the banner and is lost after 2 days without.</li>
+    <li><strong>Accounts that receive no ads</strong>: an account to which the publisher has given premium benefits receives neither banner nor rewarded ads and has the features above with nothing to watch. The “Little light” and “Celestial light” badges remove the banner only. See the <a href="{{page "privacy"}}#publicites">privacy policy</a>.</li>
+    <li><strong>Remain free, with nothing to watch</strong>: blocking, hiding a profile, reporting, challenging a decision, “Refuse photos”, hiding your distance, “Who can approach me”, limiting contact to verified profiles, the protection in high-risk countries, downloading your data and deleting your account. In a listed country, the discretion settings above are also free to use.</li>
+    <li><strong>Nothing else to gain</strong>: watching ads gives no extra star or message, does not change where you appear to others and does not let anyone get past a block, a refusal or a check.</li>
+    <li><strong>If no ad can be requested</strong> (your consent choice, a failure, or a platform or version that offers none): nothing is unlocked. The rest of the app works, and discretion settings already on stay on. A version that does not offer ads keeps 50 profiles and asks for an update to open these features.</li>
+  </ul>
 </section>
 
 <section id="moderation">
@@ -163,6 +179,7 @@
 
 <section id="changements">
   <h2>16. Changes to these terms</h2>
+  <p>The 7 December 2026 update concerns <a href="#publicites">advertising</a>: banner, rewarded ads and what they open. These rules only apply when the publisher opens ads. The version it replaces remains available: <a href="{{page "terms-v4"}}">the terms of 4 December 2026</a>.</p>
   <p>A third update of 4 December 2026 concerns <a href="#photos">profile photos</a> with build 7{{if not (on "build7_distribue")}}, not yet distributed{{end}}: optional photos, display framing and the “Photo verified” badge tied to the main photo only. It also clarifies the meaning of the word <a href="#signaux">“signal”</a>. No new acceptance is asked for: the app shows a notice, “Verified photo, photos and muting”.</p>
   <p>A second update of 4 December 2026 concerns the beta <a href="#ciel">test mode</a>: it now only applies to people taking part in the tests, appointed or volunteers, and the fictitious test accounts are withdrawn. No new acceptance is asked for: the app shows a notice. The version it replaces remains available: <a href="{{page "terms-v3"}}">the terms of 4 December 2026 before this change</a>.</p>
   <p>The 4 December 2026 update concerns <a href="#photos">profile photos</a>: main photo with your face, automatic check, review by a person in case of error, and time with friends allowed as secondary photos under certain conditions. It also mentions the beta test mode. No new acceptance is asked for: the app shows a notice. The version it replaces remains available: <a href="{{page "terms-v2"}}">the terms of 27 November 2026</a>.</p>

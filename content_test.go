@@ -565,7 +565,7 @@ func TestTextsFollowConfiguration(t *testing.T) {
 	check(before, "fr", "home", "Un signal, puis une conversation", true)
 	check(before, "en", "home", "A signal, then a conversation", true)
 	// Les conditions gardent la date de leur dernier changement.
-	check(now, "fr", "terms", `datetime="2026-12-04"`, true)
+	check(now, "fr", "terms", `datetime="2026-12-07"`, true)
 	// L'outil de test « Voir tout le monde » est décrit dans la confidentialité (04/12), jamais mis en avant sur
 	// l'accueil ni la page des testeurs.
 	for _, s := range []*Site{off, on} {
@@ -911,7 +911,7 @@ func TestDetailedNotifications(t *testing.T) {
 }
 
 // legalDates : date en bas des pages en vigueur (confidentialité : date_textes ; conditions : date figée).
-var legalDates = map[string]string{"privacy": "2026-12-05", "terms": "2026-12-04"}
+var legalDates = map[string]string{"privacy": "2026-12-07", "terms": "2026-12-07"}
 
 // Build 7 (04/12) : participation volontaire aux tests et retrait des comptes de test fictifs. Seul le message de
 // l'application suit build7_distribue ; les versions remplacées le même jour restent consultables.
@@ -995,6 +995,64 @@ func TestBuild7Returns(t *testing.T) {
 	}
 }
 
+// Publicités (07/12) : codées dans l'application mais ouvertes plus tard au back-office. Les textes doivent rester
+// vrais avant comme après, sans interrupteur : « peut afficher », « quand les publicités sont ouvertes ». Aucune page
+// en vigueur n'affirme l'absence de publicité ni ne la promet comme argument.
+func TestAdvertisingTexts(t *testing.T) {
+	for name, c := range variants(t) {
+		s := build(t, c)
+		for lang, w := range map[string]struct {
+			never         []string
+			home, may     string
+			open, choices string
+		}{
+			"fr": {[]string{"sans publicité", "n'affiche pas de publicité", "aucun outil publicitaire"}, "jusqu'à 100 pour la journée", "L'application peut afficher des publicités", "publicités à récompense sont ouvertes", "Choix publicitaires"},
+			"en": {[]string{"ad-free", "without ads", "shows no advertising", "no advertising tool"}, "up to 100 for the day", "The app may show", "rewarded ads are open", "Ad choices"},
+		} {
+			for _, p := range pageDefs {
+				if strings.Contains(p.id, "-v") {
+					continue // archives : textes figés
+				}
+				page := strings.ToLower(html.UnescapeString(htmlOf(t, s, lang, p.id)))
+				for _, f := range w.never {
+					if strings.Contains(page, f) {
+						t.Errorf("[%s] %s/%s : formulation à éviter : %s", name, lang, p.id, f)
+					}
+				}
+			}
+			has := func(id, needle string) {
+				t.Helper()
+				page := htmlOf(t, s, lang, id)
+				// Le texte sans les balises : un lien peut couper une phrase.
+				if !strings.Contains(html.UnescapeString(page), needle) && !strings.Contains(html.UnescapeString(strings.ReplaceAll(strings.ReplaceAll(page, `<a href="#publicites">`, ""), "</a>", "")), needle) {
+					t.Errorf("[%s] %s/%s : « %s » absent", name, lang, id, needle)
+				}
+			}
+			has("home", w.home)
+			has("home", w.may)
+			for _, id := range []string{"home", "terms", "privacy", "safety"} {
+				has(id, w.open)
+			}
+			has("privacy", `id="publicites"`)
+			has("privacy", "Google AdMob")
+			has("privacy", "UMP")
+			has("privacy", w.choices)
+			has("terms", `id="publicites"`)
+			has("safety", `id="publicites"`)
+			for _, id := range []string{"privacy", "safety", "terms", "child-safety"} {
+				has(id, `class="draft"`)
+			}
+			for id, old := range map[string]string{"privacy": "privacy-v9", "safety": "safety-v7", "terms": "terms-v4"} {
+				p, _ := pageByID(old)
+				has(id, `href="`+p.paths[lang]+`"`)
+				if strings.Contains(htmlOf(t, s, lang, old), `id="publicites"`) {
+					t.Errorf("%s/%s : archive modifiée", lang, old)
+				}
+			}
+		}
+	}
+}
+
 // Retours du 05/12 (build 8) : personnes trans, plusieurs photos, « Mon profil » en tuiles. La confidentialité les
 // décrit toujours ; la réserve et l'accueil suivent build8_distribue. Les pages remplacées restent consultables.
 func TestBuild8Returns(t *testing.T) {
@@ -1021,7 +1079,7 @@ func TestBuild8Returns(t *testing.T) {
 		for _, s := range []*Site{before, after} {
 			has(s, lang, "privacy", `id="personnes-trans"`, true)
 			has(s, lang, "privacy", w.show, true)
-			has(s, lang, "privacy", `datetime="2026-12-05"`, true)
+			has(s, lang, "privacy", `datetime="2026-12-07"`, true)
 			has(s, lang, "safety", w.tile, true)
 		}
 		has(before, lang, "home", w.home, false)

@@ -77,6 +77,7 @@
     <div><dt>Retours envoyés depuis l'application (build 5, facultatif)</dt><dd>Texte, type (idée ou bug), numéro de build, système de ton téléphone et sa version, date, et état de lecture dans l'outil de l'équipe (voir <a href="#retours">« Une idée ? Un bug ? »</a>).</dd></div>
     <div><dt>Likes de photo (build 5)</dt><dd>Qui a liké quelle photo, et quand (voir <a href="#likes">les likes de photo</a>).</dd></div>
     <div><dt>Badge « Première étoile »</dt><dd>La date à laquelle il a été accordé et ton choix de le montrer ou de le masquer (voir <a href="#premiere-etoile">le badge</a>).</dd></div>
+    <div><dt>Publicités</dt><dd>Si ton compte reçoit des publicités à récompense : quelques compteurs, les fonctions ouvertes et leur échéance, et l'empreinte de jetons à usage unique (voir <a href="#publicites">les publicités</a>).</dd></div>
     <div><dt>Contact</dt><dd>Les messages que tu nous envoies par e-mail et nos réponses.</dd></div>
     <div><dt>Rectification</dt><dd>La correction que tu demandes et, pour un changement d'adresse, la nouvelle adresse en attente de confirmation. Un justificatif d'identité peut être regardé pour vérifier ta demande, sans être conservé (voir <a href="#rectification">la rectification</a>).</dd></div>
   </dl>
@@ -163,6 +164,7 @@
     <li>Ta position et ta visibilité ne changent pas : tu n'apparais pas dans la ville choisie. Une personne dont tu allumes l'astre, ou à qui tu écris, n'est pas informée de ton voyage et voit ta distance selon tes réglages habituels.</li>
     <li>De la même façon, une personne en voyage dans ta région peut voir ton profil, sans distance, si vous êtes compatibles et que ton profil est visible avec sa distance : elle apprend alors que tu es dans cette région. Masquer ta distance ou passer en mode invisible l'empêche.</li>
     <li>Nous gardons la ville et les dates jusqu'à la fin du voyage (échéance, arrêt par toi ou retrait du consentement « position ») et, pendant 24 heures, l'heure de tes changements de destination (3 au plus par 24 heures). La destination n'est pas écrite dans les journaux techniques.</li>
+    <li>Quand les <a href="#publicites">publicités à récompense</a> sont ouvertes : 3 changements de destination sont offerts une fois par compte, puis chaque changement demande une publicité.</li>
   </ul>
 </section>
 
@@ -224,8 +226,10 @@
     <div><dt>Conserver sous verrou les images signalées comme impliquant un mineur et informer les autorités</dt><dd><strong>Base légale à valider par un juriste.</strong> Base envisagée : obligations légales et intérêt légitime à protéger les mineurs (article 6, paragraphe 1, points c et f).</dd></div>
     {{- end}}
     <div><dt>Répondre à tes messages et à tes demandes sur tes données, et corriger celles-ci après avoir vérifié que la demande vient bien de toi</dt><dd>Obligations légales et intérêt légitime (article 6, paragraphe 1, points c et f).</dd></div>
+    <div><dt>Afficher des publicités non personnalisées, avec la régie Google AdMob</dt><dd><strong>Base légale à valider par un juriste.</strong> Base envisagée : ton consentement quand la loi le demande, notamment pour la lecture de données sur ton téléphone (article 6, paragraphe 1, point a), recueilli par le message de consentement de Google ; sinon intérêt légitime à financer le service (article 6, paragraphe 1, point f). Ce que la régie apprend de l'usage d'une application de rencontres reste à examiner au regard de l'article 9.</dd></div>
+    <div><dt>Compter les publicités confirmées, accorder la récompense et empêcher la triche</dt><dd><strong>Base légale à valider par un juriste.</strong> Base envisagée : exécution du contrat (article 6, paragraphe 1, point b) et intérêt légitime à prévenir la fraude (article 6, paragraphe 1, point f). Il reste aussi à valider qu'ouvrir des réglages de discrétion contre une publicité est compatible avec la protection des données par défaut (article 25) et avec un consentement libre à la publicité.</dd></div>
   </dl>
-  <p>Aujourd'hui, ProximaS n'affiche pas de publicité et n'intègre aucun outil publicitaire. Si de la publicité était ajoutée plus tard, cette politique serait mise à jour avant, et un consentement te serait demandé quand la loi l'exige. Tes données ne sont pas vendues.</p>
+  <p>L'application peut afficher des <a href="#publicites">publicités non personnalisées</a>. Tes données ne sont pas vendues.</p>
 </section>
 
 <section id="visibilite">
@@ -252,6 +256,7 @@
     <li><strong>Les visites déjà enregistrées ne sont pas effacées</strong> par ces réglages. Avec la visite discrète, celles que tu as faites auparavant restent visibles des personnes concernées ; le mode invisible et « Visible seulement si j'allume l'astre » les masquent tant qu'ils sont activés. Celles que tu avais reçues réapparaissent quand tu quittes ces modes, si leur durée de conservation n'est pas dépassée.</li>
     <li><strong>Durée</strong> : 30 jours après la dernière visite, ou jusqu'à l'effacement de l'un des deux comptes. Un blocage ou un profil désactivé ne les efface pas : elles ne sont plus montrées.</li>
     <li>La liste et le réglage figurent dans la version à jour de l'application. Avec une version plus ancienne, tes visites sont enregistrées de la même façon ; le mode invisible l'empêche.</li>
+    <li><strong>Publicités</strong> : quand les <a href="#publicites">publicités à récompense</a> sont ouvertes, la liste montre les 3 dernières visites ; une publicité la montre en entier pendant 24 heures. « Visiter discrètement » s'active alors, pour 24 heures, avec une publicité.</li>
   </ul>
   <h3 id="statut">Statut « En ligne » et dernière connexion</h3>
   <p>Le statut arrive à partir du build 3 de l'application{{if not (on "build3_distribue")}}, pas encore distribué{{end}} ; la dernière connexion arrondie, à partir du build 4{{if not (on "build4_distribue")}}, pas encore distribué{{end}}.</p>
@@ -265,6 +270,7 @@
     <li><strong>Ancienne version</strong> : avec une version antérieure au build 3, aucune activité n'est enregistrée pour ce statut et tu apparais « Hors ligne ». L'activité enregistrée avec le build 3 peut être montrée, arrondie, à une personne qui utilise le build 4.</li>
     <li><strong>Durée</strong> : seule la dernière activité est gardée, sans historique ; elle est effacée quand tu masques ton statut, sinon avec le compte. Le statut ne déclenche aucune notification et n'est pas écrit dans les journaux techniques.</li>
     <li><strong>Limite</strong> : même sans heure, une personne qui consulte souvent ta fiche ou son ciel peut remarquer à quels moments tu es en ligne, ou à peu près quand tu l'as été. Pour l'éviter, masque ton statut.</li>
+    <li><strong>Publicités</strong> : quand les <a href="#publicites">publicités à récompense</a> sont ouvertes, activer « Masquer mon statut » ou le mode invisible demande une publicité par 24 heures.</li>
   </ul>
   <h3 id="sans-lendemain">Envie « Sans lendemain »</h3>
   <p>Une envie de plus, proposée à partir du build 3 de l'application{{if not (on "build3_distribue")}}, pas encore distribué{{end}}. Comme les autres, elle est facultative, compte parmi les 3 envies au maximum et porte sur un moment.</p>
@@ -289,6 +295,7 @@
     <li><strong>« En train d'écrire »</strong> lui montre, en direct, que tu es en train d'écrire. Rien n'en est enregistré, ni écrit dans les journaux ou une notification ; sans connexion en direct, rien ne s'affiche.</li>
     <li><strong>Activés par défaut</strong>, ces deux réglages sont <strong>réciproques</strong> et désactivables dans Mon profil (sous la tuile « Paramètres » à partir du build 8{{if not (on "build8_distribue")}}, pas encore distribué{{end}}) : si toi ou l'autre personne coupez l'un d'eux, aucune des deux ne voit l'information correspondante.</li>
     <li>Les lectures faites avant, avec le réglage coupé ou avec une version plus ancienne de l'application ne sont pas montrées.</li>
+    <li>Quand les <a href="#publicites">publicités à récompense</a> sont ouvertes, couper l'un de ces deux réglages demande une publicité par 24 heures et par réglage.</li>
   </ul>
   {{- end}}
   {{- if on "photos_privees"}}
@@ -409,6 +416,7 @@
     <li><strong>Adresses bloquées</strong> : tu peux saisir l'adresse e-mail d'une personne qui ne doit pas te trouver (50 au plus). Nous ne gardons pas l'adresse, seulement une empreinte calculée avec une clé secrète et une forme masquée (par exemple j•••@e•••.org), jusqu'à ce que tu la retires ou que ton compte soit effacé.</li>
     <li><strong>Leur effet</strong> : un compte qui utilise exactement cette adresse ne voit plus ton profil et ne reçoit plus rien de toi, sauf si une conversation existe déjà entre vous (un message direct de sa part resté sans réponse ne compte pas) ou si son astre est en attente (utilise alors « Bloquer »). Rien ne change de ton côté, et nous ne disons jamais si un compte existe.</li>
     <li><strong>Si quelqu'un a saisi ton adresse e-mail</strong> pour ne pas être trouvé, nous n'en gardons qu'une empreinte et une forme masquée, dans le seul but d'appliquer ce choix ; tu n'en es pas informé·e. Pour exercer tes droits, écris à {{mail}}. Cette information des personnes concernées (article 14 du RGPD) reste à valider par un juriste.</li>
+    <li><strong>Publicités</strong> : quand les <a href="#publicites">publicités à récompense</a> sont ouvertes, « Visible seulement si j'allume l'astre » s'active pour 24 heures avec une publicité. Masquer un profil et bloquer des adresses restent gratuits.</li>
   </ul>
   <h3 id="cadrage">Photos facultatives et cadrage d'affichage</h3>
   <p>À partir du build 7{{if not (on "build7_distribue")}}, pas encore distribué{{end}}.</p>
@@ -491,11 +499,12 @@
     <li><strong>Conservation</strong> : jusqu'au retrait, à la suppression de la photo ou de l'un des deux comptes.</li>
     <li><strong>Export</strong> : les likes que tu as donnés, et les likes reçus sans le nom des personnes.</li>
     <li><strong>Base légale</strong> : exécution du service, <strong>à valider par un juriste</strong>.</li>
+    <li><strong>Publicités</strong> : quand les <a href="#publicites">publicités à récompense</a> sont ouvertes, une publicité montre toutes les personnes pendant 24 heures.</li>
   </ul>
   <h3 id="premiere-etoile">Badge « Première étoile »</h3>
   <ul>
     <li><strong>Qui le reçoit</strong> : les comptes existants et ceux créés pendant la période de test. L'attribution est faite par le serveur, avec la mise à jour de décembre 2026, quelle que soit la version de l'application.</li>
-    <li><strong>Ce qu'il montre et donne</strong> : à partir du build 5{{if not (on "build5_distribue")}}, pas encore distribué{{end}}, il est montré sur ta fiche et tu peux le masquer. Il donne les avantages premium, aujourd'hui l'affichage de toutes les personnes parmi tes <a href="#likes">likes</a> ; le masquer ne les retire pas.</li>
+    <li><strong>Ce qu'il montre et donne</strong> : à partir du build 5{{if not (on "build5_distribue")}}, pas encore distribué{{end}}, il est montré sur ta fiche et tu peux le masquer. Il donne les avantages premium, aujourd'hui l'affichage de toutes les personnes parmi tes <a href="#likes">likes</a> ; quand les <a href="#publicites">publicités</a> sont ouvertes, ce compte n'en reçoit pas et n'a rien à regarder pour les fonctions qu'elles débloquent. Masquer le badge ne retire rien de cela.</li>
     <li><strong>Ce que nous gardons</strong> : sa date et ton choix de le montrer ou non, tant que le compte existe. Ils figurent dans l'export de tes données.</li>
     <li><strong>Base légale</strong> : exécution du service, <strong>à valider par un juriste</strong>.</li>
   </ul>
@@ -572,7 +581,23 @@
     <div><dt>Boîte e-mail de contact</dt><dd>{{champ "fournisseur_boite_contact"}} : reçoit et conserve les messages envoyés à l'adresse de contact.</dd></div>
     <div><dt>Magasins d'applications et groupes de test (Google, Apple)</dt><dd>Si tu installes l'application ou rejoins un test par Google ou Apple, ces sociétés traitent tes données pour leur propre compte, selon leurs propres politiques.</dd></div>
     <div><dt>Autorités</dt><dd>Seulement quand la loi nous y oblige, ou pour protéger une personne en danger dans les conditions prévues par la loi.</dd></div>
+    <div><dt>Google (AdMob, publicité)</dt><dd>Quand ton compte reçoit des publicités : les données techniques que le composant de Google lit sur ton téléphone et le jeton à usage unique d'une publicité à récompense (voir <a href="#publicites">les publicités</a>).</dd></div>
   </dl>
+  <h3 id="publicites">Publicités (Google AdMob)</h3>
+  <p>L'application peut afficher des publicités : une bannière sous les onglets, jamais dans une conversation ouverte, et des publicités à récompense que tu choisis de regarder. La régie est Google AdMob. Il faut une version de l'application qui la contient, et que l'éditeur ait ouvert les publicités. Ce qu'elles débloquent est décrit dans les <a href="{{page "terms"}}#publicites">conditions d'utilisation</a>.</p>
+  <ul>
+    <li><strong>Non personnalisées</strong> : chaque annonce est demandée en mode non personnalisé, avec un classement maximal « T » (adolescents). ProximaS ne donne à la régie aucune donnée de ton compte ou de ton profil : ni identifiant de compte, ni adresse e-mail, ni prénom, genre, orientation, âge, photos, messages, envies ou mots-clés.</li>
+    <li><strong>Ni identifiant publicitaire, ni position transmise</strong> : l'application n'utilise pas l'identifiant publicitaire d'Android ni celui d'Apple (IDFA) et ne demande pas à te suivre d'une application à l'autre. La position de ton appareil et celle enregistrée sur ton compte ne sont pas transmises à la régie.</li>
+    <li><strong>Ce que le composant de Google lit lui-même</strong>, d'après la documentation de Google : l'adresse IP, qui peut servir à estimer une position approximative ; tes interactions (lancement de l'application, touchers, vidéos vues) et les annonces montrées ; des diagnostics (plantages, temps de lancement, blocages, consommation d'énergie) ; des identifiants d'appareil (identifiant « app set » sur Android, identifiant propre à l'application ou à son éditeur sur iPhone) et, le cas échéant, d'autres identifiants liés aux comptes ouverts sur l'appareil. Google les utilise pour la publicité, l'analyse et la lutte contre la fraude. Voir la documentation de Google pour <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" rel="noopener">Android</a> et pour <a href="https://developers.google.com/admob/ios/privacy/data-disclosure" rel="noopener">iPhone</a>, et sa <a href="https://policies.google.com/privacy" rel="noopener">politique de confidentialité</a>.</li>
+    <li><strong>Ce que cela révèle</strong> : une demande d'annonce indique de quelle application elle vient. Google apprend donc que cet appareil utilise ProximaS, une application de rencontres.</li>
+    <li><strong>Consentement</strong> : quand la loi le demande, un message de consentement de Google (UMP) s'affiche avant la première annonce, et non pendant l'inscription ni la vérification de l'âge. La régie ne démarre pas avant. Si, d'après ton choix, aucune annonce ne peut être demandée, l'application reste utilisable ; les fonctions qui demandent une publicité ne peuvent alors pas être ouvertes.</li>
+    <li><strong>Revoir ou retirer ton choix</strong> : « Choix publicitaires », dans Mon profil, près de « Consentements ». La ligne apparaît quand ce message doit pouvoir être rouvert. Le retrait ne remet pas en cause ce qui a été fait avant.</li>
+    <li><strong>Récompense</strong> : avant une publicité à récompense, notre serveur crée un jeton aléatoire à usage unique, que l'application remet à Google avec l'annonce. Après la publicité, les serveurs de Google appellent le nôtre avec ce jeton ; nous vérifions la signature de cet appel avant d'accorder quoi que ce soit. Google ne reçoit ni ton compte ni la fonction demandée. Le contenu de cet appel n'est pas écrit dans nos journaux.</li>
+    <li><strong>Ce que nos serveurs gardent</strong> : le nombre de publicités confirmées du jour et les profils ajoutés ce jour-là ; les changements de voyage et les partages d'envie offerts utilisés ou gagnés ; les fonctions ouvertes et leur échéance ; l'avancement du badge « Petite lumière » ; pour chaque jeton, son empreinte, la fonction demandée, son échéance et son utilisation. Nous ne tenons pas d'historique des annonces que tu as vues. L'équipe peut consulter les compteurs d'un compte et les remettre à zéro (action inscrite au journal), et voit l'activité du jour sans nom de compte.</li>
+    <li><strong>Comptes qui ne reçoivent pas de publicités</strong> : avec les avantages premium, dont ceux du badge <a href="#premiere-etoile">« Première étoile »</a>, ni bannière ni publicité à récompense ; l'application ne démarre pas la régie pour ce compte et ne lui demande aucune annonce. Les badges « Petite lumière » et « Lumière céleste » retirent la bannière seulement.</li>
+    <li><strong>Durée et suppression</strong> : nos compteurs sont gardés <a href="#durees">tant que le compte existe</a> et figurent dans la copie de tes données. Supprimer ton compte les efface ; ce que Google a lu relève de ses propres règles.</li>
+    <li><strong>Rôle de Google et transferts</strong> : Google traite ce que son composant lit selon ses propres règles, y compris <a href="#transferts">hors d'Europe</a> (qualification et encadrement à valider par un juriste).</li>
+  </ul>
   {{- if val "lien_groupe_google"}}
   <h3 id="test">Groupe de test Android (Google)</h3>
   <ul>
@@ -598,7 +623,7 @@
 
 <section id="transferts">
   <h2>9. Transferts hors d'Europe</h2>
-  <p>Le serveur qui conserve les données se trouve en Belgique. Cloudflare, Google et Apple sont susceptibles de traiter des données hors de l'Espace économique européen et de Suisse, notamment aux États-Unis. Ces transferts doivent être encadrés par le cadre de protection des données UE–États-Unis (et son extension pour la Suisse) ou par les clauses contractuelles types de la Commission européenne. Les garanties applicables à chaque prestataire sont en cours de vérification ; tu peux nous demander lesquelles s'appliquent. Cela vaut aussi pour la <a href="#connexion-externe">connexion avec Google ou Apple</a>, si tu t'en sers, et pour les e-mails relayés par Apple : ces transferts restent à valider par un juriste.</p>
+  <p>Le serveur qui conserve les données se trouve en Belgique. Cloudflare, Google et Apple sont susceptibles de traiter des données hors de l'Espace économique européen et de Suisse, notamment aux États-Unis. Ces transferts doivent être encadrés par le cadre de protection des données UE–États-Unis (et son extension pour la Suisse) ou par les clauses contractuelles types de la Commission européenne. Les garanties applicables à chaque prestataire sont en cours de vérification ; tu peux nous demander lesquelles s'appliquent. Cela vaut aussi pour la <a href="#connexion-externe">connexion avec Google ou Apple</a>, si tu t'en sers, et pour les e-mails relayés par Apple : ces transferts restent à valider par un juriste. Il en va de même pour la <a href="#publicites">publicité</a> (Google AdMob).</p>
 </section>
 
 <section id="durees">
@@ -696,6 +721,8 @@
     <div><dt>Appartenance au groupe Google des testeurs</dt><dd>Tant que tu en es membre.</dd></div>
     {{- end}}
     <div><dt>Messages envoyés à l'adresse de contact</dt><dd>12 mois après le dernier échange, sauf obligation de les garder plus longtemps.</dd></div>
+    <div><dt>Compteurs de publicités, fonctions ouvertes et badge « Petite lumière »</dt><dd>Tant que le compte existe ; les compteurs du jour et de la semaine repartent de zéro. 35 jours au plus dans les sauvegardes.</dd></div>
+    <div><dt>Jeton à usage unique d'une publicité à récompense (empreinte)</dt><dd>Valable 2 heures et une seule fois. Une empreinte échue est effacée à la demande de jeton suivante du même compte, sinon avec le compte ; 20 au plus sont gardées par compte.</dd></div>
   </dl>
 </section>
 
@@ -752,6 +779,7 @@
     {{- if on "photos_privees"}}
     <li>Pour les photos privées, la copie contient les tiennes (en galerie ou encore visibles), tes albums, tes envois et tes partages. Les copies disparues ou verrouillées sont listées sans image ou n'y figurent pas, et les photos que tu as reçues n'y sont jamais (restriction à valider par un juriste).</li>
     {{- end}}
+    <li>La copie contient aussi tes <a href="#publicites">compteurs de publicités</a> et les fonctions qu'elles ont ouvertes.</li>
     <li><strong>Rectification</strong> : dans l'application pour ce qu'elle permet de modifier, prénom compris ; sur demande écrite pour <a href="#rectification">ton adresse e-mail et ta date de naissance</a>.</li>
     <li><strong>Effacement</strong> : voir <a href="{{page "deletion"}}">la suppression du compte</a>.</li>
     <li><strong>Limitation</strong> et <strong>opposition</strong>, notamment aux traitements fondés sur notre intérêt légitime.</li>
@@ -807,6 +835,7 @@
 
 <section id="changements">
   <h2>17. Changements</h2>
+  <p>La mise à jour du 7 décembre 2026 concerne la <a href="#publicites">publicité</a> : régie Google AdMob, données que son composant lit, consentement, compteurs, destinataires, durées et export. Les <a href="{{page "terms"}}#publicites">conditions d'utilisation</a> changent avec elle. Rien de cela ne joue tant que l'éditeur n'ouvre pas les publicités.</p>
   <p>La mise à jour du 5 décembre 2026 concerne le build 8{{if not (on "build8_distribue")}}, pas encore distribué{{end}}, et la mise à jour du serveur qui l'accompagne : <a href="#personnes-trans">choix « Des personnes trans » et indication facultative, avec son propre accord et un affichage au choix</a>, <a href="#retrait-emetteurs">retrait d'un astre de ta liste</a>, <a href="#telephone">plusieurs photos à la fois</a>, <a href="#securite-donnees">renouvellement d'une adresse de photo expirée</a>, <a href="#connexion">« Déconnecter tous mes appareils »</a>, ordre du <a href="#ciel-proximite">ciel dessiné</a> et page « Mon profil » rangée en quatre tuiles (Ton espace, Modération, Abonnement, Paramètres ; rien n'est payant à ce jour). Les données, les durées et le contenu de l'export changent avec elle. Les conditions d'utilisation ne changent pas.</p>
   <p>Une mise à jour du 4 décembre 2026 concerne le build 7{{if not (on "build7_distribue")}}, pas encore distribué{{end}}, et la mise à jour du serveur qui l'accompagne : <a href="#cadrage">photos facultatives et cadrage d'affichage</a>, badge <a href="#photo-verifiee">« Photo vérifiée »</a> lié à la seule photo principale, <a href="#sourdine">« Couper le signal »</a>, <a href="#likes">like sans confirmation préalable</a>, étoile bleue « nouveau profil » et nouveaux noms dans l'application. Les durées et le contenu de l'export changent avec elle. Aucune nouvelle acceptation n'est demandée : l'application affiche une information, « Photo vérifiée, photos et sourdine », qui remplace aussi deux phrases devenues fausses des informations du 28 novembre (badge) et du 3 décembre (likes).</p>
   <p>Une autre mise à jour du 4 décembre 2026 concerne la bêta : la <a href="#mode-test">participation volontaire aux tests</a> (message à partir du build 7{{if not (on "build7_distribue")}}, pas encore distribué{{end}}), qui remplace la proposition d'« être visible des testeurs », et le retrait des <a href="#essais">comptes de test fictifs</a>. Les bases légales, les durées et le contenu de l'export changent avec elle. Aucune nouvelle acceptation n'est demandée : l'application affiche une information.</p>
@@ -818,7 +847,7 @@
   <p>La mise à jour du 1er décembre 2026 ajoute la <a href="#connexion-externe">connexion facultative avec Google ou Apple</a> et ce qu'elle change : comptes sans mot de passe, destinataires, durées, export, suppression et rectification. Les conditions d'utilisation ne changent pas.</p>
   <p>La mise à jour du 29 novembre 2026 a décrit les <a href="#informations-profil">informations de profil</a>, les <a href="#choix-visibilite">réglages de visibilité et les adresses bloquées</a>, la <a href="#messagerie">messagerie</a>, le <a href="#suivi-signalements">suivi des signalements</a>, ce qui <a href="#telephone">reste sur ton téléphone</a>, la <a href="#photo-verifiee">photo vérifiée</a>, les <a href="#pays-risque">pays à risque</a>, le <a href="#voyage">mode voyage</a> et les <a href="#sorties">sorties</a>.</p>
   <p>Elle a aussi décrit les nouveautés liées au build 4 : <a href="#astres">« Allumer l'astre »</a>, qui renomme le « signal » et remplace le <a href="#coups-oeil">« coup d'œil »</a>, le <a href="#message-direct">message direct</a>, <a href="#qui-m-aborde">« Qui peut m'aborder »</a>, la <a href="#position-intime">position</a>, la <a href="#statut">dernière connexion</a>, la <a href="#ciel-proximite">place dans Mon ciel</a>, la <a href="#connexion">connexion et l'inscription</a> et les <a href="#essais">comptes de test</a>, retirés depuis. Les conditions d'utilisation ne changent pas : elles emploient encore le mot « signal », l'ancien nom d'un astre allumé.</p>
-  <p>Les versions précédentes restent consultables : <a href="{{page "privacy-v8"}}">la version remplacée par celle-ci</a>, <a href="{{page "privacy-v7"}}">celle d'avant la mise à jour sur la participation aux tests</a>, <a href="{{page "privacy-v6"}}">celle d'avant la mise à jour sur les photos de profil</a>, <a href="{{page "privacy-v5"}}">celle d'avant les mises à jour du 3 décembre 2026</a>, <a href="{{page "privacy-v4"}}">celle d'avant la connexion avec Google ou Apple</a>, <a href="{{page "privacy-v3"}}">celle d'avant les builds 3 et 4</a>, <a href="{{page "privacy-v2"}}">une version plus ancienne</a> et <a href="{{page "privacy-v1"}}">la première version archivée</a>.</p>
+  <p>Les versions précédentes restent consultables : <a href="{{page "privacy-v9"}}">la version remplacée par celle-ci</a>, <a href="{{page "privacy-v8"}}">celle d'avant la mise à jour sur les personnes trans</a>, <a href="{{page "privacy-v7"}}">celle d'avant la mise à jour sur la participation aux tests</a>, <a href="{{page "privacy-v6"}}">celle d'avant la mise à jour sur les photos de profil</a>, <a href="{{page "privacy-v5"}}">celle d'avant les mises à jour du 3 décembre 2026</a>, <a href="{{page "privacy-v4"}}">celle d'avant la connexion avec Google ou Apple</a>, <a href="{{page "privacy-v3"}}">celle d'avant les builds 3 et 4</a>, <a href="{{page "privacy-v2"}}">une version plus ancienne</a> et <a href="{{page "privacy-v1"}}">la première version archivée</a>.</p>
   {{- if on "lot7_serveur_deploye"}}
   <p>La date en bas de page indique la dernière version. Quand un texte change, l'application peut t'afficher une information à lire, sans rien à accepter. Quand un changement porte sur un texte que tu as accepté et le demande, elle te propose d'accepter la nouvelle version : voir les <a href="{{page "terms"}}#changements">conditions d'utilisation</a>.</p>
   {{- else}}

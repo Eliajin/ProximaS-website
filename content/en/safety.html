@@ -124,7 +124,7 @@
   <ul>
     <li>When your approximate location shows that you are in, or near, a country where the law may punish same-sex relations or target LGBT people, your profile is hidden by default, the same way for everyone. A warning is shown in the app from build 3{{if not (on "build3_distribue")}}, not yet distributed{{end}}; with an older version, its text appears when you try to become visible again.</li>
     <li>The list is dated 28 November 2026 and based on the Human Dignity Trust and, for Russia, Human Rights Watch; it can be read in the app (build 3). It may be incomplete or out of date, location is approximate, and a country not listed is not necessarily safe.</li>
-    <li>The protection applies only once your location has been received: until the app has sent it from there, your profile may stay visible with the previous one (7 days at most), and without a location nothing is checked. Before leaving, you can switch to invisible mode yourself.</li>
+    <li>The protection applies only once your location has been received: until the app has sent it from there, your profile may stay visible with the previous one (7 days at most), and without a location nothing is checked. Before leaving, you can switch to invisible mode yourself (see <a href="#publicites">discretion and ads</a>).</li>
     <li>Even when hidden, your profile stays accessible to people you have an open conversation with (a direct message received without a reply does not count), or whose star you lit, still pending: block them if need be.</li>
     <li>This protection does not make you safe: someone looking at your phone or a fake profile remain dangers. Check official sources before travelling.</li>
   </ul>
@@ -157,8 +157,19 @@
 
 <section id="visites">
   <h2>Profile visits</h2>
-  <p>When you open a person's profile, they can see it under “Viewed your profile” for 30 days. If you do not want this, turn on “Visit discreetly” (in My profile, up-to-date version of the app; under the “Settings” tile from build 8{{if not (on "build8_distribue")}}, not yet distributed{{end}}), invisible mode or “Visible only once I light up their star” <strong>before</strong> opening the profile. You will then not see who viewed yours. <a href="{{page "privacy"}}#visites">How visits work</a>.</p>
+  <p>When you open a person's profile, they can see it under “Viewed your profile” for 30 days. If you do not want this, turn on “Visit discreetly” (in My profile, up-to-date version of the app; under the “Settings” tile from build 8{{if not (on "build8_distribue")}}, not yet distributed{{end}}), invisible mode or “Visible only once I light up their star” <strong>before</strong> opening the profile. You will then not see who viewed yours. When rewarded ads are open, these settings require an ad (see <a href="#publicites">discretion and ads</a>). <a href="{{page "privacy"}}#visites">How visits work</a>.</p>
   <p>From build 4{{if not (on "build4_distribue")}}, not yet distributed{{end}}, people who can see your profile also see roughly how long ago you were active, never the time; “Hide my status” hides it. <a href="{{page "privacy"}}#statut">Status and last active</a>.</p>
+</section>
+
+<section id="publicites">
+  <h2>Discretion and ads</h2>
+  <p>The app may show ads. When rewarded ads are open, some discretion settings can no longer be turned on freely: invisible mode, “Visible only once I light up their star”, “Visit discreetly”, “Hide my status”, hiding your read receipts and hiding “typing” each require one ad, for 24 hours. Accounts with premium benefits and people located in a listed country have nothing to watch for them.</p>
+  <ul>
+    <li><strong>Nothing is switched off behind your back</strong>: after the 24 hours, the setting stays on. When you open the app again, you choose to watch an ad or to turn it off; with no ad available, it stays on.</li>
+    <li><strong>Protections remain free</strong>: blocking, hiding a profile, reporting, “Refuse photos”, hiding your distance, “Who can approach me”, the protection in high-risk countries, and your data rights (download, deletion).</li>
+    <li><strong>If you need to protect yourself right now</strong> and no ad is available: block the person, or hide your distance.</li>
+  </ul>
+  <p><a href="{{page "terms"}}#publicites">All the rules on ads</a> · <a href="{{page "privacy"}}#publicites">The data read by the ad network</a>.</p>
 </section>
 
 <section id="mineurs">
@@ -183,12 +194,12 @@
 
 <section id="position">
   <h2>Protecting your location</h2>
-  <p>Others do not receive your location: at most an approximate distance band, never an exact one. People far away can see your profile if they do not limit the distance; your own limit does not change this. You can hide this distance, switch to invisible mode or withdraw your “location” consent (your location is then erased and your profile disabled). In invisible mode, people you have an open conversation with (a direct message received without a reply does not count), or whose star you lit, still pending and not expired, can still open your profile, with no distance: to close this access to someone, block them. No setting offers absolute protection. A determined person may try to guess your area: do not give details about the places you usually go. <a href="{{page "privacy"}}#position">How location and distance work</a>.</p>
+  <p>Others do not receive your location: at most an approximate distance band, never an exact one. People far away can see your profile if they do not limit the distance; your own limit does not change this. You can hide this distance, switch to invisible mode or withdraw your “location” consent (your location is then erased and your profile disabled). In invisible mode, people you have an open conversation with (a direct message received without a reply does not count), or whose star you lit, still pending and not expired, can still open your profile, with no distance: to close this access to someone, block them. No setting offers absolute protection. Hiding your distance remains free; invisible mode may require an ad (see <a href="#publicites">discretion and ads</a>). A determined person may try to guess your area: do not give details about the places you usually go. <a href="{{page "privacy"}}#position">How location and distance work</a>.</p>
   <p>From build 3{{if not (on "build3_distribue")}}, not yet distributed{{end}}: “Visible only once I light up their star” (called “Visible only after my signal” before build 4) restricts your profile to people whose star you lit, people you wrote to or people you have an open conversation with. A person in <a href="{{page "privacy"}}#voyage">travel mode</a> in your area can see your profile, with no distance, unless you hide your distance or use invisible mode.</p>
   <p>From build 7{{if not (on "build7_distribue")}}, not yet distributed{{end}}, cropping a profile photo hides nothing: it opens in full when someone taps it. To remove a detail (a street, a number plate, a uniform), crop the picture with another tool before uploading it, or choose another one.</p>
 </section>
 
 <section id="versions">
   <h2>Previous version</h2>
-  <p><a href="{{page "safety-v6"}}">The page replaced by this one</a>, <a href="{{page "safety-v5"}}">the one from before the update on build 7</a>, <a href="{{page "safety-v4"}}">the one from before the 4 December 2026 update on notifications</a>, <a href="{{page "safety-v3"}}">the one from before the 3 December 2026 update</a>, <a href="{{page "safety-v2"}}">the one from before sign-in with Google or Apple</a> and <a href="{{page "safety-v1"}}">an older version</a> remain available.</p>
+  <p><a href="{{page "safety-v7"}}">The page replaced by this one</a>, <a href="{{page "safety-v6"}}">the one from before the 5 December 2026 update</a>, <a href="{{page "safety-v5"}}">the one from before the update on build 7</a>, <a href="{{page "safety-v4"}}">the one from before the 4 December 2026 update on notifications</a>, <a href="{{page "safety-v3"}}">the one from before the 3 December 2026 update</a>, <a href="{{page "safety-v2"}}">the one from before sign-in with Google or Apple</a> and <a href="{{page "safety-v1"}}">an older version</a> remain available.</p>
 </section>

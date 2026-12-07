@@ -15,12 +15,13 @@ for _ in $(seq 1 30); do curl -fsS "$BASE/api/health" >/dev/null 2>&1 && break; 
 health="$(curl -fsS "$BASE/api/health")" || fail "/api/health"
 echo "sante : $health"
 
-for p in / /mentions-legales /confidentialite /conditions /conditions/version-1 /confidentialite/version-1 /confidentialite/version-2 /confidentialite/version-3 /confidentialite/version-4 /confidentialite/version-5 /confidentialite/version-6 /confidentialite/version-7 /conditions/version-2 /conditions/version-3 /securite/version-1 /securite/version-2 /securite/version-3 /securite/version-4 /securite/version-5 \
+for p in / /mentions-legales /confidentialite /conditions /conditions/version-1 /confidentialite/version-1 /confidentialite/version-2 /confidentialite/version-3 /confidentialite/version-4 /confidentialite/version-5 /confidentialite/version-6 /confidentialite/version-7 /conditions/version-2 /conditions/version-3 /conditions/version-4 /confidentialite/version-8 /confidentialite/version-9 /securite/version-6 /securite/version-7 /app-ads.txt /securite/version-1 /securite/version-2 /securite/version-3 /securite/version-4 /securite/version-5 \
   /suppression-compte /securite /securite-enfants /contact /devenir-testeur \
-  /en/ /en/become-a-tester /en/legal-notice /en/privacy /en/terms /en/account-deletion /en/safety /en/child-safety /en/contact /en/privacy/version-1 /en/privacy/version-2 /en/privacy/version-3 /en/privacy/version-4 /en/privacy/version-5 /en/privacy/version-6 /en/privacy/version-7 /en/terms/version-2 /en/terms/version-3 /en/safety/version-1 /en/safety/version-2 /en/safety/version-3 /en/safety/version-4 /en/safety/version-5 /en/terms/version-1 \
+  /en/ /en/become-a-tester /en/legal-notice /en/privacy /en/terms /en/account-deletion /en/safety /en/child-safety /en/contact /en/privacy/version-1 /en/privacy/version-2 /en/privacy/version-3 /en/privacy/version-4 /en/privacy/version-5 /en/privacy/version-6 /en/privacy/version-7 /en/terms/version-2 /en/terms/version-3 /en/safety/version-1 /en/safety/version-2 /en/safety/version-3 /en/safety/version-4 /en/safety/version-5 /en/terms/version-1 /en/terms/version-4 /en/privacy/version-8 /en/privacy/version-9 /en/safety/version-6 /en/safety/version-7 \
   /robots.txt /sitemap.xml /favicon.ico /static/style.css /static/fonts/Jost-Variable.ttf; do
   [ "$(curl -s -o /dev/null -w '%{http_code}' "$BASE$p")" = 200 ] || fail "$p"
 done
+[ "$(curl -fsS "$BASE/app-ads.txt")" = "google.com, pub-4012285626152150, DIRECT, f08c47fec0942fa0" ] || fail "contenu de app-ads.txt"
 [ "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/absent")" = 404 ] || fail "404"
 [ "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -H 'Host: www.proximas.be' "$BASE/contact")" = "301 https://proximas.be/contact" ] ||
   fail "redirection www"

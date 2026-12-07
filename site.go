@@ -32,13 +32,14 @@ var pageDefs = []pageDef{
 	{id: "safety", legal: true, paths: map[string]string{"fr": "/securite", "en": "/en/safety"}},
 	{id: "privacy", legal: true, paths: map[string]string{"fr": "/confidentialite", "en": "/en/privacy"}},
 	// Normes de sécurité des enfants (exigence de Google Play) : adresse stable, donnée à la Play Console. Date propre à la page.
-	{id: "child-safety", legal: true, date: "2026-12-02", paths: map[string]string{"fr": "/securite-enfants", "en": "/en/child-safety"}},
+	{id: "child-safety", legal: true, date: "2026-12-07", paths: map[string]string{"fr": "/securite-enfants", "en": "/en/child-safety"}},
 	// Conditions : date de leur dernier changement, à mettre à jour ici avec le texte (date_textes ne les concerne pas).
-	{id: "terms", legal: true, date: "2026-12-04", paths: map[string]string{"fr": "/conditions", "en": "/en/terms"}},
+	{id: "terms", legal: true, date: "2026-12-07", paths: map[string]string{"fr": "/conditions", "en": "/en/terms"}},
 	// Archives : texte figé (content/<langue>/<id>.html), jamais modifié après publication.
 	{id: "terms-v1", legal: true, date: "2026-11-26", paths: map[string]string{"fr": "/conditions/version-1", "en": "/en/terms/version-1"}},
 	{id: "terms-v2", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/conditions/version-2", "en": "/en/terms/version-2"}},
 	{id: "terms-v3", legal: true, date: "2026-12-04", paths: map[string]string{"fr": "/conditions/version-3", "en": "/en/terms/version-3"}},
+	{id: "terms-v4", legal: true, date: "2026-12-04", paths: map[string]string{"fr": "/conditions/version-4", "en": "/en/terms/version-4"}},
 	{id: "privacy-v1", legal: true, date: "2026-11-26", paths: map[string]string{"fr": "/confidentialite/version-1", "en": "/en/privacy/version-1"}},
 	{id: "privacy-v2", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/confidentialite/version-2", "en": "/en/privacy/version-2"}},
 	{id: "privacy-v3", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/confidentialite/version-3", "en": "/en/privacy/version-3"}},
@@ -47,12 +48,14 @@ var pageDefs = []pageDef{
 	{id: "privacy-v6", legal: true, date: "2026-12-03", paths: map[string]string{"fr": "/confidentialite/version-6", "en": "/en/privacy/version-6"}},
 	{id: "privacy-v7", legal: true, date: "2026-12-04", paths: map[string]string{"fr": "/confidentialite/version-7", "en": "/en/privacy/version-7"}},
 	{id: "privacy-v8", legal: true, date: "2026-12-04", paths: map[string]string{"fr": "/confidentialite/version-8", "en": "/en/privacy/version-8"}},
+	{id: "privacy-v9", legal: true, date: "2026-12-05", paths: map[string]string{"fr": "/confidentialite/version-9", "en": "/en/privacy/version-9"}},
 	{id: "safety-v1", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/securite/version-1", "en": "/en/safety/version-1"}},
 	{id: "safety-v2", legal: true, date: "2026-11-29", paths: map[string]string{"fr": "/securite/version-2", "en": "/en/safety/version-2"}},
 	{id: "safety-v3", legal: true, date: "2026-12-01", paths: map[string]string{"fr": "/securite/version-3", "en": "/en/safety/version-3"}},
 	{id: "safety-v4", legal: true, date: "2026-12-03", paths: map[string]string{"fr": "/securite/version-4", "en": "/en/safety/version-4"}},
 	{id: "safety-v5", legal: true, date: "2026-12-04", paths: map[string]string{"fr": "/securite/version-5", "en": "/en/safety/version-5"}},
 	{id: "safety-v6", legal: true, date: "2026-12-04", paths: map[string]string{"fr": "/securite/version-6", "en": "/en/safety/version-6"}},
+	{id: "safety-v7", legal: true, date: "2026-12-05", paths: map[string]string{"fr": "/securite/version-7", "en": "/en/safety/version-7"}},
 	{id: "deletion", legal: true, paths: map[string]string{"fr": "/suppression-compte", "en": "/en/account-deletion"}},
 	{id: "contact", legal: true, paths: map[string]string{"fr": "/contact", "en": "/en/contact"}},
 	{id: "legal", legal: true, paths: map[string]string{"fr": "/mentions-legales", "en": "/en/legal-notice"}},
@@ -209,6 +212,10 @@ func BuildSite(fsys fs.FS, cfg *Config) (*Site, error) {
 	})
 	if err != nil {
 		return nil, err
+	}
+	// app-ads.txt : lu par les régies à la racine du site déclaré dans les magasins.
+	if ads, ok := s.pages["/static/app-ads.txt"]; ok {
+		s.pages["/app-ads.txt"] = ads
 	}
 	if icon, ok := s.pages["/static/img/favicon-32.png"]; ok {
 		s.pages["/favicon.ico"] = icon

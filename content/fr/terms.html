@@ -8,7 +8,7 @@
 
 <section id="service">
   <h2>2. Le service</h2>
-  <p>ProximaS est une application de rencontres de proximité : découverte de personnes compatibles, envies du moment, signaux, messagerie en texte{{if on "photos_privees"}}, photos privées et albums{{end}} et proposition de moment. Elle est aujourd'hui gratuite, sans achat intégré.{{if on "app_en_anglais"}} Elle existe en français et en anglais.{{end}}</p>
+  <p>ProximaS est une application de rencontres de proximité : découverte de personnes compatibles, envies du moment, signaux, messagerie en texte{{if on "photos_privees"}}, photos privées et albums{{end}} et proposition de moment. Elle est aujourd'hui gratuite, sans achat intégré ni abonnement. Elle peut afficher des <a href="#publicites">publicités</a>, et certaines fonctions peuvent alors demander d'en regarder une.{{if on "app_en_anglais"}} Elle existe en français et en anglais.{{end}}</p>
   <p>Quand tu ouvres la fiche d'une personne, elle peut le voir dans « A vu ton profil » pendant 30 jours. « Visiter discrètement » et le mode invisible empêchent l'enregistrement de tes visites ; en contrepartie, tu ne vois pas qui a vu ton profil. Voir <a href="{{page "privacy"}}#visites">les visites de profil</a>.</p>
   <p>Le service est en <strong>bêta</strong> : il est en cours de test, peut contenir des erreurs, changer ou être interrompu, et certaines fonctions peuvent être modifiées ou retirées.</p>
   <p>Le lancement est prévu en Europe. Le service est destiné aux personnes résidant dans la zone suivante : {{champ "zone"}}.</p>
@@ -92,7 +92,7 @@
     <li><strong>compatibilité dans les deux sens</strong> : le genre de chacun correspond à ce que l'autre recherche ;</li>
     <li><strong>âge dans les deux sens</strong> : chacun entre dans la tranche d'âge choisie par l'autre ;</li>
     <li><strong>tes filtres</strong> : « Limiter la distance » (facultatif, de 1 à 100 km), avec photo, même envie (au moins une envie commune, sur des moments qui se recoupent), actifs ces 7 derniers jours ;</li>
-    <li><strong>la proximité</strong> : les 50 profils les plus proches au maximum, répartis en 5 constellations de 10 ; à l'intérieur d'une constellation, l'ordre est mélangé chaque jour ;</li>
+    <li><strong>la proximité</strong> : les 50 profils les plus proches au maximum, répartis en 5 constellations de 10 (jusqu'à 100 profils avec les <a href="#publicites">publicités à récompense</a> ou les avantages premium) ; à l'intérieur d'une constellation, l'ordre est mélangé chaque jour ;</li>
     <li><strong>la distance</strong> : ta limite ne porte que sur ce que tu vois. Tant que l'éditeur laisse l'option « sans limite » ouverte, il n'y a pas de maximum tant que tu n'en as pas choisi ou enregistré un, et des personnes éloignées qui ne limitent pas la distance peuvent voir ton profil. Les distances affichées sont des paliers approximatifs, jamais exacts. L'éditeur peut rétablir plus tard une limite maximale de 100 km ;</li>
     <li>les profils qui masquent leur distance sont placés au hasard, sans classement par distance : si tu limites la distance, ils sont cherchés dans un rayon de 25 km, quelle que soit ta limite ; sinon, ils sont tirés au sort parmi tous les profils compatibles ;</li>
     <li>les profils bloqués, invisibles, suspendus ou sans position récente ne sont pas montrés dans le ciel ni dans la grille (pour les profils invisibles ou sans position récente, voir <a href="{{page "privacy"}}#fiche">qui peut encore ouvrir la fiche</a>).</li>
@@ -116,6 +116,22 @@
     {{- end}}
   </ul>
   <p>Ces valeurs peuvent évoluer ; cette page est alors mise à jour.</p>
+  <h3 id="publicites">Publicités</h3>
+  <p>L'application peut afficher des publicités, fournies par Google AdMob, avec une version qui contient cette régie. L'éditeur ouvre et ferme depuis son serveur, séparément, la bannière et les publicités à récompense. Tant que les publicités à récompense ne sont pas ouvertes, les règles ci-dessous qui les concernent ne s'appliquent pas.</p>
+  <ul>
+    <li><strong>Bannière</strong> : en bas de l'écran, sous les onglets, marquée « Publicité ». Jamais dans une conversation ouverte.</li>
+    <li><strong>Publicités à récompense</strong> : c'est toi qui choisis d'en regarder une. La récompense n'est accordée qu'après la confirmation de la régie à notre serveur : une publicité fermée avant la fin, indisponible ou non confirmée ne donne rien. 10 par jour et par compte au maximum, la journée changeant à minuit, heure de Bruxelles.</li>
+    <li><strong>Visites et likes</strong> : « A vu ton profil » montre les 3 dernières visites, et tes likes les 3 dernières personnes. Une publicité ouvre la liste entière de l'un ou de l'autre pendant 24 heures.</li>
+    <li><strong>Mon ciel</strong> : 50 profils de base ; chaque publicité en ajoute 10 pour la journée, jusqu'à 100. Retour à 50 le lendemain.</li>
+    <li><strong>Réglages de discrétion</strong> : mode invisible, « Visible seulement si j'allume l'astre », « Visiter discrètement », « Masquer mon statut », masquer tes accusés de lecture et masquer « en train d'écrire » s'activent chacun avec une publicité, pour 24 heures. Ensuite le réglage reste actif ; à la réouverture de l'application, tu choisis de regarder une publicité ou de le désactiver. Si aucune publicité n'est disponible ou si le maximum du jour est atteint, il reste actif. Le désactiver est toujours possible. Un réglage déjà actif quand les publicités à récompense sont ouvertes suit la même règle.</li>
+    <li><strong>Mode voyage</strong> : 3 changements de destination sont offerts, une seule fois par compte (la première activation compte) ; ensuite, une publicité par changement. La limite de 3 changements par 24 heures reste.</li>
+    <li><strong>Envies</strong> : 2 partages par semaine, remis à zéro le jeudi à minuit, heure de Bruxelles ; ensuite, une publicité par partage. Modifier une envie en cours ne compte pas ; une envie retirée n'est pas rendue.</li>
+    <li><strong>Badge « Petite lumière »</strong> : les publicités à récompense confirmées comptent aussi pour lui. 5 par jour pendant 3 jours d'affilée le donnent ; il retire la bannière et se perd après 2 jours sans.</li>
+    <li><strong>Comptes qui ne reçoivent pas de publicités</strong> : un compte auquel l'éditeur a attribué les avantages premium ne reçoit ni bannière ni publicité à récompense et dispose des fonctions ci-dessus sans rien à regarder. Les badges « Petite lumière » et « Lumière céleste » retirent la bannière seulement. Voir la <a href="{{page "privacy"}}#publicites">politique de confidentialité</a>.</li>
+    <li><strong>Restent gratuits, sans rien à regarder</strong> : bloquer, masquer un profil, signaler, contester une décision, « Refuser les photos », masquer ta distance, « Qui peut m'aborder », réserver le contact aux profils vérifiés, la protection dans les pays à risque, télécharger tes données et supprimer ton compte. Dans un pays signalé, les réglages de discrétion ci-dessus sont eux aussi libres.</li>
+    <li><strong>Rien d'autre à gagner</strong> : regarder des publicités ne donne ni astre, ni message en plus, ne change pas ta place chez les autres et ne permet pas de passer outre un blocage, un refus ou un contrôle.</li>
+    <li><strong>Si aucune annonce ne peut être demandée</strong> (ton choix de consentement, panne, plateforme ou version qui n'en propose pas) : rien n'est débloqué. Le reste de l'application fonctionne, et les réglages de discrétion déjà actifs le restent. Une version qui ne propose pas les publicités garde 50 profils et demande une mise à jour pour ouvrir ces fonctions.</li>
+  </ul>
 </section>
 
 <section id="moderation">
@@ -163,6 +179,7 @@
 
 <section id="changements">
   <h2>16. Changements de ces conditions</h2>
+  <p>La mise à jour du 7 décembre 2026 concerne la <a href="#publicites">publicité</a> : bannière, publicités à récompense et ce qu'elles ouvrent. Ces règles ne jouent que lorsque l'éditeur ouvre les publicités. La version qu'elle remplace reste consultable : <a href="{{page "terms-v4"}}">les conditions du 4 décembre 2026</a>.</p>
   <p>Une troisième mise à jour du 4 décembre 2026 concerne les <a href="#photos">photos de profil</a> avec le build 7{{if not (on "build7_distribue")}}, pas encore distribué{{end}} : photos facultatives, cadrage d'affichage et badge « Photo vérifiée » lié à la seule photo principale. Elle précise aussi le sens du mot <a href="#signaux">« signal »</a>. Aucune nouvelle acceptation n'est demandée : l'application affiche une information, « Photo vérifiée, photos et sourdine ».</p>
   <p>Une seconde mise à jour du 4 décembre 2026 concerne le <a href="#ciel">mode test</a> de la bêta : il ne porte plus que sur les personnes qui participent aux tests, désignées ou volontaires, et les comptes de test fictifs sont retirés. Aucune nouvelle acceptation n'est demandée : l'application affiche une information. La version qu'elle remplace reste consultable : <a href="{{page "terms-v3"}}">les conditions du 4 décembre 2026 avant ce changement</a>.</p>
   <p>La mise à jour du 4 décembre 2026 concerne les <a href="#photos">photos de profil</a> : photo principale avec ton visage, examen automatique, vérification par une personne en cas d'erreur, et moments entre amis admis en photos secondaires à certaines conditions. Elle mentionne aussi le mode test de la bêta. Aucune nouvelle acceptation n'est demandée : l'application affiche une information. La version qu'elle remplace reste consultable : <a href="{{page "terms-v2"}}">les conditions du 27 novembre 2026</a>.</p>

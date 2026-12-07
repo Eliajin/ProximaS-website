@@ -43,12 +43,12 @@
     <div class="carte">
       <h3>Ton ciel d'étoiles</h3>
       {{- if on "build4_distribue"}}
-      <p>Les personnes compatibles apparaissent comme des étoiles : 50 au maximum, réparties en constellations de 10, des plus proches aux plus éloignées d'après la seule tranche de distance affichée. La place d'une étoile à l'écran n'indique ni une direction ni une distance exacte ; le rang d'une personne qui masque sa distance est tiré au hasard.</p>
+      <p>Les personnes compatibles apparaissent comme des étoiles : 50 au maximum (jusqu'à 100 pour la journée en regardant des publicités, quand cette fonction est ouverte), réparties en constellations de 10, des plus proches aux plus éloignées d'après la seule tranche de distance affichée. La place d'une étoile à l'écran n'indique ni une direction ni une distance exacte ; le rang d'une personne qui masque sa distance est tiré au hasard.</p>
       {{- if on "build5_distribue"}}
       <p>La carte d'une personne montre une question de son profil avec sa réponse ou, à défaut, le début de sa présentation, ce qu'elle cherche et jusqu'à 3 centres d'intérêt.</p>
       {{- end}}
       {{- else}}
-      <p>Les personnes compatibles apparaissent comme des étoiles : 50 au maximum, réparties en constellations de 10, des plus proches aux plus éloignées. La place d'une étoile à l'écran est décorative : elle n'indique ni une direction ni une distance exacte.</p>
+      <p>Les personnes compatibles apparaissent comme des étoiles : 50 au maximum (jusqu'à 100 pour la journée en regardant des publicités, quand cette fonction est ouverte), réparties en constellations de 10, des plus proches aux plus éloignées. La place d'une étoile à l'écran est décorative : elle n'indique ni une direction ni une distance exacte.</p>
       {{- end}}
     </div>
     <div class="carte">
@@ -77,6 +77,7 @@
     <div>
       <p>Balade, verre, concert, ciné, resto, sport, jeu ou simple discussion : dis ce qui te ferait envie ce soir, demain ou ce week-end. Tu peux choisir jusqu'à 3 envies pour un même moment.</p>
       <p>Quand une personne partage au moins une de tes envies sur un moment qui recoupe le tien, son étoile est entourée d'un cercle bleu. Les moments se comptent à ton heure, et tes envies s'effacent toutes seules une fois le moment passé. Elles sont facultatives.</p>
+      <p>Quand les publicités à récompense sont ouvertes, 2 partages d'envie par semaine sont offerts ; au-delà, une publicité en donne un de plus.</p>
     </div>
     <figure class="maquette">
       <img src="{{asset "img/maquette-envie.png"}}" width="600" height="1298" loading="lazy" alt="Écran « Mon envie » : choix d'une activité et d'un moment, puis bouton « Allumer mon étoile ».">
@@ -186,7 +187,8 @@
     <li>Ton orientation apparaît sur ta fiche seulement si tu actives « Afficher mon orientation » ; sinon elle est masquée et n'est pas enregistrée.</li>
     <li>Les données de localisation intégrées à tes photos (EXIF) sont supprimées.</li>
     <li>Quand tu ouvres la fiche de quelqu'un, cette personne peut le voir dans « A vu ton profil » : seule la dernière visite est gardée, 30 jours, sans notification. Avec « Visiter discrètement » ou le mode invisible, tes visites ne sont pas enregistrées, et tu ne vois pas qui a vu ton profil.</li>
-    <li>L'application n'affiche pas de publicité aujourd'hui et ne contient aucun outil publicitaire ni de mesure d'audience. Si de la publicité était ajoutée plus tard, la politique de confidentialité serait mise à jour avant.</li>
+    <li>L'application peut afficher des publicités non personnalisées (régie Google AdMob) : une bannière sous les onglets, jamais dans une conversation, et des publicités que tu choisis de regarder. Aucune donnée de ton compte ni de ton profil n'est transmise à la régie ; son composant lit des données techniques de ton téléphone, dont l'adresse IP. <a href="{{page "privacy"}}#publicites">Publicités et données</a>.</li>
+    <li>Quand les publicités à récompense sont ouvertes, certains réglages de discrétion (mode invisible, « Visiter discrètement » et d'autres) s'activent pour 24 heures avec une publicité. Bloquer, signaler, refuser les photos, masquer ta distance et exercer tes droits sur tes données restent gratuits, sans rien à regarder. <a href="{{page "terms"}}#publicites">Ce que les publicités débloquent</a>.</li>
     {{- if on "lot8_serveur_deploye"}}
     <li>Tes favoris sont privés : la personne ajoutée n'en est pas informée. « Vu » et « en train d'écrire » sont activés par défaut, réciproques, et tu peux les désactiver.</li>
     {{- end}}

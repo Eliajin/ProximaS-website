@@ -319,6 +319,16 @@ Même publication, retours avant publication du build 7 : vérifier aussi `/conf
 4. Déployer l'API (migrations 0071 à 0073), puis envoyer le build 8 aux magasins (formulaires sur l'identité de genre à jour avant).
 5. Build 8 distribué sur Android **et** iPhone : `build8_distribue = oui`, `make test`, `make docker`, commit, push, `deploy/build-prod.sh`.
 
+## Publicités (textes du 07/12/2026)
+
+Aucun réglage à changer dans `site.conf` : les textes restent vrais avant et après l'ouverture des publicités.
+
+1. Publier le site (commit, push, `deploy/build-prod.sh`) avant d'envoyer aux magasins un build avec la régie et avant d'ouvrir les interrupteurs du back-office.
+2. Vérifier : `curl -s https://proximas.be/app-ads.txt` doit renvoyer `google.com, pub-4012285626152150, DIRECT, f08c47fec0942fa0`. Le site déclaré dans les fiches des magasins doit être `https://proximas.be` ; Cloudflare ne doit pas bloquer le robot de Google sur ce fichier.
+3. Prévenir les personnes dans l'application avant l'ouverture (`ProximaS/docs/MISE_A_JOUR_CONDITIONS.md`) : information ou nouvelle version des conditions, au choix du juriste.
+4. Si le plafond de publicités par jour est changé au back-office, ou une règle : mettre à jour les textes (les « 10 par jour » y sont écrits).
+5. Normes de sécurité des enfants pour la Play Console : `https://proximas.be/securite-enfants` (anglais : `https://proximas.be/en/child-safety`).
+
 ## Lot 7 (photos privées, conditions qui changent)
 
 Les textes sont écrits mais masqués. Dans `site.conf` :

@@ -77,6 +77,7 @@
     <div><dt>Feedback sent from the app (build 5, optional)</dt><dd>Text, type (idea or bug), build number, your phone's system and its version, date, and read status in the team's tool (see <a href="#retours">“An idea? A bug?”</a>).</dd></div>
     <div><dt>Photo likes (build 5)</dt><dd>Who liked which photo, and when (see <a href="#likes">photo likes</a>).</dd></div>
     <div><dt>“First Star” badge</dt><dd>The date it was given and your choice to show or hide it (see <a href="#premiere-etoile">the badge</a>).</dd></div>
+    <div><dt>Ads</dt><dd>If your account receives rewarded ads: a few counters, the features opened and when they end, and the fingerprint of single-use tokens (see <a href="#publicites">ads</a>).</dd></div>
     <div><dt>Contact</dt><dd>Messages you send us by email and our replies.</dd></div>
     <div><dt>Rectification</dt><dd>The correction you ask for and, for a change of address, the new address awaiting confirmation. An identity document may be looked at to check your request, without being kept (see <a href="#rectification">rectification</a>).</dd></div>
   </dl>
@@ -163,6 +164,7 @@
     <li>Your location and visibility do not change: you do not appear in the chosen city. A person whose star you light, or whom you write to, is not told about your trip and sees your distance according to your usual settings.</li>
     <li>In the same way, a person travelling to your area can see your profile, with no distance, if you are compatible and your profile is visible with its distance: they then learn that you are in that area. Hiding your distance or using invisible mode prevents this.</li>
     <li>We keep the city and dates until the trip ends (expiry, your stopping it, or withdrawal of the “location” consent) and, for 24 hours, the time of your changes of destination (3 at most per 24 hours). The destination is not written to technical logs.</li>
+    <li>When <a href="#publicites">rewarded ads</a> are open: 3 changes of destination are included once per account, then each change requires one ad.</li>
   </ul>
 </section>
 
@@ -224,8 +226,10 @@
     <div><dt>Keep images reported as involving a minor under lock and inform the authorities</dt><dd><strong>Legal basis to be validated by a lawyer.</strong> Basis under consideration: legal obligations and legitimate interest in protecting minors (Article 6, paragraph 1, points c and f).</dd></div>
     {{- end}}
     <div><dt>Answer your messages and data requests, and correct your data after checking that the request really comes from you</dt><dd>Legal obligations and legitimate interest (Article 6, paragraph 1, points c and f).</dd></div>
+    <div><dt>Showing non-personalised ads, with the Google AdMob ad network</dt><dd><strong>Legal basis to be validated by a lawyer.</strong> Basis considered: your consent where the law requires it, in particular for reading data on your phone (Article 6(1)(a)), collected through Google's consent message; otherwise legitimate interest in funding the service (Article 6(1)(f)). What the ad network learns about the use of a dating app remains to be assessed under Article 9.</dd></div>
+    <div><dt>Counting confirmed ads, granting the reward and preventing cheating</dt><dd><strong>Legal basis to be validated by a lawyer.</strong> Basis considered: performance of the contract (Article 6(1)(b)) and legitimate interest in preventing fraud (Article 6(1)(f)). It also remains to be validated that opening discretion settings in exchange for an ad is compatible with data protection by default (Article 25) and with freely given consent to advertising.</dd></div>
   </dl>
-  <p>Today, ProximaS shows no advertising and includes no advertising tool. If advertising were added later, this policy would be updated first, and your consent would be asked where the law requires it. Your data is not sold.</p>
+  <p>The app may show <a href="#publicites">non-personalised ads</a>. Your data is not sold.</p>
 </section>
 
 <section id="visibilite">
@@ -252,6 +256,7 @@
     <li><strong>Visits already recorded are not erased</strong> by these settings. With discreet visiting, the visits you made earlier remain visible to the people concerned; invisible mode and “Visible only once I light up their star” hide them while they are on. The visits you had received reappear when you leave these modes, if their retention period has not passed.</li>
     <li><strong>Retention</strong>: 30 days after the latest visit, or until one of the two accounts is erased. A block or a disabled profile does not erase them: they are no longer shown.</li>
     <li>The list and the setting are in the up-to-date version of the app. With an older version, your visits are recorded in the same way; invisible mode prevents it.</li>
+    <li><strong>Ads</strong>: when <a href="#publicites">rewarded ads</a> are open, the list shows the last 3 visits; one ad shows it in full for 24 hours. “Visit discreetly” is then turned on, for 24 hours, with one ad.</li>
   </ul>
   <h3 id="statut">“Online” status and last active</h3>
   <p>The status comes from build 3 of the app{{if not (on "build3_distribue")}}, not yet distributed{{end}}; the rounded last active indication, from build 4{{if not (on "build4_distribue")}}, not yet distributed{{end}}.</p>
@@ -265,6 +270,7 @@
     <li><strong>Older version</strong>: with a version earlier than build 3, no activity is recorded for this status and you appear as “Offline”. Activity recorded with build 3 may be shown, rounded, to a person using build 4.</li>
     <li><strong>Retention</strong>: only the latest activity is kept, with no history; it is erased when you hide your status, otherwise with the account. The status triggers no notification and is not written to technical logs.</li>
     <li><strong>Limitation</strong>: even with no time shown, a person who often looks at your profile or their sky may notice when you are online, or roughly when you were. To prevent this, hide your status.</li>
+    <li><strong>Ads</strong>: when <a href="#publicites">rewarded ads</a> are open, turning on “Hide my status” or invisible mode requires one ad per 24 hours.</li>
   </ul>
   <h3 id="sans-lendemain">“Something casual” plans</h3>
   <p>One more kind of plan, offered from build 3 of the app{{if not (on "build3_distribue")}}, not yet distributed{{end}}. Like the others, it is optional, counts towards the maximum of 3 plans and is set for a given time.</p>
@@ -289,6 +295,7 @@
     <li><strong>The typing indicator</strong> shows them, live, that you are typing. None of it is recorded, or written to logs or a notification; without a live connection, nothing is shown.</li>
     <li><strong>On by default</strong>, these two settings are <strong>reciprocal</strong> and can be turned off in My profile (under the “Settings” tile from build 8{{if not (on "build8_distribue")}}, not yet distributed{{end}}): if you or the other person turn one of them off, neither of you sees the corresponding information.</li>
     <li>Messages read earlier, with the setting off or with an older version of the app are not shown as read.</li>
+    <li>When <a href="#publicites">rewarded ads</a> are open, turning off one of these two settings requires one ad per 24 hours and per setting.</li>
   </ul>
   {{- end}}
   {{- if on "photos_privees"}}
@@ -409,6 +416,7 @@
     <li><strong>Blocked addresses</strong>: you can type the email address of someone who should not find you (50 at most). We do not keep the address, only a fingerprint computed with a secret key and a masked form (for example j•••@e•••.org), until you remove it or your account is erased.</li>
     <li><strong>Their effect</strong>: an account using exactly that address no longer sees your profile and receives nothing from you, unless a conversation already exists between you (a direct message from them with no reply does not count) or their star is pending (use “Block” in that case). Nothing changes on your side, and we never say whether an account exists.</li>
     <li><strong>If someone typed your email address</strong> so as not to be found, we keep only a fingerprint and a masked form of it, for the sole purpose of applying that choice; you are not told. To exercise your rights, write to {{mail}}. This information for the people concerned (Article 14 GDPR) remains to be validated by a lawyer.</li>
+    <li><strong>Ads</strong>: when <a href="#publicites">rewarded ads</a> are open, “Visible only once I light up their star” is turned on for 24 hours with one ad. Hiding a profile and blocking addresses remain free.</li>
   </ul>
   <h3 id="cadrage">Optional photos and display framing</h3>
   <p>From build 7{{if not (on "build7_distribue")}}, not yet distributed{{end}}.</p>
@@ -491,11 +499,12 @@
     <li><strong>Retention</strong>: until taken back, or until the photo or either account is deleted.</li>
     <li><strong>Export</strong>: likes you gave, and likes received without people's names.</li>
     <li><strong>Legal basis</strong>: performance of the service, <strong>to be validated by a lawyer</strong>.</li>
+    <li><strong>Ads</strong>: when <a href="#publicites">rewarded ads</a> are open, one ad shows everyone for 24 hours.</li>
   </ul>
   <h3 id="premiere-etoile">“First Star” badge</h3>
   <ul>
     <li><strong>Who receives it</strong>: existing accounts and accounts created during the test period. The server gives it, with the December 2026 update, whatever the version of the app.</li>
-    <li><strong>What it shows and gives</strong>: from build 5{{if not (on "build5_distribue")}}, not yet distributed{{end}}, it is shown on your profile and you can hide it. It gives premium benefits, today the display of everyone among your <a href="#likes">likes</a>; hiding it does not remove them.</li>
+    <li><strong>What it shows and gives</strong>: from build 5{{if not (on "build5_distribue")}}, not yet distributed{{end}}, it is shown on your profile and you can hide it. It gives premium benefits, today the display of everyone among your <a href="#likes">likes</a>; when <a href="#publicites">ads</a> are open, this account receives none and has nothing to watch for the features they unlock. Hiding the badge removes none of this.</li>
     <li><strong>What we keep</strong>: its date and your choice to show it or not, for as long as the account exists. They are included in your data export.</li>
     <li><strong>Legal basis</strong>: performance of the service, <strong>to be validated by a lawyer</strong>.</li>
   </ul>
@@ -572,7 +581,23 @@
     <div><dt>Contact mailbox</dt><dd>{{champ "fournisseur_boite_contact"}}: receives and stores the messages sent to the contact address.</dd></div>
     <div><dt>App stores and test groups (Google, Apple)</dt><dd>If you install the app or join a test through Google or Apple, those companies process your data for their own purposes, under their own policies.</dd></div>
     <div><dt>Authorities</dt><dd>Only when the law requires us to, or to protect a person in danger under the conditions set by law.</dd></div>
+    <div><dt>Google (AdMob, advertising)</dt><dd>When your account receives ads: the technical data Google's component reads on your phone and the single-use token of a rewarded ad (see <a href="#publicites">ads</a>).</dd></div>
   </dl>
+  <h3 id="publicites">Ads (Google AdMob)</h3>
+  <p>The app may show ads: a banner below the tabs, never inside an open conversation, and rewarded ads that you choose to watch. The ad network is Google AdMob. It takes a version of the app that contains it, and the publisher having opened ads. What they unlock is described in the <a href="{{page "terms"}}#publicites">terms of use</a>.</p>
+  <ul>
+    <li><strong>Non-personalised</strong>: every ad is requested in non-personalised mode, with a maximum content rating of “T” (teen). ProximaS gives the ad network no data from your account or profile: no account identifier, email address, first name, gender, sexual orientation, age, photos, messages, moods or keywords.</li>
+    <li><strong>No advertising identifier, no location sent</strong>: the app does not use the Android advertising identifier or Apple's (IDFA) and does not ask to track you from one app to another. The location of your device and the one stored on your account are not sent to the ad network.</li>
+    <li><strong>What Google's component reads by itself</strong>, according to Google's documentation: the IP address, which may be used to estimate an approximate location; your interactions (app launch, taps, video views) and the ads shown; diagnostics (crashes, launch time, hangs, energy use); device identifiers (the “app set” identifier on Android, an identifier limited to the app or its publisher on iPhone) and, where applicable, other identifiers linked to accounts signed in on the device. Google uses them for advertising, analytics and fraud prevention. See Google's documentation for <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" rel="noopener">Android</a> and for <a href="https://developers.google.com/admob/ios/privacy/data-disclosure" rel="noopener">iPhone</a>, and its <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a>.</li>
+    <li><strong>What this reveals</strong>: an ad request says which app it comes from. Google therefore learns that this device uses ProximaS, a dating app.</li>
+    <li><strong>Consent</strong>: where the law requires it, a Google consent message (UMP) appears before the first ad, and not during sign-up or age checking. The ad network does not start before. If, according to your choice, no ad can be requested, the app remains usable; the features that require an ad then cannot be opened.</li>
+    <li><strong>Reviewing or withdrawing your choice</strong>: “Ad choices”, in My profile, next to “Consents”. The line appears when this message must be reopenable. Withdrawal does not affect what was done before.</li>
+    <li><strong>Reward</strong>: before a rewarded ad, our server creates a random single-use token, which the app gives to Google with the ad. After the ad, Google's servers call ours with this token; we check the signature of that call before granting anything. Google receives neither your account nor the feature asked for. The content of this call is not written to our logs.</li>
+    <li><strong>What our servers keep</strong>: the number of ads confirmed today and the profiles added that day; the included or earned travel changes and mood shares used; the features opened and when they end; progress towards the “Little light” badge; for each token, its fingerprint, the feature asked for, its expiry and its use. We keep no history of the ads you have seen. The team can look at an account's counters and reset them (an action written to the log), and sees the day's activity with no account names.</li>
+    <li><strong>Accounts that receive no ads</strong>: with premium benefits, including those of the <a href="#premiere-etoile">“First Star”</a> badge, no banner and no rewarded ads; the app does not start the ad network for that account and requests no ad from it. The “Little light” and “Celestial light” badges remove the banner only.</li>
+    <li><strong>Retention and deletion</strong>: our counters are kept <a href="#durees">for as long as the account exists</a> and are included in the copy of your data. Deleting your account erases them; what Google has read falls under its own rules.</li>
+    <li><strong>Google's role and transfers</strong>: Google processes what its component reads under its own rules, including <a href="#transferts">outside Europe</a> (status and safeguards to be validated by a lawyer).</li>
+  </ul>
   {{- if val "lien_groupe_google"}}
   <h3 id="test">Android test group (Google)</h3>
   <ul>
@@ -598,7 +623,7 @@
 
 <section id="transferts">
   <h2>9. Transfers outside Europe</h2>
-  <p>The server that stores the data is in Belgium. Cloudflare, Google and Apple may process data outside the European Economic Area and Switzerland, in particular in the United States. These transfers must be covered by the EU-US Data Privacy Framework (and its extension for Switzerland) or by the European Commission's standard contractual clauses. The safeguards that apply to each provider are being checked; you can ask us which ones apply. This also applies to <a href="#connexion-externe">sign-in with Google or Apple</a>, if you use it, and to emails relayed by Apple: these transfers remain to be validated by a lawyer.</p>
+  <p>The server that stores the data is in Belgium. Cloudflare, Google and Apple may process data outside the European Economic Area and Switzerland, in particular in the United States. These transfers must be covered by the EU-US Data Privacy Framework (and its extension for Switzerland) or by the European Commission's standard contractual clauses. The safeguards that apply to each provider are being checked; you can ask us which ones apply. This also applies to <a href="#connexion-externe">sign-in with Google or Apple</a>, if you use it, and to emails relayed by Apple: these transfers remain to be validated by a lawyer. The same goes for <a href="#publicites">advertising</a> (Google AdMob).</p>
 </section>
 
 <section id="durees">
@@ -696,6 +721,8 @@
     <div><dt>Membership of the testers' Google group</dt><dd>As long as you are a member.</dd></div>
     {{- end}}
     <div><dt>Messages sent to the contact address</dt><dd>12 months after the last exchange, unless they must be kept longer.</dd></div>
+    <div><dt>Ad counters, opened features and the “Little light” badge</dt><dd>For as long as the account exists; daily and weekly counters start again from zero. At most 35 days in backups.</dd></div>
+    <div><dt>Single-use token of a rewarded ad (fingerprint)</dt><dd>Valid for 2 hours and only once. An expired fingerprint is erased at the same account's next token request, otherwise with the account; at most 20 are kept per account.</dd></div>
   </dl>
 </section>
 
@@ -752,6 +779,7 @@
     {{- if on "photos_privees"}}
     <li>For private photos, the copy contains yours (in your gallery or still visible), your albums, and what you sent and shared. Copies that have disappeared or are locked are listed without the image or are not included, and photos you received are never included (restriction to be validated by a lawyer).</li>
     {{- end}}
+    <li>The copy also contains your <a href="#publicites">ad counters</a> and the features they have opened.</li>
     <li><strong>Rectification</strong>: in the app for what it lets you change, including your first name; on written request for <a href="#rectification">your email address and date of birth</a>.</li>
     <li><strong>Erasure</strong>: see <a href="{{page "deletion"}}">account deletion</a>.</li>
     <li><strong>Restriction</strong> and <strong>objection</strong>, in particular to processing based on our legitimate interest.</li>
@@ -807,6 +835,7 @@
 
 <section id="changements">
   <h2>17. Changes</h2>
+  <p>The 7 December 2026 update concerns <a href="#publicites">advertising</a>: the Google AdMob ad network, the data its component reads, consent, counters, recipients, retention periods and export. The <a href="{{page "terms"}}#publicites">terms of use</a> change with it. None of this applies as long as the publisher has not opened ads.</p>
   <p>The 5 December 2026 update concerns build 8{{if not (on "build8_distribue")}}, not yet distributed{{end}}, and the server update that goes with it: <a href="#personnes-trans">the “Trans people” choice and the optional information, with its own consent and a choice to show it</a>, <a href="#retrait-emetteurs">removing a star from your list</a>, <a href="#telephone">several photos at once</a>, <a href="#securite-donnees">renewing an expired photo address</a>, <a href="#connexion">“Log out of all my devices”</a>, the order of the <a href="#ciel-proximite">drawn sky</a> and the “My profile” page arranged in four tiles (Your space, Moderation, Subscription, Settings; nothing costs anything at this date). Data, retention periods and export contents change with it. The terms of use do not change.</p>
   <p>An update of 4 December 2026 concerns build 7{{if not (on "build7_distribue")}}, not yet distributed{{end}}, and the server update that comes with it: <a href="#cadrage">optional photos and display framing</a>, the <a href="#photo-verifiee">“Photo verified”</a> badge tied to the main photo only, <a href="#sourdine">“Mute this signal”</a>, <a href="#likes">likes without prior confirmation</a>, a blue “new profile” star and new names in the app. Retention periods and the content of the export change with it. No new acceptance is asked for: the app shows a notice, “Verified photo, photos and muting”, which also replaces two sentences that became wrong in the notices of 28 November (badge) and 3 December (likes).</p>
   <p>Another update of 4 December 2026 concerns the beta: <a href="#mode-test">voluntary participation in the tests</a> (message from build 7{{if not (on "build7_distribue")}}, not yet distributed{{end}}), which replaces the offer to “be visible to testers”, and the withdrawal of the <a href="#essais">fictitious test accounts</a>. Legal bases, retention periods and the content of the export change with it. No new acceptance is asked for: the app shows a notice.</p>
@@ -818,7 +847,7 @@
   <p>The update of 1 December 2026 adds <a href="#connexion-externe">optional sign-in with Google or Apple</a> and what it changes: accounts without a password, recipients, retention periods, export, deletion and correction. The terms of use do not change.</p>
   <p>The update of 29 November 2026 described <a href="#informations-profil">profile details</a>, <a href="#choix-visibilite">visibility settings and blocked addresses</a>, <a href="#messagerie">messaging</a>, <a href="#suivi-signalements">report follow-up</a>, what <a href="#telephone">stays on your phone</a>, the <a href="#photo-verifiee">verified photo</a>, <a href="#pays-risque">high-risk countries</a>, <a href="#voyage">travel mode</a> and <a href="#sorties">outings</a>.</p>
   <p>It also described the new features linked to build 4: <a href="#astres">“Light up their star”</a>, which renames the “signal” and replaces the <a href="#coups-oeil">“glance”</a>, the <a href="#message-direct">direct message</a>, <a href="#qui-m-aborde">“Who can approach me”</a>, the <a href="#position-intime">position</a>, <a href="#statut">last active</a>, <a href="#ciel-proximite">placement in My sky</a>, <a href="#connexion">login and sign-up</a> and <a href="#essais">test accounts</a>, since withdrawn. The terms of use do not change: they still use the word “signal”, the former name of a lit star.</p>
-  <p>Previous versions remain available: <a href="{{page "privacy-v8"}}">the version replaced by this one</a>, <a href="{{page "privacy-v7"}}">the one from before the update on taking part in the tests</a>, <a href="{{page "privacy-v6"}}">the one from before the update on profile photos</a>, <a href="{{page "privacy-v5"}}">the one before the 3 December 2026 updates</a>, <a href="{{page "privacy-v4"}}">the one from before sign-in with Google or Apple</a>, <a href="{{page "privacy-v3"}}">the one from before builds 3 and 4</a>, <a href="{{page "privacy-v2"}}">an older version</a> and <a href="{{page "privacy-v1"}}">the first archived version</a>.</p>
+  <p>Previous versions remain available: <a href="{{page "privacy-v9"}}">the version replaced by this one</a>, <a href="{{page "privacy-v8"}}">the one from before the update on trans people</a>, <a href="{{page "privacy-v7"}}">the one from before the update on taking part in the tests</a>, <a href="{{page "privacy-v6"}}">the one from before the update on profile photos</a>, <a href="{{page "privacy-v5"}}">the one before the 3 December 2026 updates</a>, <a href="{{page "privacy-v4"}}">the one from before sign-in with Google or Apple</a>, <a href="{{page "privacy-v3"}}">the one from before builds 3 and 4</a>, <a href="{{page "privacy-v2"}}">an older version</a> and <a href="{{page "privacy-v1"}}">the first archived version</a>.</p>
   {{- if on "lot7_serveur_deploye"}}
   <p>The date at the bottom of the page shows the latest version. When a text changes, the app may show you a notice to read, with nothing to accept. When a change concerns a text you accepted and requires it, the app asks you to accept the new version: see the <a href="{{page "terms"}}#changements">terms of use</a>.</p>
   {{- else}}

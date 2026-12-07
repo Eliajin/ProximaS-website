@@ -34,8 +34,11 @@ Tous les textes légaux sont des **brouillons à valider par un juriste**.
 | Archive : sécurité du 29/11 avant la connexion Google ou Apple | `/securite/version-2` | `/en/safety/version-2` |
 | Archive : confidentialité du 04/12 avant les personnes trans et le build 8 | `/confidentialite/version-8` | `/en/privacy/version-8` |
 | Archive : sécurité du 04/12 avant le build 8 | `/securite/version-6` | `/en/safety/version-6` |
+| Archive : confidentialité du 05/12 avant la publicité | `/confidentialite/version-9` | `/en/privacy/version-9` |
+| Archive : sécurité du 05/12 avant la publicité | `/securite/version-7` | `/en/safety/version-7` |
+| Archive : conditions du 04/12 avant la publicité | `/conditions/version-4` | `/en/terms/version-4` |
 
-Aussi : 404 dans les deux langues, `/robots.txt`, `/sitemap.xml`, `/api/health`. Les adresses françaises sont utilisées par l'application et les magasins : **ne pas les changer**. Aucune redirection selon la langue ou le pays du visiteur.
+Aussi : `/app-ads.txt` (ligne de l'éditeur AdMob, fichier `static/app-ads.txt`), 404 dans les deux langues, `/robots.txt`, `/sitemap.xml`, `/api/health`. Les adresses françaises sont utilisées par l'application et les magasins : **ne pas les changer**. Aucune redirection selon la langue ou le pays du visiteur.
 
 ## Commandes
 
@@ -100,6 +103,8 @@ Retours du 03/12 (ProximaS base `ed9ba80`, lot stagé non commité au moment de 
 Connexion avec Google ou Apple (ProximaS commit `fba95ae`, textes du 01/12/2026 ; API non déployée, build 4 non distribué, fournisseurs non réglés) : `service/external.go`, `external_account.go`, `external_revoke.go`, `extauth/`, `config/signin.go`, migration 0057, `mobile/lib/features/account/identity_proof.dart` et `sign_in_screen.dart` ; guide `docs/CONNEXION_GOOGLE_APPLE.md`, registre 1 ter. Durées écrites : démarche 10 minutes, inscription 30 minutes, confirmation 5 minutes, code 15 minutes et 5 essais, révocation Apple 30 jours au plus, empreinte d'un compte banni 365 jours. Avec Google sur Android, le jeton peut contenir le nom et le lien de la photo (comportement du composant de Google, non vérifié sur un téléphone) : le serveur ne les lit pas (`extauth/token.go`). À revoir si le serveur lit d'autres champs, garde un jeton Google ou reçoit les notifications d'Apple.
 
 Retours du 05/12 (build 8, textes du 05/12, ProximaS `09c4a2e` et lot « Afficher sur ma fiche » en cours à la rédaction ; spécification §38, `service/trans.go`, `photolinks.go`, `signals.go`, `sessions.go`, migrations 0071 à 0073, accord `trans_identity` version 2) : confidentialité `#personnes-trans`, `#retrait-emetteurs`, `#ciel-proximite`, `#securite-donnees`, `#connexion`, `#telephone`, durées et droits ; chemins « Mon profil » en quatre tuiles (confidentialité, sécurité, contact, suppression). `build8_distribue = non` ajoute « pas encore distribué » et l'accueil n'en dit rien. Durées et limites écrites : retrait d'un astre de sa liste 30 jours au plus, adresse de photo 10 minutes puis renouvelable 24 heures, 600 par heure, 2 changements de genre ou de recherche par 30 jours. Les conditions ne sont pas modifiées (article « compatibilité » et chemin « Mes consentements » à revoir à leur prochaine version). Publier le site avant de déployer l'API.
+
+Publicités (textes du 07/12, ProximaS `c39a92c`, `service/ads.go`, `ads_ssv.go`, `market.go`, `mobile/lib/ads/`, migration 0081, « Règle définitive » de `docs/regles-pubs-et-abonnements.md`) : confidentialité `#publicites`, conditions `#publicites` (article 8), sécurité `#publicites`, accueil, normes enfants. **Pas d'interrupteur dans `site.conf`** : les textes disent « peut afficher » et « quand les publicités à récompense sont ouvertes », vrais avant comme après l'ouverture au back-office. Valeurs écrites : 10 publicités par jour (réglage du back-office : le changer oblige à changer le site), 24 heures, 3 visites et likes, 50 + 10 jusqu'à 100 profils, 3 changements de voyage, 2 partages d'envie, « Petite lumière » 5 par jour sur 3 jours, jeton 2 heures. Données lues par le SDK : pages « data disclosure » de Google (Android et iOS), lues le 07/12.
 
 ## Visuels et police
 

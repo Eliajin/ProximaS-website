@@ -62,6 +62,18 @@ func TestPublicAddresses(t *testing.T) {
 	}
 }
 
+// app-ads.txt : à la racine, en texte brut, avec la ligne de l'éditeur AdMob.
+func TestAppAdsTxt(t *testing.T) {
+	h, _ := testHandler(t)
+	r := do(h, "GET", "https://proximas.be/app-ads.txt", nil)
+	if r.StatusCode != 200 || !strings.HasPrefix(r.Header.Get("Content-Type"), "text/plain") {
+		t.Fatalf("app-ads.txt : %d %s", r.StatusCode, r.Header.Get("Content-Type"))
+	}
+	if got := body(t, r); got != "google.com, pub-4012285626152150, DIRECT, f08c47fec0942fa0\n" {
+		t.Errorf("app-ads.txt : %q", got)
+	}
+}
+
 func TestSecurityHeadersAndNoCookie(t *testing.T) {
 	h, _ := testHandler(t)
 	for _, c := range []struct{ method, url string }{

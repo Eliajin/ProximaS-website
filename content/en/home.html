@@ -43,12 +43,12 @@
     <div class="carte">
       <h3>Your sky of stars</h3>
       {{- if on "build4_distribue"}}
-      <p>Compatible people appear as stars: 50 at most, grouped in constellations of 10, from the nearest to the farthest based only on the distance band shown. Where a star sits on screen shows neither a direction nor an exact distance; the rank of people who hide their distance is drawn at random.</p>
+      <p>Compatible people appear as stars: 50 at most (up to 100 for the day by watching ads, when this feature is open), grouped in constellations of 10, from the nearest to the farthest based only on the distance band shown. Where a star sits on screen shows neither a direction nor an exact distance; the rank of people who hide their distance is drawn at random.</p>
       {{- if on "build5_distribue"}}
       <p>A person's card shows a question from their profile with the answer or, failing that, the start of their About me, what they are looking for and up to 3 interests.</p>
       {{- end}}
       {{- else}}
-      <p>Compatible people appear as stars: 50 at most, grouped in constellations of 10, from the nearest to the farthest. Where a star sits on screen is decorative: it shows neither a direction nor an exact distance.</p>
+      <p>Compatible people appear as stars: 50 at most (up to 100 for the day by watching ads, when this feature is open), grouped in constellations of 10, from the nearest to the farthest. Where a star sits on screen is decorative: it shows neither a direction nor an exact distance.</p>
       {{- end}}
     </div>
     <div class="carte">
@@ -77,6 +77,7 @@
     <div>
       <p>A walk, a drink, a concert, a film, a meal, sport, a game or just a chat: say what you would like to do tonight, tomorrow or this weekend. You can pick up to 3 for the same time.</p>
       <p>When someone shares at least one of your wishes for a time that overlaps yours, their star gets a blue ring. Times follow your local time, and your wishes disappear by themselves once the time has passed. They are optional.</p>
+      <p>When rewarded ads are open, 2 mood shares a week are included; beyond that, one ad gives one more.</p>
     </div>
     <figure class="maquette">
       <img src="{{asset "img/maquette-envie.png"}}" width="600" height="1298" loading="lazy" alt="Mood screen mock-up, in French: choosing an activity and a time, then a button to light up your star.">
@@ -186,7 +187,8 @@
     <li>Your sexual orientation appears on your profile page only if you turn on “Show my orientation”; otherwise it is hidden and is not stored.</li>
     <li>Location data embedded in your photos (EXIF) is removed.</li>
     <li>When you open someone's profile, they can see it under “Viewed your profile”: only the latest visit is kept, for 30 days, with no notification. With “Visit discreetly” or invisible mode, your visits are not recorded, and you do not see who viewed your profile.</li>
-    <li>The app shows no advertising today and contains no advertising or analytics tool. If advertising were added later, the privacy policy would be updated first.</li>
+    <li>The app may show non-personalised ads (Google AdMob): a banner below the tabs, never inside a conversation, and ads you choose to watch. No data from your account or your profile is sent to the ad network; its component reads technical data from your phone, including the IP address. <a href="{{page "privacy"}}#publicites">Ads and data</a>.</li>
+    <li>When rewarded ads are open, some discretion settings (invisible mode, “Visit discreetly” and others) are turned on for 24 hours with one ad. Blocking, reporting, refusing photos, hiding your distance and using your data rights remain free, with nothing to watch. <a href="{{page "terms"}}#publicites">What ads unlock</a>.</li>
     {{- if on "lot8_serveur_deploye"}}
     <li>Your favourites are private: the person you add is not told. “Seen” and the typing indicator are on by default, reciprocal, and you can turn them off.</li>
     {{- end}}
