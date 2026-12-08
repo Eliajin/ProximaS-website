@@ -73,6 +73,7 @@ var fields = []fieldSpec{
 	{"build6_distribue", toggle, "build 6 distribué : réglage des notifications et vérification d'une photo principale, sans « pas encore distribué »"},
 	{"build7_distribue", toggle, "build 7 distribué : retours du build 7 annoncés sur l'accueil, sans « pas encore distribué »"},
 	{"build8_distribue", toggle, "build 8 distribué : nouveautés annoncées sur l'accueil, sans « pas encore distribué »"},
+	{"build14_distribue", toggle, "build 14 distribué : captures d'écran empêchées dans toute l'application (bloquées sur Android, non garanti sur iPhone)"},
 	{"periode_de_test", toggle, "période de test ouverte au back-office : badge « Première étoile » présenté (avec build5_distribue = oui)"},
 	{"connexion_google_apple", toggle, "connexion avec Google ou Apple ouverte (au moins un fournisseur) : citée sur l'accueil"},
 }

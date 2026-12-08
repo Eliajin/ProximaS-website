@@ -1135,3 +1135,62 @@ func TestSkyOrderTexts(t *testing.T) {
 		}
 	}
 }
+
+// Astres sans quota, 24 h par personne (08/12) : aucune page en vigueur n'annonce encore un quota quotidien ni la
+// carence de 30 jours (les paragraphes « Changements » racontent l'histoire) ; les 3 messages avant réponse restent.
+// Les pages remplacées restent consultables. Les captures d'écran suivent build14_distribue.
+func TestStarRulesAndScreenshotTexts(t *testing.T) {
+	history := regexp.MustCompile(`(?s)<section id="changements">.*?</section>`)
+	current := func(s *Site, lang, id string) string {
+		return strings.ToLower(history.ReplaceAllString(html.UnescapeString(htmlOf(t, s, lang, id)), ""))
+	}
+	words := map[string]struct {
+		never               []string
+		kept, before, after string
+	}{
+		"fr": {[]string{"5 astres par jour", "5 signaux par jour", "30 jours après son envoi", "attendre 30 jours", "moins de 30 jours", "limite quotidienne", "ton quota"},
+			"3 messages au", "android seulement", "n'est pas garantie"},
+		"en": {[]string{"5 stars a day", "5 signals a day", "30 days after sending", "wait 30 days", "less than 30 days old", "daily limit may", "your quota"},
+			"3 messages at most", "android only", "is not guaranteed"},
+	}
+	for name, c := range variants(t) {
+		s := build(t, c)
+		for lang, w := range words {
+			for _, p := range pageDefs {
+				if strings.Contains(p.id, "-v") {
+					continue // archives : textes figés
+				}
+				for _, f := range w.never {
+					if strings.Contains(current(s, lang, p.id), f) {
+						t.Errorf("[%s] %s/%s : ancienne limite : %s", name, lang, p.id, f)
+					}
+				}
+			}
+			for _, id := range []string{"terms", "safety", "privacy"} {
+				if !strings.Contains(current(s, lang, id), w.kept) {
+					t.Errorf("[%s] %s/%s : la limite avant réponse manque", name, lang, id)
+				}
+			}
+			for id, old := range map[string]string{"terms": "terms-v6", "privacy": "privacy-v11", "safety": "safety-v8"} {
+				p, _ := pageByID(old)
+				if !strings.Contains(htmlOf(t, s, lang, id), `href="`+p.paths[lang]+`"`) {
+					t.Errorf("[%s] %s/%s : lien vers l'archive %s absent", name, lang, id, old)
+				}
+			}
+		}
+	}
+	for _, on := range []string{"non", "oui"} {
+		s := build(t, load(t, map[string]string{"build14_distribue": on, "photos_privees": "oui", "lot7_serveur_deploye": "oui"}))
+		for lang, w := range words {
+			for _, id := range []string{"home", "terms", "safety", "privacy"} {
+				page := current(s, lang, id)
+				if strings.Contains(page, w.before) != (on == "non") {
+					t.Errorf("%s/%s, build14_distribue = %s : « %s »", lang, id, on, w.before)
+				}
+				if id != "home" && strings.Contains(page, w.after) != (on == "oui") {
+					t.Errorf("%s/%s, build14_distribue = %s : « %s »", lang, id, on, w.after)
+				}
+			}
+		}
+	}
+}

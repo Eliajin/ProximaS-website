@@ -81,7 +81,7 @@
   <p>Your photos and texts remain yours. You only allow us, free of charge and on a non-exclusive basis, to store, resize, check and show them to the people concerned, as far as needed to run and secure the service. This permission ends when they are deleted, subject to the retention periods in the <a href="{{page "privacy"}}#durees">privacy policy</a>.</p>
   <p>You guarantee that you have the right to post what you post. Your profile photos must follow the <a href="#photos">photo rules</a>.</p>
   {{- if on "photos_privees"}}
-  <p><a href="{{page "privacy"}}#photos-privees">Private photos</a> and albums are optional. Your private photos and albums must not show anyone but you. Nobody checks them before they are sent: you are responsible for what you send, and the rules above apply to them, including the <a href="#sexuel">ban on sexually explicit content</a>. Only send images you have the right to share, to a person who wishes to receive them. Screenshots are blocked on Android only, not on iPhone.</p>
+  <p><a href="{{page "privacy"}}#photos-privees">Private photos</a> and albums are optional. Your private photos and albums must not show anyone but you. Nobody checks them before they are sent: you are responsible for what you send, and the rules above apply to them, including the <a href="#sexuel">ban on sexually explicit content</a>. Only send images you have the right to share, to a person who wishes to receive them. {{if on "build14_distribue"}}The app prevents screenshots as far as your phone allows: they are blocked on Android; on iPhone, the protection is not guaranteed.{{else}}Screenshots are blocked on Android only, not on iPhone.{{end}}</p>
   {{- end}}
 </section>
 
@@ -106,10 +106,9 @@
   <p>In this section and these terms, “signal” means what the app has called “lighting up a star” since build 4. From build 7{{if not (on "build7_distribue")}}, not yet distributed{{end}}, the app also calls a message between two people a “signal”, which these terms call a “message”.</p>
   <ul>
     <li>A signal replies to one item on a profile, in 240 characters at most.</li>
-    <li>5 signals a day, reset at midnight your local time (your phone's time zone; Brussels time with an older version of the app); only one pending signal per person.</li>
-    <li>Changing time zone gives no signal back: for 48 hours after a change, signals sent in the last 25 hours also count, and the reset may come later. The app shows when your signals come back.</li>
+    <li>There is no limit on the number of stars you light. After lighting someone's star, you must wait 24 hours before lighting it again; the new star replaces the previous one. Until a person you contacted by direct message has replied, you can send them 3 messages at most. Anyone who does not want what you send can block or report you, pass a star or close the conversation. A technical rate limit protects the service against automated use.</li>
     <li>A signal with no reply expires after 14 days.</li>
-    <li>Before sending a new signal to the same person, you must wait 30 days after sending the previous one if it got no reply, or 24 hours after it was passed. A new signal accepted before 14 days can therefore suggest that the previous one had been passed. The rules against harassment apply.</li>
+    <li>After a passed signal, what you send to that person may not be delivered to them, without you being told (see <a href="{{page "privacy"}}#message-direct">the direct message</a>). The rules against harassment apply.</li>
     <li>Technical limits apply to the number of requests, photos, messages and location updates.</li>
     {{- if on "photos_privees"}}
     <li>Private photos: 30 in your gallery, 5 albums, 30 sends and shares per 24 hours, limited space per account.</li>
@@ -179,6 +178,7 @@
 
 <section id="changements">
   <h2>16. Changes to these terms</h2>
+  <p>Another update of 8 December 2026 is about <a href="#signaux">signals</a>, with the server update that comes with it: no more daily quota and no more 30-day delay; a new signal to the same person is possible 24 hours after the previous one, which it replaces. The limit of 3 messages before a reply does not change. No new acceptance is asked for. The version it replaces remains available: <a href="{{page "terms-v6"}}">the terms of 8 December 2026 before this change</a>.</p>
   <p>The 8 December 2026 update corrects the description of <a href="#ciel">how profiles are ranked</a>, which was inaccurate, and describes the random order for people very near you, which comes with the server update. No new acceptance is asked for: the app shows a notice. The version it replaces remains available: <a href="{{page "terms-v5"}}">the terms of 7 December 2026</a>.</p>
   <p>The 7 December 2026 update concerns <a href="#publicites">advertising</a>: banner, rewarded ads and what they open. These rules only apply when the publisher opens ads. The version it replaces remains available: <a href="{{page "terms-v4"}}">the terms of 4 December 2026</a>.</p>
   <p>A third update of 4 December 2026 concerns <a href="#photos">profile photos</a> with build 7{{if not (on "build7_distribue")}}, not yet distributed{{end}}: optional photos, display framing and the “Photo verified” badge tied to the main photo only. It also clarifies the meaning of the word <a href="#signaux">“signal”</a>. No new acceptance is asked for: the app shows a notice, “Verified photo, photos and muting”.</p>

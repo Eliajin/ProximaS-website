@@ -39,6 +39,9 @@ Tous les textes légaux sont des **brouillons à valider par un juriste**.
 | Archive : conditions du 04/12 avant la publicité | `/conditions/version-4` | `/en/terms/version-4` |
 | Archive : confidentialité du 07/12 avant la correction sur l'ordre de Mon ciel | `/confidentialite/version-10` | `/en/privacy/version-10` |
 | Archive : conditions du 07/12 avant la correction sur le classement | `/conditions/version-5` | `/en/terms/version-5` |
+| Archive : conditions du 08/12 avant la mise à jour sur les astres | `/conditions/version-6` | `/en/terms/version-6` |
+| Archive : confidentialité du 08/12 avant la mise à jour sur les astres | `/confidentialite/version-11` | `/en/privacy/version-11` |
+| Archive : sécurité du 07/12 avant la mise à jour sur les astres | `/securite/version-8` | `/en/safety/version-8` |
 
 Aussi : `/app-ads.txt` (ligne de l'éditeur AdMob, fichier `static/app-ads.txt`), 404 dans les deux langues, `/robots.txt`, `/sitemap.xml`, `/api/health`. Les adresses françaises sont utilisées par l'application et les magasins : **ne pas les changer**. Aucune redirection selon la langue ou le pays du visiteur.
 

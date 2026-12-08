@@ -92,7 +92,7 @@
   <div class="grille">
     <div class="carte">
       <h3>Start from a detail</h3>
-      <p>“Light up their star” means replying to one precise item on a profile: a question, a photo or a mood. 240 characters at most, 5 stars a day (reset at midnight, your local time). What you send is highlighted for the person until they have seen your profile or marked it as seen; you are not told.</p>
+      <p>“Light up their star” means replying to one precise item on a profile: a question, a photo or a mood. 240 characters at most, no daily quota; you can light the same person's star again after 24 hours. What you send is highlighted for the person until they have seen your profile or marked it as seen; you are not told.</p>
       {{- if on "build5_distribue"}}
       <p>Like a photo. Only that person sees their likes.</p>
       {{- end}}
@@ -102,7 +102,7 @@
     </div>
     <div class="carte">
       <h3>Reply or pass</h3>
-      <p>After a lit star, a conversation only opens if the other person replies, or lights up yours. Passing does not notify anyone. A star with no reply expires after 14 days and you must wait 30 days after sending it before lighting up the same person's star again. After a passed star, this is possible after 24 hours: the sender can then guess that the earlier one had been passed.</p>
+      <p>After a lit star, a conversation only opens if the other person replies, or lights up yours. Passing does not notify anyone. A star with no reply expires after 14 days. You can light up the same person's star again 24 hours after your last one: the new one replaces the previous one. For 24 hours after a star has been passed, a new star is not delivered, without you being told.</p>
       {{- if on "build7_distribue"}}
       <p>Stars are sorted under three tabs: “Receivers” for those you receive, “Transmitters” for those you light up and “Observatory” for visits to your profile.</p>
       {{- if on "build8_distribue"}}
@@ -113,21 +113,21 @@
     <div class="carte">
       <h3>Write directly</h3>
       {{- if on "build7_distribue"}}
-      <p>From a profile, you can also send a signal without prior agreement, to as many people as you like; a daily limit may be brought back in case of abuse. Until there is a reply: 3 signals at most, with no photo and no meeting suggestion. Depending on the settings of the person contacted, a signal may not be delivered to them, without you being told.</p>
+      <p>From a profile, you can also send a signal without prior agreement, to as many people as you like. Until there is a reply: 3 signals at most, with no photo and no meeting suggestion. Depending on the settings of the person contacted, a signal may not be delivered to them, without you being told.</p>
       {{- else}}
-      <p>From a profile, you can also write without prior agreement, to as many people as you like; a daily limit may be brought back in case of abuse. Until there is a reply: 3 messages at most, with no photo and no meeting suggestion. Depending on the settings of the person contacted, a message may not be delivered to them, without you being told.</p>
+      <p>From a profile, you can also write without prior agreement, to as many people as you like. Until there is a reply: 3 messages at most, with no photo and no meeting suggestion. Depending on the settings of the person contacted, a message may not be delivered to them, without you being told.</p>
       {{- end}}
     </div>
     <div class="carte">
       <h3>Chat, then meet</h3>
       {{- if on "build7_distribue"}}
-      <p>Text signals{{if on "photos_privees"}}, private photos and albums (not checked beforehand; screenshots blocked on Android only){{end}} and a way to suggest a time to meet (activity, date, hour), without sharing a location: 2 suggestions per account over 7 days, across all conversations. Notifications are optional and contain no first name, signal or photo: at most they say what type of event it is.{{if on "build6_distribue"}} You can choose “You have something new” instead, and turn off certain types.{{end}}</p>
+      <p>Text signals{{if on "photos_privees"}}, private photos and albums (not checked beforehand; {{if on "build14_distribue"}}screenshots blocked on Android, protection not guaranteed on iPhone{{else}}screenshots blocked on Android only{{end}}){{end}} and a way to suggest a time to meet (activity, date, hour), without sharing a location: 2 suggestions per account over 7 days, across all conversations. Notifications are optional and contain no first name, signal or photo: at most they say what type of event it is.{{if on "build6_distribue"}} You can choose “You have something new” instead, and turn off certain types.{{end}}</p>
       {{- if on "build5_distribue"}}
       <p>You can also let the other person choose the day and time, edit a written signal for 10 minutes (it shows “edited”){{if on "photos_privees"}}, react to a disappearing photo you received without reopening it{{end}} and leave the star without sending anything.</p>
       {{- end}}
       <p>“Mute this signal” stops the notifications from a conversation, without the other person knowing.</p>
       {{- else}}
-      <p>Text messaging{{if on "photos_privees"}}, private photos and albums (not checked beforehand; screenshots blocked on Android only){{end}} and a way to suggest a time to meet (activity, date, hour), without sharing a location: 2 suggestions per account over 7 days, across all conversations. Notifications are optional and contain no first name, message or photo: at most they say what type of event it is.{{if on "build6_distribue"}} You can choose “You have something new” instead, and turn off certain types.{{end}}</p>
+      <p>Text messaging{{if on "photos_privees"}}, private photos and albums (not checked beforehand; {{if on "build14_distribue"}}screenshots blocked on Android, protection not guaranteed on iPhone{{else}}screenshots blocked on Android only{{end}}){{end}} and a way to suggest a time to meet (activity, date, hour), without sharing a location: 2 suggestions per account over 7 days, across all conversations. Notifications are optional and contain no first name, message or photo: at most they say what type of event it is.{{if on "build6_distribue"}} You can choose “You have something new” instead, and turn off certain types.{{end}}</p>
       {{- if on "build5_distribue"}}
       <p>You can also let the other person choose the day and time, edit a written message for 10 minutes (it shows “edited”){{if on "photos_privees"}}, react to a disappearing photo you received without reopening it{{end}} and close a conversation without sending anything.</p>
       {{- end}}
@@ -139,15 +139,15 @@
   <div class="grille">
     <div class="carte">
       <h3>Start from a detail</h3>
-      <p>A signal replies to one precise item on a profile: a question, a photo or a mood. 240 characters at most, 5 signals a day (reset at midnight, your local time).</p>
+      <p>A signal replies to one precise item on a profile: a question, a photo or a mood. 240 characters at most, no daily quota; you can send the same person another one after 24 hours.</p>
     </div>
     <div class="carte">
       <h3>Reply or pass</h3>
-      <p>A conversation only opens if the other person replies. Passing does not notify anyone. A signal with no reply expires after 14 days and you must wait 30 days after sending it before sending another one to the same person. After a passed signal, this is possible after 24 hours: the sender can then guess that the earlier one had been passed.</p>
+      <p>A conversation only opens if the other person replies. Passing does not notify anyone. A signal with no reply expires after 14 days. You can send the same person another one 24 hours after the last: the new one replaces the previous one. For 24 hours after a signal has been passed, a new signal is not delivered, without you being told.</p>
     </div>
     <div class="carte">
       <h3>Chat, then meet</h3>
-      <p>Text messaging{{if on "photos_privees"}}, private photos and albums (not checked beforehand; screenshots blocked on Android only){{end}} and a way to suggest a time to meet (activity, date, hour), without sharing a location: 2 suggestions per account over 7 days, across all conversations. Notifications are optional and contain no first name, message or photo: at most they say what type of event it is.{{if on "build6_distribue"}} You can choose “You have something new” instead, and turn off certain types.{{end}}</p>
+      <p>Text messaging{{if on "photos_privees"}}, private photos and albums (not checked beforehand; {{if on "build14_distribue"}}screenshots blocked on Android, protection not guaranteed on iPhone{{else}}screenshots blocked on Android only{{end}}){{end}} and a way to suggest a time to meet (activity, date, hour), without sharing a location: 2 suggestions per account over 7 days, across all conversations. Notifications are optional and contain no first name, message or photo: at most they say what type of event it is.{{if on "build6_distribue"}} You can choose “You have something new” instead, and turn off certain types.{{end}}</p>
     </div>
   </div>
   {{- end}}

@@ -353,3 +353,8 @@ Archives : `content/<langue>/terms-v1.html` et `privacy-v1.html` sont le texte q
 ## Ordre de Mon ciel et « Masquer ma distance » (textes du 08/12)
 
 Publier le site **avant ou avec** l'API qui porte l'information `2026-12-ordre-mon-ciel` (ses liens mènent à ces pages). Aucune nouvelle acceptation : la version de `terms` dans `documents.json` ne change pas. Après déploiement, relire `/confidentialite#ciel-proximite`, `/conditions#ciel`, `/confidentialite/version-10`, `/conditions/version-5` et leurs équivalents anglais. Si le réglage du back-office « ordre au hasard » sort de la plage 500 à 1000 m, ou si la règle de classement change, revoir les textes.
+
+## Astres sans quota (08/12) et captures d'écran (build 14)
+
+1. Textes sur les astres : publier le site avec le déploiement de l'API ProximaS (juste avant).
+2. Build 14 distribué sur Android **et** iPhone : `build14_distribue = oui` (`site.conf`), `make test`, `make docker`, commit, push, `deploy/build-prod.sh`.
