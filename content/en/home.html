@@ -43,12 +43,12 @@
     <div class="carte">
       <h3>Your sky of stars</h3>
       {{- if on "build4_distribue"}}
-      <p>Compatible people appear as stars: 50 at most (up to 100 for the day by watching ads, when this feature is open), grouped in constellations of 10, from the nearest to the farthest based only on the distance band shown. Where a star sits on screen shows neither a direction nor an exact distance; the rank of people who hide their distance is drawn at random.</p>
+      <p>Compatible people appear as stars: 50 at most (up to 100 for the day by watching ads, when this feature is open), grouped in constellations of 10, from the nearest to the farthest; very near you, the order is random. Where a star sits on screen shows neither a direction nor an exact distance. People who hide their distance do not show it, but their place in the list may still reflect how close they are.</p>
       {{- if on "build5_distribue"}}
       <p>A person's card shows a question from their profile with the answer or, failing that, the start of their About me, what they are looking for and up to 3 interests.</p>
       {{- end}}
       {{- else}}
-      <p>Compatible people appear as stars: 50 at most (up to 100 for the day by watching ads, when this feature is open), grouped in constellations of 10, from the nearest to the farthest. Where a star sits on screen is decorative: it shows neither a direction nor an exact distance.</p>
+      <p>Compatible people appear as stars: 50 at most (up to 100 for the day by watching ads, when this feature is open), grouped in constellations of 10, from the nearest to the farthest. Very near you, the order is random. Where a star sits on screen is decorative: it shows neither a direction nor an exact distance.</p>
       {{- end}}
     </div>
     <div class="carte">
@@ -179,7 +179,7 @@
     <li>Your location is rounded to a grid of about 500 m (up to about 1 km from east to west in northern Europe) before it is saved, and only the latest one is kept. The app asks for it while you use it, not in the background.</li>
     <li>Others never receive your location: only an approximate distance band, never an exact distance.</li>
     <li>While the publisher keeps the “no limit” option open, compatible people who do not limit the distance can see your profile even if they are far away, whatever your own limit. The publisher may restore a maximum limit of 100 km later.</li>
-    <li>You can hide your distance: it then appears neither in the sky, nor on your profile, nor in your conversations. You can still appear, in a randomly chosen spot, to compatible people: if they limit the distance, only when you are less than 25 km from them; otherwise, whatever the distance.</li>
+    <li>You can hide your distance: it then appears neither in the sky, nor on your profile, nor in your conversations. The order of the list may still reflect how close you are. You can still appear to compatible people: if they limit the distance, only when you are less than 25 km from them; otherwise, whatever the distance.</li>
     <li>You can switch to invisible mode: your profile disappears from other people's sky and grid, and your conversations remain, with no distance. People you have an open conversation with{{if on "build4_distribue"}} (a direct {{if on "build7_distribue"}}signal{{else}}message{{end}} received without a reply does not count), or whose star you lit, still pending and not expired{{else}}, or you sent a signal that is still pending and has not expired{{end}}, can still open your profile and see your profile photos.</li>
     {{- if on "build4_distribue"}}
     <li>People who can see your profile see “Online” or roughly how long ago you were active, never the time. “Hide my status” hides both.</li>

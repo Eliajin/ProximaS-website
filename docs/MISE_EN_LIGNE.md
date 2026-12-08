@@ -349,3 +349,7 @@ Ordre : déployer l'API, passer les réglages à « oui », mettre à jour `date
 Ordre (`ProximaS/docs/MISE_A_JOUR_CONDITIONS.md`) : déployer le site (`deploy/build-prod.sh`), vérifier `/conditions`, `/conditions/version-1` et leurs équivalents anglais, **puis aussitôt** déployer l'API qui publie la nouvelle version à accepter et qui affiche l'orientation sur la fiche, puis distribuer l'application sans la case « mesure d'audience ». Entre les deux, le site annonce des changements pas encore en service : ne pas laisser traîner.
 
 Archives : `content/<langue>/terms-v1.html` et `privacy-v1.html` sont le texte qui était en ligne le 26/11/2026 avant cette mise à jour (relevé sur proximas.be), à ne plus modifier. À la prochaine version à accepter : **avant** de modifier les textes, figer de la même façon les pages en ligne sous `-v2` et les déclarer dans `pageDefs` (`site.go`), `content/ui.json` et `deploy/smoke.sh`.
+
+## Ordre de Mon ciel et « Masquer ma distance » (textes du 08/12)
+
+Publier le site **avant ou avec** l'API qui porte l'information `2026-12-ordre-mon-ciel` (ses liens mènent à ces pages). Aucune nouvelle acceptation : la version de `terms` dans `documents.json` ne change pas. Après déploiement, relire `/confidentialite#ciel-proximite`, `/conditions#ciel`, `/confidentialite/version-10`, `/conditions/version-5` et leurs équivalents anglais. Si le réglage du back-office « ordre au hasard » sort de la plage 500 à 1000 m, ou si la règle de classement change, revoir les textes.

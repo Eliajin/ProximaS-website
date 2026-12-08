@@ -547,8 +547,8 @@ func TestTextsFollowConfiguration(t *testing.T) {
 	build4 := build(t, load(t, map[string]string{"build4_distribue": "oui"}))
 	before := build(t, load(t, map[string]string{"build4_distribue": "non"}))
 	for lang, news := range map[string][]string{
-		"fr": {"Allumer l'astre", "Écrire directement", "Qui peut m'aborder", "tranche de distance affichée", "Masquer mon statut"},
-		"en": {"Light up their star", "Write directly", "Who can approach me", "distance band shown", "Hide my status"},
+		"fr": {"Allumer l'astre", "Écrire directement", "Qui peut m'aborder", "sa place dans la liste peut encore refléter", "Masquer mon statut"},
+		"en": {"Light up their star", "Write directly", "Who can approach me", "their place in the list may still reflect", "Hide my status"},
 	} {
 		for _, needle := range news {
 			check(before, lang, "home", needle, false)
@@ -565,7 +565,7 @@ func TestTextsFollowConfiguration(t *testing.T) {
 	check(before, "fr", "home", "Un signal, puis une conversation", true)
 	check(before, "en", "home", "A signal, then a conversation", true)
 	// Les conditions gardent la date de leur dernier changement.
-	check(now, "fr", "terms", `datetime="2026-12-07"`, true)
+	check(now, "fr", "terms", `datetime="2026-12-08"`, true)
 	// L'outil de test « Voir tout le monde » est décrit dans la confidentialité (04/12), jamais mis en avant sur
 	// l'accueil ni la page des testeurs.
 	for _, s := range []*Site{off, on} {
@@ -911,7 +911,7 @@ func TestDetailedNotifications(t *testing.T) {
 }
 
 // legalDates : date en bas des pages en vigueur (confidentialité : date_textes ; conditions : date figée).
-var legalDates = map[string]string{"privacy": "2026-12-07", "terms": "2026-12-07"}
+var legalDates = map[string]string{"privacy": "2026-12-08", "terms": "2026-12-08"}
 
 // Build 7 (04/12) : participation volontaire aux tests et retrait des comptes de test fictifs. Seul le message de
 // l'application suit build7_distribue ; les versions remplacées le même jour restent consultables.
@@ -1079,7 +1079,7 @@ func TestBuild8Returns(t *testing.T) {
 		for _, s := range []*Site{before, after} {
 			has(s, lang, "privacy", `id="personnes-trans"`, true)
 			has(s, lang, "privacy", w.show, true)
-			has(s, lang, "privacy", `datetime="2026-12-07"`, true)
+			has(s, lang, "privacy", `datetime="2026-12-08"`, true)
 			has(s, lang, "safety", w.tile, true)
 		}
 		has(before, lang, "home", w.home, false)
@@ -1092,5 +1092,46 @@ func TestBuild8Returns(t *testing.T) {
 			has(before, lang, id, w.pending, false)
 		}
 		has(before, lang, "safety-v6", `href="`+w.privacy+`#`, false)
+	}
+}
+
+// Ordre de Mon ciel (08/12) : aucune page en vigueur ne dit que le rang d'un profil à distance masquée est tiré au
+// hasard, ni que le voir n'apprend rien sur sa distance. Les pages remplacées restent consultables.
+func TestSkyOrderTexts(t *testing.T) {
+	for name, c := range variants(t) {
+		s := build(t, c)
+		for lang, w := range map[string]struct {
+			never                []string
+			home, privacy, terms string
+		}{
+			"fr": {[]string{"place tirée au hasard", "rang des personnes qui masquent leur distance", "rang d'une personne qui masque sa distance", "sont placés au hasard", "l'ordre est mélangé chaque jour", "lui apprend alors rien sur ta distance. toi"}, "refléter ta proximité", "y compris celles qui masquent leur distance", "leur rang peut la refléter"},
+			"en": {[]string{"randomly chosen spot", "rank of people who hide their distance", "are placed at random", "the order is shuffled every day", "tells them nothing about your distance. you"}, "reflect how close you are", "including people who hide their distance", "their rank may reflect it"},
+		} {
+			for _, p := range pageDefs {
+				if strings.Contains(p.id, "-v") {
+					continue // archives : textes figés
+				}
+				page := strings.ToLower(html.UnescapeString(htmlOf(t, s, lang, p.id)))
+				for _, f := range w.never {
+					if strings.Contains(page, f) {
+						t.Errorf("[%s] %s/%s : ancienne formulation : %s", name, lang, p.id, f)
+					}
+				}
+			}
+			for id, needle := range map[string]string{"home": w.home, "privacy": w.privacy, "terms": w.terms} {
+				if !strings.Contains(html.UnescapeString(htmlOf(t, s, lang, id)), needle) {
+					t.Errorf("[%s] %s/%s : « %s » absent", name, lang, id, needle)
+				}
+			}
+			for id, old := range map[string]string{"privacy": "privacy-v10", "terms": "terms-v5"} {
+				p, _ := pageByID(old)
+				if !strings.Contains(htmlOf(t, s, lang, id), `href="`+p.paths[lang]+`"`) {
+					t.Errorf("[%s] %s/%s : lien vers l'archive %s absent", name, lang, id, old)
+				}
+				if !strings.Contains(htmlOf(t, s, lang, old), `datetime="2026-12-07"`) {
+					t.Errorf("%s/%s : date de l'archive", lang, old)
+				}
+			}
+		}
 	}
 }

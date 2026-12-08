@@ -37,6 +37,8 @@ Tous les textes légaux sont des **brouillons à valider par un juriste**.
 | Archive : confidentialité du 05/12 avant la publicité | `/confidentialite/version-9` | `/en/privacy/version-9` |
 | Archive : sécurité du 05/12 avant la publicité | `/securite/version-7` | `/en/safety/version-7` |
 | Archive : conditions du 04/12 avant la publicité | `/conditions/version-4` | `/en/terms/version-4` |
+| Archive : confidentialité du 07/12 avant la correction sur l'ordre de Mon ciel | `/confidentialite/version-10` | `/en/privacy/version-10` |
+| Archive : conditions du 07/12 avant la correction sur le classement | `/conditions/version-5` | `/en/terms/version-5` |
 
 Aussi : `/app-ads.txt` (ligne de l'éditeur AdMob, fichier `static/app-ads.txt`), 404 dans les deux langues, `/robots.txt`, `/sitemap.xml`, `/api/health`. Les adresses françaises sont utilisées par l'application et les magasins : **ne pas les changer**. Aucune redirection selon la langue ou le pays du visiteur.
 
@@ -105,6 +107,8 @@ Connexion avec Google ou Apple (ProximaS commit `fba95ae`, textes du 01/12/2026 
 Retours du 05/12 (build 8, textes du 05/12, ProximaS `09c4a2e` et lot « Afficher sur ma fiche » en cours à la rédaction ; spécification §38, `service/trans.go`, `photolinks.go`, `signals.go`, `sessions.go`, migrations 0071 à 0073, accord `trans_identity` version 2) : confidentialité `#personnes-trans`, `#retrait-emetteurs`, `#ciel-proximite`, `#securite-donnees`, `#connexion`, `#telephone`, durées et droits ; chemins « Mon profil » en quatre tuiles (confidentialité, sécurité, contact, suppression). `build8_distribue = non` ajoute « pas encore distribué » et l'accueil n'en dit rien. Durées et limites écrites : retrait d'un astre de sa liste 30 jours au plus, adresse de photo 10 minutes puis renouvelable 24 heures, 600 par heure, 2 changements de genre ou de recherche par 30 jours. Les conditions ne sont pas modifiées (article « compatibilité » et chemin « Mes consentements » à revoir à leur prochaine version). Publier le site avant de déployer l'API.
 
 Publicités (textes du 07/12, ProximaS `c39a92c`, `service/ads.go`, `ads_ssv.go`, `market.go`, `mobile/lib/ads/`, migration 0081, « Règle définitive » de `docs/regles-pubs-et-abonnements.md`) : confidentialité `#publicites`, conditions `#publicites` (article 8), sécurité `#publicites`, accueil, normes enfants. **Pas d'interrupteur dans `site.conf`** : les textes disent « peut afficher » et « quand les publicités à récompense sont ouvertes », vrais avant comme après l'ouverture au back-office. Valeurs écrites : 10 publicités par jour (réglage du back-office : le changer oblige à changer le site), 24 heures, 3 visites et likes, 50 + 10 jusqu'à 100 profils, 3 changements de voyage, 2 partages d'envie, « Petite lumière » 5 par jour sur 3 jours, jeton 2 heures. Données lues par le SDK : pages « data disclosure » de Google (Android et iOS), lues le 07/12.
+
+Ordre de Mon ciel et « Masquer ma distance » (textes du 08/12, ProximaS base `074a24d`, lot stagé non commité à la rédaction ; `service/discovery.go`, `orderByDistance` et `drawNearby`, réglage `sky_shuffle_m`, spécification §49, information `2026-12-ordre-mon-ciel`) : confidentialité `#ciel-proximite` et `#position`, conditions article 7, accueil. Ordre par distance entre cases d'environ 500 m, profils masqués compris ; hasard quotidien à moins de 1 km environ (réglage de 500 à 1000 m) ; au plus 10 profils à distance masquée par ciel. Sans nouvelle acceptation. Publier le site avant ou avec l'API.
 
 ## Visuels et police
 

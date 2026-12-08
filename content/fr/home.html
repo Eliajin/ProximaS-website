@@ -43,12 +43,12 @@
     <div class="carte">
       <h3>Ton ciel d'étoiles</h3>
       {{- if on "build4_distribue"}}
-      <p>Les personnes compatibles apparaissent comme des étoiles : 50 au maximum (jusqu'à 100 pour la journée en regardant des publicités, quand cette fonction est ouverte), réparties en constellations de 10, des plus proches aux plus éloignées d'après la seule tranche de distance affichée. La place d'une étoile à l'écran n'indique ni une direction ni une distance exacte ; le rang d'une personne qui masque sa distance est tiré au hasard.</p>
+      <p>Les personnes compatibles apparaissent comme des étoiles : 50 au maximum (jusqu'à 100 pour la journée en regardant des publicités, quand cette fonction est ouverte), réparties en constellations de 10, des plus proches aux plus éloignées ; tout près de toi, l'ordre est tiré au hasard. La place d'une étoile à l'écran n'indique ni une direction ni une distance exacte. Une personne qui masque sa distance ne l'affiche pas, mais sa place dans la liste peut encore refléter sa proximité.</p>
       {{- if on "build5_distribue"}}
       <p>La carte d'une personne montre une question de son profil avec sa réponse ou, à défaut, le début de sa présentation, ce qu'elle cherche et jusqu'à 3 centres d'intérêt.</p>
       {{- end}}
       {{- else}}
-      <p>Les personnes compatibles apparaissent comme des étoiles : 50 au maximum (jusqu'à 100 pour la journée en regardant des publicités, quand cette fonction est ouverte), réparties en constellations de 10, des plus proches aux plus éloignées. La place d'une étoile à l'écran est décorative : elle n'indique ni une direction ni une distance exacte.</p>
+      <p>Les personnes compatibles apparaissent comme des étoiles : 50 au maximum (jusqu'à 100 pour la journée en regardant des publicités, quand cette fonction est ouverte), réparties en constellations de 10, des plus proches aux plus éloignées. Tout près de toi, l'ordre est tiré au hasard. La place d'une étoile à l'écran est décorative : elle n'indique ni une direction ni une distance exacte.</p>
       {{- end}}
     </div>
     <div class="carte">
@@ -179,7 +179,7 @@
     <li>Ta position est arrondie sur une grille d'environ 500 m (jusqu'à environ 1 km d'est en ouest dans le nord de l'Europe) avant d'être enregistrée, et seule la dernière est gardée. L'application la demande quand tu l'utilises, pas en arrière-plan.</li>
     <li>Les autres ne reçoivent jamais ta position : seulement un palier de distance approximatif, jamais une distance exacte.</li>
     <li>Tant que l'éditeur laisse l'option « sans limite » ouverte, les personnes compatibles qui ne limitent pas la distance peuvent voir ton profil même si elles sont loin, quelle que soit ta propre limite. L'éditeur peut rétablir plus tard une limite maximale de 100 km.</li>
-    <li>Tu peux masquer ta distance : elle n'apparaît alors ni dans le ciel, ni sur ta fiche, ni dans vos conversations. Tu peux encore apparaître, à une place tirée au hasard, aux personnes compatibles : si elles limitent la distance, seulement à moins de 25 km d'elles ; sinon, quelle que soit la distance.</li>
+    <li>Tu peux masquer ta distance : elle n'apparaît alors ni dans le ciel, ni sur ta fiche, ni dans vos conversations. L'ordre de la liste peut encore refléter ta proximité. Tu peux toujours apparaître aux personnes compatibles : si elles limitent la distance, seulement à moins de 25 km d'elles ; sinon, quelle que soit la distance.</li>
     <li>Tu peux passer en mode invisible : ton profil disparaît du ciel et de la grille des autres, et tes conversations restent, sans distance. Les personnes avec qui tu as une conversation ouverte{{if on "build4_distribue"}} (un {{if on "build7_distribue"}}signal{{else}}message{{end}} direct reçu sans réponse ne compte pas), ou dont tu as allumé l'astre, encore en attente et non expiré{{else}}, ou à qui tu as envoyé un signal encore en attente et non expiré{{end}}, peuvent toujours ouvrir ta fiche et voir tes photos de profil.</li>
     {{- if on "build4_distribue"}}
     <li>Les personnes qui peuvent voir ta fiche voient « En ligne » ou environ depuis combien de temps tu as été actif·ve, jamais l'heure. « Masquer mon statut » cache ces deux informations.</li>
