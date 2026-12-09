@@ -135,3 +135,5 @@ figcaption { font-size: 0.85rem; color: var(--secondaire); margin-top: 0.4rem; }
   .top, .bottom nav, .skip { display: none; }
   .carte, .toc, .draft { background: none; }
 }
+
+pre.licence { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; line-height: 1.45; padding: 1rem; border: 1px solid currentColor; border-radius: .5rem; opacity: .85; }
