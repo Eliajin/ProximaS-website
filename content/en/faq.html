@@ -1,0 +1,54 @@
+<h1>Frequently asked questions about ProximaS</h1>
+<p class="chapo">Answers to the most common questions about ProximaS, the local dating app. Another question? Write to us at {{mail}}.</p>
+
+<section id="general">
+  <h2>The app</h2>
+  <details class="faq" id="q-quoi">
+    <summary>What is ProximaS?</summary>
+    <div class="rep"><p>ProximaS is a local dating app for people aged 18 and over. You explore a sky of stars that represent compatible people around you, you say what you feel like doing, then you reach out to someone based on a detail of their profile. See <a href="{{page "how"}}">how it works</a>.</p></div>
+  </details>
+  <details class="faq" id="q-swipe">
+    <summary>Is there any swiping?</summary>
+    <div class="rep"><p>No. There is no stack of profiles to flick through: compatible people appear as stars in “My sky”, or in a grid, and you contact someone based on a question, a photo or a wish on their profile.</p></div>
+  </details>
+  <details class="faq" id="q-dispo">
+    <summary>Is the app available?</summary>
+    <div class="rep"><p>ProximaS is in beta: it is offered to people who sign up for the test, not yet to the general public. The steps are on the <a href="{{page "tester"}}">Become a tester</a> page.{{if val "lien_version_web"}} A web version also opens in the browser, with nothing to install.{{end}}</p></div>
+  </details>
+  <details class="faq" id="q-pays">
+    <summary>In which countries?</summary>
+    <div class="rep"><p>The launch is planned in Europe: {{champ "zone"}}. The service is intended for people who live in that area.</p></div>
+  </details>
+  <details class="faq" id="q-langues">
+    <summary>In which languages?</summary>
+    <div class="rep"><p>{{if on "app_en_anglais"}}The app is available in French and in English, like this website.{{else}}The app is currently in French. This website is available in French and in English.{{end}}</p></div>
+  </details>
+  <details class="faq" id="q-prix">
+    <summary>Does it cost anything?</summary>
+    <div class="rep"><p>As of today, nothing in the app is paid. It may show non-personalised ads; see <a href="{{page "privacy"}}#publicites">ads and data</a> for what that involves.</p></div>
+  </details>
+</section>
+
+<section id="securite-vie-privee">
+  <h2>Safety and privacy</h2>
+  <details class="faq" id="q-age">
+    <summary>How old do I have to be?</summary>
+    <div class="rep"><p>At least 18. The service is forbidden to minors. {{if on "verif_age_manuelle_deployee"}}Age comes from the date of birth entered at sign-up; our team may check it by hand after a report or in case of doubt.{{else}}During the beta, age is calculated from the declared date of birth: no external verification is in place yet.{{end}}</p></div>
+  </details>
+  <details class="faq" id="q-position">
+    <summary>Do other people know where I am?</summary>
+    <div class="rep"><p>No. Your location is rounded to a grid of about 500 m before it is stored, and other people never receive your location: only an approximate distance band. You can also hide your distance or go invisible. See the <a href="{{page "privacy"}}#position">privacy policy</a>.</p></div>
+  </details>
+  <details class="faq" id="q-signaler">
+    <summary>How do I block or report someone?</summary>
+    <div class="rep"><p>You can block a person at any time: you no longer see each other and they are not told. You can also report a profile, a photo or a conversation. Reports are reviewed by a person. See the <a href="{{page "safety"}}">safety</a> page and the <a href="{{page "contact"}}">contact and reporting</a> page.</p></div>
+  </details>
+  <details class="faq" id="q-cookies">
+    <summary>Does the website use cookies or trackers?</summary>
+    <div class="rep"><p>No: this website uses no cookies and no trackers, and no resources from other sites.{{if val "lien_version_web"}} The web version of the app sets strictly necessary session cookies, described in the <a href="{{page "privacy"}}#version-web">privacy policy</a>.{{end}}</p></div>
+  </details>
+  <details class="faq" id="q-suppression">
+    <summary>How do I delete my account?</summary>
+    <div class="rep"><p>{{if on "suppression_dans_app"}}You can delete your account from the app.{{else}}You can ask for your account to be deleted at any time.{{end}} The steps are on the <a href="{{page "deletion"}}">account deletion</a> page.</p></div>
+  </details>
+</section>

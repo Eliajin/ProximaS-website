@@ -1,0 +1,60 @@
+<h1>How ProximaS works</h1>
+<p class="chapo">ProximaS is a local dating app for people aged 18 and over. No swiping: you explore a sky of stars around you, say what you feel like doing, then reach out to someone based on a detail of their profile.</p>
+
+<nav class="toc" aria-label="{{t "nav.toc"}}">
+  <ul>
+    <li><a href="#principe">The idea</a></li>
+    <li><a href="#ciel">Your sky</a></li>
+    <li><a href="#envie">What you feel like doing</a></li>
+    <li><a href="#aborder">Reaching out</a></li>
+    <li><a href="#distance">Location and distance</a></li>
+    <li><a href="#age">Minimum age</a></li>
+    <li><a href="#commencer">Getting started</a></li>
+  </ul>
+</nav>
+
+<section id="principe">
+  <h2>The idea: proximity, without scrolling through profiles</h2>
+  <p>A local dating app shows you people who are near you. ProximaS does it without a stack of photos to flick through: the people who match what you are looking for appear as stars in “My sky”, from the closest to the furthest away, and you can also browse them in a grid.</p>
+  <p>Every person you see has a profile that matches your search, and the other way round. You then choose who interests you, and you get in touch based on what the person wrote or showed.</p>
+</section>
+
+<section id="ciel">
+  <h2>Your sky: stars rather than a stack of profiles</h2>
+  <p>Compatible people appear as stars: 50 at most, grouped in constellations of 10. The position of a star on the screen is decorative: it shows neither a direction nor an exact distance.</p>
+  <p>You can filter (age, profiles with a photo, same wish, recently active people, optional maximum distance) or switch to a grid that shows the same people, with their photo if they have one, their first name and their age. The full list of features is on the <a href="{{page "home"}}#ciel">overview page</a>.</p>
+</section>
+
+<section id="envie">
+  <h2>What you feel like doing</h2>
+  <p>A walk, a drink, a concert, a film, a meal, sport, a game or just a chat: you say what you would enjoy tonight, tomorrow or this weekend, up to 3 wishes for the same moment. They are optional and disappear by themselves once the moment has passed.</p>
+  <p>When someone shares at least one of your wishes for a moment that overlaps yours, their star is circled in blue: it is a starting point for a conversation, not an obligation.</p>
+</section>
+
+<section id="aborder">
+  <h2>Reaching out based on a detail</h2>
+  <ol class="courtes">
+    <li>You spot a specific element of a profile: a question the person answered, a photo or a wish.</li>
+    <li>You send a short message (240 characters at most) that responds to that detail.</li>
+    <li>The person replies, or passes, which notifies no one. The conversation only opens if they reply. Without a reply, your message expires after 14 days.</li>
+    <li>After that you chat by message, and you can suggest a moment to each other (activity, date and time), without sharing a place.</li>
+  </ol>
+  <p>You can block or report someone at any time. See <a href="{{page "safety"}}">safety on ProximaS</a>.</p>
+</section>
+
+<section id="distance">
+  <h2>Your location and distance</h2>
+  <p>Your location is rounded to a grid of about 500 m before it is stored, and only the latest one is kept. The app asks for it while you use it, not in the background.</p>
+  <p>Other people never receive your location: only an approximate distance band, never an exact distance. You can hide your distance or go invisible. The details are in the <a href="{{page "privacy"}}#position">privacy policy</a>.</p>
+</section>
+
+<section id="age">
+  <h2>Minimum age: 18</h2>
+  <p>ProximaS is forbidden to anyone under 18. {{if on "verif_age_manuelle_deployee"}}Age comes from the date of birth entered at sign-up; our team may check it by hand after a report or in case of doubt.{{else}}During the beta, age is calculated from the declared date of birth: no external verification is in place yet.{{end}} Child protection standards are described on the <a href="{{page "child-safety"}}">child safety</a> page.</p>
+</section>
+
+<section id="commencer">
+  <h2>Getting started</h2>
+  <p>ProximaS is in beta, ahead of a launch in Europe ({{champ "zone"}}). The app is not yet offered to the general public: the steps to try it are on the <a href="{{page "tester"}}">Become a tester</a> page.{{if val "lien_version_web"}} You can also open it in your browser, without installing anything.{{end}}</p>
+  <p>A question? See the <a href="{{page "faq"}}">frequently asked questions</a> or write to us at {{mail}}.</p>
+</section>

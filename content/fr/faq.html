@@ -1,0 +1,54 @@
+<h1>Questions fréquentes sur ProximaS</h1>
+<p class="chapo">Les réponses aux questions les plus courantes sur l'application de rencontres de proximité ProximaS. Une autre question ? Écris-nous à {{mail}}.</p>
+
+<section id="general">
+  <h2>L'application</h2>
+  <details class="faq" id="q-quoi">
+    <summary>Qu'est-ce que ProximaS ?</summary>
+    <div class="rep"><p>ProximaS est une application de rencontres de proximité, réservée aux personnes de 18 ans et plus. Tu explores un ciel d'étoiles qui représentent des personnes compatibles autour de toi, tu dis ce qui te ferait envie, puis tu abordes quelqu'un à partir d'un détail de son profil. Voir <a href="{{page "how"}}">comment ça marche</a>.</p></div>
+  </details>
+  <details class="faq" id="q-swipe">
+    <summary>Y a-t-il du swipe ?</summary>
+    <div class="rep"><p>Non. Il n'y a pas de pile de profils à faire défiler : les personnes compatibles apparaissent comme des étoiles dans « Mon ciel », ou dans une grille, et tu contactes quelqu'un à partir d'une question, d'une photo ou d'une envie de son profil.</p></div>
+  </details>
+  <details class="faq" id="q-dispo">
+    <summary>L'application est-elle disponible ?</summary>
+    <div class="rep"><p>ProximaS est en bêta : elle est proposée aux personnes qui s'inscrivent au test, pas encore au grand public. Les étapes sont sur la page <a href="{{page "tester"}}">Devenir testeur</a>.{{if val "lien_version_web"}} Une version web s'ouvre aussi dans le navigateur, sans rien installer.{{end}}</p></div>
+  </details>
+  <details class="faq" id="q-pays">
+    <summary>Dans quels pays ?</summary>
+    <div class="rep"><p>Le lancement est prévu en Europe : {{champ "zone"}}. Le service est destiné aux personnes qui résident dans cette zone.</p></div>
+  </details>
+  <details class="faq" id="q-langues">
+    <summary>Dans quelles langues ?</summary>
+    <div class="rep"><p>{{if on "app_en_anglais"}}L'application existe en français et en anglais, comme ce site.{{else}}L'application est pour l'instant en français. Ce site existe en français et en anglais.{{end}}</p></div>
+  </details>
+  <details class="faq" id="q-prix">
+    <summary>Est-ce payant ?</summary>
+    <div class="rep"><p>À ce jour, rien n'est payant dans l'application. Elle peut afficher des publicités non personnalisées ; voir <a href="{{page "privacy"}}#publicites">publicités et données</a> pour ce que cela implique.</p></div>
+  </details>
+</section>
+
+<section id="securite-vie-privee">
+  <h2>Sécurité et vie privée</h2>
+  <details class="faq" id="q-age">
+    <summary>Quel âge faut-il avoir ?</summary>
+    <div class="rep"><p>Au moins 18 ans. Le service est interdit aux mineurs. {{if on "verif_age_manuelle_deployee"}}L'âge vient de la date de naissance saisie à l'inscription ; notre équipe peut le vérifier à la main en cas de signalement ou de doute.{{else}}Pendant la bêta, l'âge est calculé à partir de la date de naissance déclarée : aucune vérification externe n'est encore en place.{{end}}</p></div>
+  </details>
+  <details class="faq" id="q-position">
+    <summary>Les autres savent-ils où je suis ?</summary>
+    <div class="rep"><p>Non. Ta position est arrondie sur une grille d'environ 500 m avant d'être enregistrée, et les autres ne reçoivent jamais ta position : seulement un palier de distance approximatif. Tu peux aussi masquer ta distance ou passer en mode invisible. Voir la <a href="{{page "privacy"}}#position">politique de confidentialité</a>.</p></div>
+  </details>
+  <details class="faq" id="q-signaler">
+    <summary>Comment bloquer ou signaler quelqu'un ?</summary>
+    <div class="rep"><p>Tu peux bloquer une personne à tout moment : vous ne vous voyez plus et elle n'est pas prévenue. Tu peux aussi signaler un profil, une photo ou une conversation. Les signalements sont examinés par une personne. Voir la page <a href="{{page "safety"}}">sécurité</a> et la page <a href="{{page "contact"}}">contact et signalement</a>.</p></div>
+  </details>
+  <details class="faq" id="q-cookies">
+    <summary>Le site utilise-t-il des cookies ou des traceurs ?</summary>
+    <div class="rep"><p>Non : ce site n'utilise ni cookies ni traceurs, et aucune ressource d'un autre site.{{if val "lien_version_web"}} La version web de l'application pose des cookies de session strictement nécessaires, décrits dans la <a href="{{page "privacy"}}#version-web">politique de confidentialité</a>.{{end}}</p></div>
+  </details>
+  <details class="faq" id="q-suppression">
+    <summary>Comment supprimer mon compte ?</summary>
+    <div class="rep"><p>{{if on "suppression_dans_app"}}Tu peux supprimer ton compte depuis l'application.{{else}}Tu peux demander la suppression de ton compte à tout moment.{{end}} Les étapes sont sur la page <a href="{{page "deletion"}}">suppression de compte</a>.</p></div>
+  </details>
+</section>

@@ -4,15 +4,16 @@
 <section id="tolerance-zero">
   <h2>1. Tolérance zéro</h2>
   <p>ProximaS est une application de rencontres réservée aux adultes. Elle n'a aucune tolérance pour l'abus et l'exploitation sexuels des enfants, sous quelque forme que ce soit : contenus d'abus sexuels sur enfants (photo, vidéo, texte, dessin ou image fabriquée), demande, envoi ou partage de tels contenus ou d'un lien qui y mène, sollicitation d'un mineur à des fins sexuelles, manipulation d'un mineur en vue d'abus (<em>grooming</em>), exploitation et chantage sexuels (<em>sextorsion</em>).</p>
-  <p>Ces comportements sont interdits par les <a href="{{page "terms"}}#enfants">conditions d'utilisation</a>. Un compte dont les faits sont établis est banni. Pour une image à caractère sexuel impliquant un mineur, notre procédure prévoit de contacter la police ou Child Focus ; ses modalités restent à confirmer par un juriste (voir la section 6).</p>
+  <p>Ces comportements sont interdits par les <a href="{{page "terms"}}#enfants">conditions d'utilisation</a>. Un compte dont les faits sont établis est banni. Pour une image à caractère sexuel impliquant un mineur, notre procédure prévoit de contacter la police ou Child Focus (voir la section 6).</p>
   <p>Application : ProximaS (identifiant Google Play : com.eliajin.proximas). Éditeur : {{champ "editeur_nom"}}, sous le nom commercial {{champ "editeur_nom_commercial"}}, {{champ "editeur_adresse"}}, {{champ "editeur_pays"}}.</p>
 </section>
 
 <section id="adultes">
   <h2>2. Un service réservé aux 18 ans et plus</h2>
   <ul>
-    <li>L'inscription est interdite aux mineurs. La date de naissance est demandée à l'inscription et l'âge est calculé par le serveur : en dessous de 18 ans, l'inscription est refusée et rien n'est conservé. Le nombre d'essais est limité.</li>
-    <li><strong>Limite à connaître</strong> : pendant la bêta, l'âge est déclaré et aucune vérification externe n'est encore en place ; une personne peut mentir. Nous prévoyons d'ajouter une vérification d'âge plus solide avant une ouverture large du service, et nous ne présentons pas la déclaration comme une garantie.</li>
+    <li>L'inscription est interdite aux mineurs. La date de naissance est demandée à l'inscription et l'âge est calculé par le serveur : en dessous de 18 ans, l'inscription est refusée et rien n'est conservé. Le nombre d'essais est limité.{{if on "verif_age_manuelle_deployee"}} Notre équipe peut vérifier l'âge d'un compte à la main (voir ci-dessous).{{end}}</li>
+    {{if on "verif_age_manuelle_deployee"}}<li><strong>Vérification de l'âge</strong> : un compte signalé ou dont l'âge est en doute peut être mis « à vérifier » par l'équipe : il est alors invisible et sans accès jusqu'à la décision (vérifié ou refusé). Aucune copie de pièce d'identité n'est conservée par notre serveur. Voir <a href="{{page "privacy"}}#verification-age">la politique de confidentialité</a>.</li>{{end}}
+    <li><strong>Limite à connaître</strong> : {{if on "verif_age_manuelle_deployee"}}à l'inscription, l'âge est celui que la personne saisit, sans contrôle automatique ; une personne peut mentir. La vérification à la main (après un signalement ou en cas de doute) limite ce risque sans le supprimer, et nous ne présentons pas la déclaration comme une garantie. Nous prévoyons d'ajouter plus tard une méthode de vérification d'âge plus solide.{{else}}pendant la bêta, l'âge est déclaré et aucune vérification externe n'est encore en place ; une personne peut mentir. Nous prévoyons d'ajouter une vérification d'âge plus solide avant une ouverture large du service, et nous ne présentons pas la déclaration comme une garantie.{{end}}</li>
     <li>Le compte d'une personne qui semble mineure est suspendu dans l'attente d'une vérification de son âge. La suspension est décidée par la modération, ou automatiquement quand au moins 2 comptes distincts, inscrits depuis plus de 7 jours, signalent la même personne. Un compte banni ou suspendu pour ce motif ne peut pas se réinscrire avec la même adresse e-mail.</li>
     <li>Quand plus de 5 comptes distincts ont un signalement d'âge en attente contre une personne, ses photos sont masquées aux autres jusqu'à la décision d'un modérateur.</li>
     <li>Aucune photo ni aucun message ne sont destinés à des mineurs : le service ne propose aucun espace pour eux.</li>
@@ -57,7 +58,7 @@
     <li><strong>En Belgique</strong> : police (112 en urgence, 101) et Child Focus (116 000), point de contact pour les images d'abus sexuels sur mineurs. Selon le pays concerné, le signalement peut aussi passer par la ligne nationale du réseau INHOPE ou par la police locale, et, quand la loi l'exige, par le NCMEC (États-Unis).</li>
     <li>Nous répondons aux demandes officielles des autorités compétentes.</li>
   </ul>
-  <p>Cette procédure est un brouillon, à valider par un juriste (coordonnées, délais et obligations par pays).</p>
+  
 </section>
 
 <section id="liens">

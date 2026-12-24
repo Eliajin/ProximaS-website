@@ -1,7 +1,7 @@
 /* proximas.be : theme sombre, couleurs de la charte (cahier des charges, section 11). */
 @font-face {
   font-family: "Jost";
-  src: url("fonts/Jost-Variable.ttf") format("truetype");
+  src: url("fonts/Jost-Variable-latin.woff2") format("woff2");
   font-weight: 300 600;
   font-display: swap;
 }
@@ -72,8 +72,7 @@ li::marker { color: var(--violet); }
 
 /* Pages de texte */
 .doc { max-width: 48rem; }
-.draft { margin: 1.5rem 0 0; padding: 0.9rem 1.1rem; border: 1px solid var(--alerte); border-radius: 16px; background: var(--surface); }
-.draft strong { color: var(--alerte); }
+.langnote { margin: 1.5rem 0 0; padding: 0.9rem 1.1rem; border: 1px solid var(--bordure); border-radius: 16px; background: var(--surface); }
 .updated { color: var(--secondaire); margin-top: 3rem; }
 .chapo { font-size: 1.2rem; color: var(--secondaire); }
 .note { color: var(--secondaire); }
@@ -121,6 +120,31 @@ figcaption { font-size: 0.85rem; color: var(--secondaire); margin-top: 0.4rem; }
   .duo { grid-template-columns: minmax(0, 1fr) 17rem; }
 }
 
+/* Bloc « Telecharger » et apercu de l'application (accueil) */
+.telecharger { max-width: 40rem; margin: 1.5rem auto 0; padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--bordure); border-radius: 22px; text-align: center; }
+.telecharger h2 { margin: 0 0 0.9rem; font-size: 1.3rem; }
+.telecharger .note { margin: 0.5rem 0 0; font-size: 0.95rem; }
+.dl-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+.dl-liste li { flex: 1 1 15rem; margin: 0; }
+.dl-liste .btn { width: 100%; gap: 0.6rem; }
+.ico { flex: none; }
+.dl-aide { margin: 0.9rem 0 0; }
+.dl-aide a { display: inline-block; padding: 0.5rem 0; }
+.apercu { overflow-x: auto; scroll-snap-type: x proximity; padding: 0.25rem 0 0.75rem; scrollbar-color: var(--bordure) transparent; }
+.apercu ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1rem; justify-content: center; }
+.apercu li { flex: 0 0 11rem; margin: 0; scroll-snap-align: center; }
+.tel img { display: block; width: 100%; border: 3px solid var(--bordure); border-radius: 22px; }
+.tel figcaption { text-align: center; font-size: 0.9rem; margin-top: 0.5rem; }
+.courtes { padding-left: 1.5rem; }
+.courtes li { margin-bottom: 0.6rem; }
+.courtes li::marker { color: var(--violet); font-weight: 500; }
+@media (max-width: 47.99rem) {
+  .apercu ul { justify-content: flex-start; width: max-content; padding: 0 0.25rem; }
+}
+@media (min-width: 60rem) {
+  .apercu li { flex: 1 1 0; max-width: 14rem; }
+}
+
 /* Pied de page */
 .bottom { margin-top: 4rem; padding: 1.5rem 0 2rem; border-top: 1px solid var(--bordure); color: var(--secondaire); font-size: 0.95rem; }
 .bottom p { margin: 0.75rem 0 0; }
@@ -133,7 +157,14 @@ figcaption { font-size: 0.85rem; color: var(--secondaire); margin-top: 0.4rem; }
   body { background: #fff; color: #000; }
   a, h3, .faits dt, .chapo, .note { color: #000; }
   .top, .bottom nav, .skip { display: none; }
-  .carte, .toc, .draft { background: none; }
+  .carte, .toc, .langnote { background: none; }
 }
 
 pre.licence { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; line-height: 1.45; padding: 1rem; border: 1px solid currentColor; border-radius: .5rem; opacity: .85; }
+.dl-web { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--bordure); }
+.dl-web p { margin: 0.4rem 0 0; }
+
+/* Questions frequentes */
+.faq { background: var(--surface); border: 1px solid var(--bordure); border-radius: 18px; margin: 0 0 0.75rem; }
+.faq summary { cursor: pointer; padding: 0.9rem 1.1rem; min-height: 44px; font-weight: 500; }
+.faq .rep { padding: 0 1.1rem 0.4rem; }

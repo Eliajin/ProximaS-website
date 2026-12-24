@@ -46,29 +46,58 @@
 <section id="iphone">
   <h2>On iPhone</h2>
   {{- if val "lien_testflight"}}
-  <p>Testing on iPhone goes through TestFlight, Apple's testing app. Do both steps on your iPhone, in this order.</p>
+  <p>Testing on iPhone goes through TestFlight, Apple's testing app. Do these four steps on your iPhone, in this order.</p>
   <ol class="etapes">
     <li class="carte">
       <h3>Step 1: install TestFlight</h3>
-      <p>Install TestFlight from the App Store.</p>
+      <p>TestFlight is free. Search for “TestFlight” in your iPhone's App Store and install it.</p>
     </li>
     <li class="carte">
       <h3>Step 2: open the invitation link</h3>
-      <p>On your iPhone, open the link below. In TestFlight, accept the invitation, then install ProximaS.</p>
+      <p>On your iPhone, tap the button below (or open this link from your iPhone). TestFlight opens.</p>
       <p><a class="btn" href="{{val "lien_testflight"}}" rel="noopener">Test on iPhone (TestFlight)</a></p>
     </li>
+    <li class="carte">
+      <h3>Step 3: accept, then install</h3>
+      <p>In TestFlight, tap “Accept”, then “Install”.</p>
+    </li>
+    <li class="carte">
+      <h3>Step 4: open ProximaS</h3>
+      <p>Open the app and create your ProximaS account (18 and over). This account is separate from your Apple account.</p>
+    </li>
   </ol>
+  <h3>Something wrong?</h3>
+  <ul>
+    <li>The link does not open: copy it into Safari on your iPhone and check that your iPhone is up to date.</li>
+    <li>TestFlight says the test is full: the number of testers is limited. Try again a little later or write to {{mail}}.</li>
+    <li>The app no longer opens or TestFlight reports an expired version: a test version eventually expires. Look for an update in TestFlight, otherwise write to {{mail}}.</li>
+    <li>TestFlight does not offer to install ProximaS: try again a little later or write to {{mail}}.</li>
+  </ul>
   <h3>What happens next?</h3>
   <ul>
-    <li>Open the app and create your ProximaS account, which is separate from your Apple account.</li>
     <li>Updates also go through TestFlight: when a new version is offered, install it from TestFlight, or turn on automatic updates. The same link, opened on your iPhone, takes you back to ProximaS in TestFlight.</li>
-    <li>If TestFlight does not offer to install ProximaS, try again a little later or write to {{mail}}.</li>
   </ul>
   {{- else}}
   <p>The iPhone version is not offered to testers yet: there is no sign-up link for the time being. If you have any question, write to {{mail}}.</p>
   {{- end}}
 </section>
 
+{{- if val "lien_version_web"}}
+<section id="web">
+  <h2>In your browser</h2>
+  <p>The web version of ProximaS is used from the browser of your phone or computer, with nothing to install. It is the same app, with the same rules, the same moderation and the same age requirement: <strong>18 and over</strong>, and your ProximaS account is the same.</p>
+  <p><a class="btn secondaire" href="{{val "lien_version_web"}}" rel="noopener">Open the web version</a></p>
+  <h3>What is different</h3>
+  <ul>
+    <li>No notifications: notification settings are in the mobile app.</li>
+    <li>No built-in camera of the app: you can send photos from your files.</li>
+    <li>Your location is requested only if your browser allows it, and you can refuse.</li>
+    <li>On a shared device, log out when you leave ProximaS.</li>
+  </ul>
+  <p>The strictly necessary cookies and browser storage are described in the <a href="{{page "privacy"}}#version-web">privacy policy</a>. This website itself uses none.</p>
+</section>
+
+{{end}}
 <section id="donnees">
   <h2>What going through Google{{if val "lien_testflight"}} or Apple{{end}} involves</h2>
   <ul>

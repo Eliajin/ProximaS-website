@@ -4,15 +4,16 @@
 <section id="tolerance-zero">
   <h2>1. Zero tolerance</h2>
   <p>ProximaS is a dating app reserved for adults. It has zero tolerance for child sexual abuse and exploitation in any form: child sexual abuse material (photo, video, text, drawing or fabricated image), asking for, sending or sharing such material or a link leading to it, soliciting a minor for sexual purposes, manipulating a minor with a view to abuse (<em>grooming</em>), and sexual exploitation and blackmail (<em>sextortion</em>).</p>
-  <p>These behaviours are prohibited by the <a href="{{page "terms"}}#enfants">terms of use</a>. An account for which the facts are established is banned. For a sexual image involving a minor, our procedure provides for contacting the police or Child Focus; its details remain to be confirmed by a lawyer (see section 6).</p>
+  <p>These behaviours are prohibited by the <a href="{{page "terms"}}#enfants">terms of use</a>. An account for which the facts are established is banned. For a sexual image involving a minor, our procedure provides for contacting the police or Child Focus (see section 6).</p>
   <p>App: ProximaS (Google Play identifier: com.eliajin.proximas). Publisher: {{champ "editeur_nom"}}, trading as {{champ "editeur_nom_commercial"}}, {{champ "editeur_adresse"}}, {{champ "editeur_pays"}}.</p>
 </section>
 
 <section id="adultes">
   <h2>2. A service reserved for people aged 18 and over</h2>
   <ul>
-    <li>Minors may not register. The date of birth is requested at sign-up and age is calculated by the server: under 18, registration is refused and nothing is kept. The number of attempts is limited.</li>
-    <li><strong>A limit you should know about</strong>: during the beta, age is declared and no external check is in place yet; someone can lie. We plan to add a stronger age check before the service is opened widely, and we do not present the declaration as a guarantee.</li>
+    <li>Minors may not register. The date of birth is requested at sign-up and age is calculated by the server: under 18, registration is refused and nothing is kept. The number of attempts is limited.{{if on "verif_age_manuelle_deployee"}} Our team can check an account's age by hand (see below).{{end}}</li>
+    {{if on "verif_age_manuelle_deployee"}}<li><strong>Age check</strong>: an account that has been reported, or whose age is in doubt, can be put “to be checked” by the team: it is then invisible and has no access until the decision (verified or refused). No copy of an identity document is kept by our server. See <a href="{{page "privacy"}}#verification-age">the privacy policy</a>.</li>{{end}}
+    <li><strong>A limit you should know about</strong>: {{if on "verif_age_manuelle_deployee"}}at sign-up, age is whatever the person enters, with no automatic check; someone can lie. The manual check (after a report or in case of doubt) reduces this risk without removing it, and we do not present the declaration as a guarantee. We plan to add a stronger age check method later.{{else}}during the beta, age is declared and no external check is in place yet; someone can lie. We plan to add a stronger age check before the service is opened widely, and we do not present the declaration as a guarantee.{{end}}</li>
     <li>The account of a person who seems to be a minor is suspended pending an age check. The suspension is decided by moderation, or automatically when at least 2 different accounts, registered for more than 7 days, report the same person. An account banned or suspended for this reason cannot register again with the same e-mail address.</li>
     <li>When more than 5 different accounts have an age report pending against a person, their photos are hidden from others until a moderator decides.</li>
     <li>No photo or message is intended for minors: the service offers no space for them.</li>
@@ -57,7 +58,7 @@
     <li><strong>In Belgium</strong>: the police (112 in an emergency, 101) and Child Focus (116 000), the contact point for images of child sexual abuse. Depending on the country concerned, the report may also go through the national INHOPE network hotline or the local police, and, where the law requires it, through the NCMEC (United States).</li>
     <li>We answer official requests from the competent authorities.</li>
   </ul>
-  <p>This procedure is a draft, to be validated by a lawyer (contact details, deadlines and obligations by country).</p>
+  
 </section>
 
 <section id="liens">

@@ -57,6 +57,7 @@ var fields = []fieldSpec{
 	{"lien_groupe_google", optional, "lien du groupe Google des testeurs"},
 	{"lien_test_play", optional, "page Google Play « Devenir testeur » (test Android)"},
 	{"lien_testflight", optional, "lien public TestFlight"},
+	{"lien_version_web", optional, "adresse de la version web (https://app.proximas.be) : vide = aucun bouton ni texte sur la version web"},
 	{"lot5_serveur_deploye", toggle, "API du lot 5 déployée"},
 	{"suppression_dans_app", toggle, "suppression du compte dans l'application distribuée"},
 	{"export_dans_app", toggle, "export des données dans l'application distribuée"},
@@ -74,6 +75,7 @@ var fields = []fieldSpec{
 	{"build7_distribue", toggle, "build 7 distribué : retours du build 7 annoncés sur l'accueil, sans « pas encore distribué »"},
 	{"build8_distribue", toggle, "build 8 distribué : nouveautés annoncées sur l'accueil, sans « pas encore distribué »"},
 	{"build14_distribue", toggle, "build 14 distribué : captures d'écran empêchées dans toute l'application (bloquées sur Android, non garanti sur iPhone)"},
+	{"verif_age_manuelle_deployee", toggle, "vérification de l'âge à la main déployée (serveur en AGE_VERIFIER=manual) : pages légales, sécurité, sécurité des enfants et accueil la décrivent"},
 	{"periode_de_test", toggle, "période de test ouverte au back-office : badge « Première étoile » présenté (avec build5_distribue = oui)"},
 	{"connexion_google_apple", toggle, "connexion avec Google ou Apple ouverte (au moins un fournisseur) : citée sur l'accueil"},
 }
@@ -169,7 +171,7 @@ func (c *Config) validate() error {
 	if a, err := netmail.ParseAddress(email); err != nil || a.Address != email || strings.ContainsAny(email, "?&#%") {
 		return fmt.Errorf("site.conf : contact_email doit être une adresse e-mail simple")
 	}
-	for _, k := range []string{"lien_groupe_google", "lien_test_play", "lien_testflight", "suppression_web_url"} {
+	for _, k := range []string{"lien_groupe_google", "lien_test_play", "lien_testflight", "lien_version_web", "suppression_web_url"} {
 		v := c.values[k]
 		if v == "" {
 			continue

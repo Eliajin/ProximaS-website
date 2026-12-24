@@ -6,7 +6,7 @@ Page de présentation honnête de l'application (concept, Mon ciel, envie du mom
 
 - Site en ligne : textes du lot 8 et du build 3 (statut « En ligne », « Sans lendemain », visites dans Signaux, code à 6 chiffres), page « Devenir testeur ». Prêt en local, à déployer : confidentialité et sécurité pour les packs 1 à 7 et le build 4, archives `confidentialite/version-3` et `securite/version-1` (`docs/MISE_EN_LIGNE.md`, « Packs 1 à 7 du build 3 et build 4 »).
 - Prêt en local, à déployer (avant l'API) : textes du 01/12 sur la connexion facultative avec Google ou Apple (confidentialité, sécurité, suppression, contact, FR et EN ; archives `confidentialite/version-4` et `securite/version-2`). `connexion_google_apple = non` : l'accueil ne la cite pas.
-- Textes légaux : brouillons, non relus par un juriste.
+- Textes légaux : validés par un juriste (décision du propriétaire, 09/12/2026) ; mentions « brouillon » retirées.
 - Réglages actuels (`site.conf`) : API du lot 5 déployée (suppression demandable par le web), suppression et export dans l'application annoncés, lot 7 et photos privées annoncés, lien du groupe Google des testeurs, application annoncée en français et en anglais.
 - Les textes décrivent le lot 6 de l'API (visites de profil, prénom modifiable, 3 envies, délais des signaux, grille) : déployer le site après elle.
 - Textes du lot « Europe, français et anglais » : publier le site après l'API correspondante (voir `docs/MISE_EN_LIGNE.md`).
@@ -31,7 +31,7 @@ Go (bibliothèque standard), HTML et CSS, Docker, Cloudflared. Port 127.0.0.1:80
 
 ## Pistes d'amélioration
 
-1. Faire relire les textes légaux (RGPD art. 9, DSA, droit de la consommation, Suisse), puis retirer ou adapter le bandeau « brouillon ».
+1. (Fait le 09/12/2026) textes légaux validés, bandeau « brouillon » retiré. Reste à tenir les textes à jour du fonctionnement réel.
 2. Remplacer la maquette par de vraies captures de l'application (profils fictifs).
 3. Visuel et icône définitifs, avec droits documentés ; police en WOFF2 pour alléger la page.
 4. Ajouter les liens des magasins quand l'application y sera publiée.

@@ -3,13 +3,91 @@
   <h1>Proxima<span class="s">S</span></h1>
   <p class="slogan" lang="en">Find your closest star.</p>
   <p class="chapo">Une application de rencontres de proximité, réservée aux adultes. Pas de swipe : tu explores ton ciel, en étoiles ou en grille, puis tu abordes quelqu'un à partir de ce qui te parle.</p>
-  {{- if or (val "lien_groupe_google") (val "lien_testflight")}}
-  <div class="actions">
-    <a class="btn" href="{{page "tester"}}">Devenir testeur</a>
+  {{- $ios := val "lien_testflight"}}
+  {{- $android := and (val "lien_groupe_google") (val "lien_test_play")}}
+  <div class="telecharger" id="telecharger" role="group" aria-labelledby="telecharger-titre">
+    <h2 id="telecharger-titre">Essayer la version de test</h2>
+    {{- if or $ios $android}}
+    <ul class="dl-liste">
+      {{- if $ios}}
+      <li>
+        <a class="btn" href="{{$ios}}" rel="noopener"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v14h8V4H8zm4 15a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>Tester sur iPhone</a>
+        <p class="note">Version de test via TestFlight. Pas encore sur l'App Store.</p>
+      </li>
+      {{- end}}
+      {{- if $android}}
+      <li>
+        <a class="btn" href="{{page "tester"}}#android"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v14h8V4H8zm4 15a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>Tester sur Android</a>
+        <p class="note">Version de test via Google Play.</p>
+      </li>
+      {{- end}}
+    </ul>
+    {{- if not $ios}}
+    <p class="note">La version iPhone n'est pas encore proposée.</p>
+    {{- end}}
+    {{- if not $android}}
+    <p class="note">L'inscription au test Android n'est pas proposée pour le moment.</p>
+    {{- end}}
+    <p class="dl-aide"><a href="{{page "tester"}}">Comment ça marche ? Les étapes pas à pas</a></p>
+    {{- else}}
+    <p class="note">La version de test est proposée sur demande : écris-nous à {{mail}}.</p>
+    {{- end}}
+    {{- if val "lien_version_web"}}
+    <div class="dl-web" id="version-web">
+      <p><a class="btn secondaire" href="{{val "lien_version_web"}}" rel="noopener">Ouvrir la version web</a></p>
+      <p class="note">Sans rien installer : ProximaS dans ton navigateur, avec les mêmes règles et les mêmes conditions d'âge (18 ans et plus). Pas de notifications ni d'appareil photo intégré à l'application. <a href="{{page "tester"}}#web">En savoir plus sur la version web</a></p>
+    </div>
+    {{- end}}
+    <p class="note">Réservé aux personnes de 18 ans et plus, en Europe.</p>
   </div>
-  {{- end}}
+</section>
+
+<section id="apercu" aria-labelledby="apercu-titre">
+  <h2 id="apercu-titre">Un aperçu de l'application</h2>
+  <div class="apercu" role="region" aria-label="Aperçu de l'application, à faire défiler" tabindex="0">
+    <ul>
+      <li>
+        <figure class="tel">
+          <picture><source type="image/webp" srcset="{{asset "img/app-ciel-fr-360.webp"}} 360w, {{asset "img/app-ciel-fr-540.webp"}} 540w" sizes="(min-width: 60rem) 12rem, 11rem"><img src="{{asset "img/app-ciel-fr-540.jpg"}}" srcset="{{asset "img/app-ciel-fr-360.jpg"}} 360w, {{asset "img/app-ciel-fr-540.jpg"}} 540w" sizes="(min-width: 60rem) 12rem, 11rem" width="540" height="1008" loading="lazy" decoding="async" alt="Écran « Mon ciel » : trois étoiles autour de soi, l'une entourée d'un cercle bleu."></picture>
+          <figcaption>Mon ciel : les personnes autour de toi, en étoiles</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="tel">
+          <picture><source type="image/webp" srcset="{{asset "img/app-fiche-fr-360.webp"}} 360w, {{asset "img/app-fiche-fr-540.webp"}} 540w" sizes="(min-width: 60rem) 12rem, 11rem"><img src="{{asset "img/app-fiche-fr-540.jpg"}}" srcset="{{asset "img/app-fiche-fr-360.jpg"}} 360w, {{asset "img/app-fiche-fr-540.jpg"}} 540w" sizes="(min-width: 60rem) 12rem, 11rem" width="540" height="1008" loading="lazy" decoding="async" alt="Fiche d'un profil fictif, « Noa, 27 », à moins de 1 km, avec une envie en commun et une réponse à une question."></picture>
+          <figcaption>Une fiche : une réponse, une envie en commun</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="tel">
+          <picture><source type="image/webp" srcset="{{asset "img/app-envie-fr-360.webp"}} 360w, {{asset "img/app-envie-fr-540.webp"}} 540w" sizes="(min-width: 60rem) 12rem, 11rem"><img src="{{asset "img/app-envie-fr-540.jpg"}}" srcset="{{asset "img/app-envie-fr-360.jpg"}} 360w, {{asset "img/app-envie-fr-540.jpg"}} 540w" sizes="(min-width: 60rem) 12rem, 11rem" width="540" height="1008" loading="lazy" decoding="async" alt="Écran « Mon envie » : choix d'activités et d'un moment."></picture>
+          <figcaption>Mon envie : ce que tu as envie de faire</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="tel">
+          <picture><source type="image/webp" srcset="{{asset "img/app-prive-fr-360.webp"}} 360w, {{asset "img/app-prive-fr-540.webp"}} 540w" sizes="(min-width: 60rem) 12rem, 11rem"><img src="{{asset "img/app-prive-fr-540.jpg"}}" srcset="{{asset "img/app-prive-fr-360.jpg"}} 360w, {{asset "img/app-prive-fr-540.jpg"}} 540w" sizes="(min-width: 60rem) 12rem, 11rem" width="540" height="1008" loading="lazy" decoding="async" alt="Écran des réglages de discrétion : mode invisible, masquer ma distance, visiter discrètement."></picture>
+          <figcaption>Vie privée : distance masquée, mode invisible</figcaption>
+        </figure>
+      </li>
+    </ul>
+  </div>
+  <p class="note">Écrans de l'application, profils fictifs. L'interface peut évoluer pendant la bêta.</p>
+</section>
+
+<section id="etapes-courtes">
+  <h2>Comment ça marche</h2>
+  <ol class="courtes">
+    <li>Installe la version de test{{if or $ios $android}}, depuis le bloc « Essayer la version de test » ci-dessus{{end}}.</li>
+    <li>Crée ton profil. L'application est réservée aux personnes de 18 ans et plus.</li>
+    <li>Explore ton ciel, dis ton envie du moment, puis aborde quelqu'un à partir de ce qui te parle.</li>
+  </ol>
+  <p>Pour le détail : <a href="{{page "how"}}">comment ça marche</a> et les <a href="{{page "faq"}}">questions fréquentes</a>.</p>
+</section>
+
+<section id="illustration">
   <figure class="visuel">
-    <img src="{{asset "img/visuel-1600.jpg"}}" srcset="{{asset "img/visuel-800.jpg"}} 800w, {{asset "img/visuel-1600.jpg"}} 1600w" sizes="(min-width: 66rem) 64rem, 100vw" width="1600" height="900" alt="Deux silhouettes de dos, assises sur un rocher, regardent la Terre et un ciel étoilé.">
+    <picture><source type="image/webp" srcset="{{asset "img/visuel-800.webp"}} 800w, {{asset "img/visuel-1600.webp"}} 1600w" sizes="(min-width: 66rem) 64rem, 100vw"><img src="{{asset "img/visuel-1600.jpg"}}" srcset="{{asset "img/visuel-800.jpg"}} 800w, {{asset "img/visuel-1600.jpg"}} 1600w" sizes="(min-width: 66rem) 64rem, 100vw" loading="lazy" decoding="async" width="1600" height="900" alt="Deux silhouettes de dos, assises sur un rocher, regardent la Terre et un ciel étoilé."></picture>
     <figcaption>Image d'illustration générée par IA.</figcaption>
   </figure>
 </section>
@@ -168,7 +246,7 @@
     {{- end}}
     <li>Les photos en maillot de bain ou torse nu sont admises, y compris sur le profil, à condition que la poitrine féminine soit couverte : une poitrine féminine nue est de la nudité. La nudité et le contenu sexuellement explicite sont <a href="{{page "terms"}}#sexuel">interdits partout</a> : profil, photos{{if on "photos_privees"}} publiques et privées, albums{{end}}, {{if on "build7_distribue"}}signaux{{else}}messages{{end}} et {{if on "build4_distribue"}}astres{{else}}signaux{{end}}, même entre adultes et même sur demande.{{if on "photos_privees"}} Les photos privées n'étant pas contrôlées avant l'envoi, la règle y est appliquée à la suite d'un signalement.{{end}}</li>
     <li>Les décisions de modération sont motivées et peuvent être contestées.</li>
-    <li>Le service est interdit aux moins de 18 ans. Pendant la bêta, l'âge est calculé à partir de la date de naissance déclarée : aucune vérification externe n'est encore en place.</li>
+    <li>Le service est interdit aux moins de 18 ans. {{if on "verif_age_manuelle_deployee"}}L'âge vient de la date de naissance saisie à l'inscription ; notre équipe peut le vérifier à la main en cas de signalement ou de doute.{{else}}Pendant la bêta, l'âge est calculé à partir de la date de naissance déclarée : aucune vérification externe n'est encore en place.{{end}}</li>
   </ul>
   <p>Aucune application ne peut garantir qui se trouve en face de toi. Reste prudent, surtout avant un premier rendez-vous. <a href="{{page "safety"}}">Lire nos conseils de sécurité</a>.</p>
 </section>

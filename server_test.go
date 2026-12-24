@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -54,7 +55,7 @@ func TestPublicAddresses(t *testing.T) {
 			}
 		}
 	}
-	for _, p := range []string{"/robots.txt", "/favicon.ico", "/static/style.css", "/static/fonts/Jost-Variable.ttf",
+	for _, p := range []string{"/robots.txt", "/favicon.ico", "/static/style.css", "/static/fonts/Jost-Variable-latin.woff2",
 		"/static/fonts/OFL.txt", "/static/img/partage.jpg", "/static/img/icone.svg"} {
 		if r := do(h, "GET", p, nil); r.StatusCode != 200 {
 			t.Errorf("%s : %d", p, r.StatusCode)
@@ -213,7 +214,13 @@ func TestSitemapAndRobots(t *testing.T) {
 	if err := xml.Unmarshal([]byte(raw), &set); err != nil {
 		t.Fatal(err)
 	}
-	if len(set.URLs) != len(pageDefs)*len(languages) {
+	live := 0
+	for _, p := range pageDefs {
+		if !p.isArchive() {
+			live++
+		}
+	}
+	if len(set.URLs) != live*len(languages) {
 		t.Errorf("%d adresses dans le plan du site", len(set.URLs))
 	}
 	for _, u := range set.URLs {
@@ -223,5 +230,61 @@ func TestSitemapAndRobots(t *testing.T) {
 	}
 	if robots := body(t, do(h, "GET", "/robots.txt", nil)); !strings.Contains(robots, "Sitemap: https://proximas.be/sitemap.xml") {
 		t.Errorf("robots.txt : %s", robots)
+	}
+}
+
+// Référencement : archives hors index, données structurées valides, FAQ identique au texte visible.
+func TestSearchEngineMarkup(t *testing.T) {
+	h, _ := testHandler(t)
+	ldRe := regexp.MustCompile(`(?s)<script type="application/ld\+json">(.*?)</script>`)
+	for _, p := range pageDefs {
+		for _, lang := range languages {
+			page := body(t, do(h, "GET", p.paths[lang], nil))
+			robots := `content="index, follow, max-image-preview:large"`
+			if p.isArchive() {
+				robots = `content="noindex, follow"`
+			}
+			if !strings.Contains(page, `name="robots" `+robots) {
+				t.Errorf("%s : balise robots attendue %s", p.paths[lang], robots)
+			}
+			m := ldRe.FindStringSubmatch(page)
+			if p.isArchive() {
+				if m != nil {
+					t.Errorf("%s : archive avec données structurées", p.paths[lang])
+				}
+				continue
+			}
+			if m == nil {
+				t.Errorf("%s : pas de données structurées", p.paths[lang])
+				continue
+			}
+			var doc struct {
+				Graph []map[string]any `json:"@graph"`
+			}
+			if err := json.Unmarshal([]byte(m[1]), &doc); err != nil || len(doc.Graph) == 0 {
+				t.Errorf("%s : JSON-LD invalide : %v", p.paths[lang], err)
+			}
+			if p.id == "faq" {
+				visible := strings.Count(page, `<details class="faq"`)
+				found := 0
+				for _, n := range doc.Graph {
+					if n["@type"] == "FAQPage" {
+						found = len(n["mainEntity"].([]any))
+					}
+				}
+				if visible == 0 || found != visible {
+					t.Errorf("%s : %d questions visibles, %d dans le JSON-LD", p.paths[lang], visible, found)
+				}
+			}
+			for _, want := range []string{`name="twitter:title"`, `name="twitter:image"`, `property="og:image:width" content="1200"`} {
+				if !strings.Contains(page, want) {
+					t.Errorf("%s : %s absent", p.paths[lang], want)
+				}
+			}
+		}
+	}
+	sm := body(t, do(h, "GET", "/sitemap.xml", nil))
+	if strings.Contains(sm, "/version-") {
+		t.Error("plan du site : une archive y figure")
 	}
 }

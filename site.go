@@ -12,6 +12,7 @@ import (
 	"html/template"
 	"io/fs"
 	"path"
+	"regexp"
 	"strings"
 	"time"
 )
@@ -20,7 +21,7 @@ import (
 type pageDef struct {
 	id    string
 	paths map[string]string
-	legal bool   // bandeau « brouillon, à valider par un juriste » et date des textes
+	legal bool   // note sur les langues et date des textes
 	date  string // date figée : version archivée, ou page qui ne change pas avec les autres (vide : date_textes)
 	text  bool   // page de texte (colonne étroite) qui n'est pas un texte légal
 }
@@ -28,13 +29,15 @@ type pageDef struct {
 // pageDefs : les adresses françaises sont utilisées par l'application et les magasins : ne pas les changer.
 var pageDefs = []pageDef{
 	{id: "home", paths: map[string]string{"fr": "/", "en": "/en/"}},
+	{id: "how", text: true, paths: map[string]string{"fr": "/comment-ca-marche", "en": "/en/how-it-works"}},
+	{id: "faq", text: true, paths: map[string]string{"fr": "/faq", "en": "/en/faq"}},
 	{id: "tester", text: true, paths: map[string]string{"fr": "/devenir-testeur", "en": "/en/become-a-tester"}},
 	{id: "safety", legal: true, paths: map[string]string{"fr": "/securite", "en": "/en/safety"}},
 	{id: "privacy", legal: true, paths: map[string]string{"fr": "/confidentialite", "en": "/en/privacy"}},
 	// Normes de sécurité des enfants (exigence de Google Play) : adresse stable, donnée à la Play Console. Date propre à la page.
-	{id: "child-safety", legal: true, date: "2026-12-07", paths: map[string]string{"fr": "/securite-enfants", "en": "/en/child-safety"}},
+	{id: "child-safety", legal: true, date: "2026-12-09", paths: map[string]string{"fr": "/securite-enfants", "en": "/en/child-safety"}},
 	// Conditions : date de leur dernier changement, à mettre à jour ici avec le texte (date_textes ne les concerne pas).
-	{id: "terms", legal: true, date: "2026-12-08", paths: map[string]string{"fr": "/conditions", "en": "/en/terms"}},
+	{id: "terms", legal: true, date: "2026-12-24", paths: map[string]string{"fr": "/conditions", "en": "/en/terms"}},
 	// Archives : texte figé (content/<langue>/<id>.html), jamais modifié après publication.
 	{id: "terms-v1", legal: true, date: "2026-11-26", paths: map[string]string{"fr": "/conditions/version-1", "en": "/en/terms/version-1"}},
 	{id: "terms-v2", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/conditions/version-2", "en": "/en/terms/version-2"}},
@@ -42,6 +45,8 @@ var pageDefs = []pageDef{
 	{id: "terms-v4", legal: true, date: "2026-12-04", paths: map[string]string{"fr": "/conditions/version-4", "en": "/en/terms/version-4"}},
 	{id: "terms-v5", legal: true, date: "2026-12-07", paths: map[string]string{"fr": "/conditions/version-5", "en": "/en/terms/version-5"}},
 	{id: "terms-v6", legal: true, date: "2026-12-08", paths: map[string]string{"fr": "/conditions/version-6", "en": "/en/terms/version-6"}},
+	{id: "terms-v7", legal: true, date: "2026-12-08", paths: map[string]string{"fr": "/conditions/version-7", "en": "/en/terms/version-7"}},
+	{id: "terms-v8", legal: true, date: "2026-12-09", paths: map[string]string{"fr": "/conditions/version-8", "en": "/en/terms/version-8"}},
 	{id: "privacy-v1", legal: true, date: "2026-11-26", paths: map[string]string{"fr": "/confidentialite/version-1", "en": "/en/privacy/version-1"}},
 	{id: "privacy-v2", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/confidentialite/version-2", "en": "/en/privacy/version-2"}},
 	{id: "privacy-v3", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/confidentialite/version-3", "en": "/en/privacy/version-3"}},
@@ -53,6 +58,8 @@ var pageDefs = []pageDef{
 	{id: "privacy-v9", legal: true, date: "2026-12-05", paths: map[string]string{"fr": "/confidentialite/version-9", "en": "/en/privacy/version-9"}},
 	{id: "privacy-v10", legal: true, date: "2026-12-07", paths: map[string]string{"fr": "/confidentialite/version-10", "en": "/en/privacy/version-10"}},
 	{id: "privacy-v11", legal: true, date: "2026-12-08", paths: map[string]string{"fr": "/confidentialite/version-11", "en": "/en/privacy/version-11"}},
+	{id: "privacy-v12", legal: true, date: "2026-12-08", paths: map[string]string{"fr": "/confidentialite/version-12", "en": "/en/privacy/version-12"}},
+	{id: "privacy-v13", legal: true, date: "2026-12-09", paths: map[string]string{"fr": "/confidentialite/version-13", "en": "/en/privacy/version-13"}},
 	{id: "safety-v1", legal: true, date: "2026-11-27", paths: map[string]string{"fr": "/securite/version-1", "en": "/en/safety/version-1"}},
 	{id: "safety-v2", legal: true, date: "2026-11-29", paths: map[string]string{"fr": "/securite/version-2", "en": "/en/safety/version-2"}},
 	{id: "safety-v3", legal: true, date: "2026-12-01", paths: map[string]string{"fr": "/securite/version-3", "en": "/en/safety/version-3"}},
@@ -61,6 +68,7 @@ var pageDefs = []pageDef{
 	{id: "safety-v6", legal: true, date: "2026-12-04", paths: map[string]string{"fr": "/securite/version-6", "en": "/en/safety/version-6"}},
 	{id: "safety-v7", legal: true, date: "2026-12-05", paths: map[string]string{"fr": "/securite/version-7", "en": "/en/safety/version-7"}},
 	{id: "safety-v8", legal: true, date: "2026-12-07", paths: map[string]string{"fr": "/securite/version-8", "en": "/en/safety/version-8"}},
+	{id: "safety-v9", legal: true, date: "2026-12-09", paths: map[string]string{"fr": "/securite/version-9", "en": "/en/safety/version-9"}},
 	{id: "deletion", legal: true, paths: map[string]string{"fr": "/suppression-compte", "en": "/en/account-deletion"}},
 	{id: "contact", legal: true, paths: map[string]string{"fr": "/contact", "en": "/en/contact"}},
 	{id: "legal", legal: true, paths: map[string]string{"fr": "/mentions-legales", "en": "/en/legal-notice"}},
@@ -68,12 +76,18 @@ var pageDefs = []pageDef{
 
 const notFoundID = "404"
 
+// archiveRe : identifiant d'une version archivée (privacy-v3, terms-v8...).
+var archiveRe = regexp.MustCompile(`-v\d+$`)
+
+// isArchive : une archive reste consultable mais ne doit pas concurrencer la page en vigueur (noindex, hors plan du site).
+func (p pageDef) isArchive() bool { return archiveRe.MatchString(p.id) }
+
 // defaultAlternate : langue proposée aux moteurs de recherche pour les autres langues (hreflang x-default).
 const defaultAlternate = "en"
 
 var (
-	mainNav   = []string{"home", "tester", "safety", "privacy", "contact"}
-	footerNav = []string{"legal", "privacy", "terms", "deletion", "safety", "child-safety", "contact", "tester"}
+	mainNav   = []string{"home", "how", "faq", "tester", "safety", "contact"}
+	footerNav = []string{"legal", "how", "faq", "privacy", "terms", "deletion", "safety", "child-safety", "contact", "tester"}
 )
 
 // aliases : adresses anciennes ou approchantes, redirigées (301).
@@ -89,12 +103,13 @@ var aliases = map[string]string{
 }
 
 var contentTypes = map[string]string{
-	".css": "text/css; charset=utf-8",
-	".png": "image/png",
-	".jpg": "image/jpeg",
-	".svg": "image/svg+xml",
-	".ttf": "font/ttf",
-	".txt": "text/plain; charset=utf-8",
+	".css":   "text/css; charset=utf-8",
+	".png":   "image/png",
+	".jpg":   "image/jpeg",
+	".svg":   "image/svg+xml",
+	".woff2": "font/woff2",
+	".webp":  "image/webp",
+	".txt":   "text/plain; charset=utf-8",
 }
 
 var months = map[string][]string{
@@ -145,6 +160,8 @@ type view struct {
 	Alternates                  []alternate
 	MainNav, FooterNav          []navItem
 	Legal, NotFound, Narrow     bool
+	NoIndex                     bool
+	JSONLD                      template.JS
 }
 
 const (
@@ -159,7 +176,7 @@ func newResource(body []byte, ctype, cache string) *resource {
 	sum := sha256.Sum256(body)
 	r := &resource{body: body, ctype: ctype, cache: cache, version: hex.EncodeToString(sum[:6])}
 	r.etag = `W/"` + hex.EncodeToString(sum[:12]) + `"`
-	if !strings.HasPrefix(ctype, "image/png") && !strings.HasPrefix(ctype, "image/jpeg") {
+	if !strings.HasPrefix(ctype, "image/png") && !strings.HasPrefix(ctype, "image/jpeg") && !strings.HasPrefix(ctype, "image/webp") && ctype != "font/woff2" {
 		var b bytes.Buffer
 		zw, _ := gzip.NewWriterLevel(&b, gzip.BestCompression)
 		_, _ = zw.Write(body)
@@ -362,7 +379,7 @@ func (s *Site) render(fsys fs.FS, layout, lang string, p pageDef) ([]byte, error
 		return nil, err
 	}
 	v := view{
-		Lang: lang, OtherLang: other, Legal: p.legal, NotFound: p.id == notFoundID, Narrow: p.legal || p.text,
+		Lang: lang, OtherLang: other, Legal: p.legal, NotFound: p.id == notFoundID, Narrow: p.legal || p.text, NoIndex: p.isArchive(),
 		DateISO:    iso,
 		Date:       longDate(lang, date),
 		ShareImage: base + "/static/img/partage.jpg",
@@ -406,6 +423,16 @@ func (s *Site) render(fsys fs.FS, layout, lang string, p pageDef) ([]byte, error
 		return nil, err
 	}
 
+	if !v.NotFound && !p.isArchive() {
+		var body bytes.Buffer
+		if err := t.ExecuteTemplate(&body, "content", v); err != nil {
+			return nil, fmt.Errorf("%s : %w", name, err)
+		}
+		if v.JSONLD, err = s.structuredData(lang, p, v, body.String()); err != nil {
+			return nil, fmt.Errorf("%s : %w", name, err)
+		}
+	}
+
 	var out bytes.Buffer
 	if err := t.ExecuteTemplate(&out, "layout", v); err != nil {
 		return nil, fmt.Errorf("%s : %w", name, err)
@@ -424,6 +451,9 @@ func (s *Site) sitemap() []byte {
 	b.WriteString(xml.Header)
 	b.WriteString(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">` + "\n")
 	for _, p := range pageDefs {
+		if p.isArchive() {
+			continue
+		}
 		for _, lang := range languages {
 			fmt.Fprintf(&b, "  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n", esc(base+p.paths[lang]), esc(s.pageDate(p)))
 			for _, l := range languages {

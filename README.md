@@ -2,13 +2,15 @@
 
 Site de présentation de ProximaS (application de rencontres de proximité, 18+) : une page d'accueil, une page « Devenir testeur » et les pages légales, en français et en anglais. Petit serveur Go (bibliothèque standard seulement) qui rend toutes les pages au démarrage et les sert depuis la mémoire. Ni base de données, ni secret, ni script, ni cookie, ni ressource externe.
 
-Tous les textes légaux sont des **brouillons à valider par un juriste**.
+Les textes légaux sont **validés par un juriste** (décision du propriétaire, 09/12/2026) : plus aucune mention « brouillon » ni « à valider ». Ils doivent toujours décrire le fonctionnement réel de l'application.
 
 ## Pages
 
 | Page | Français | Anglais |
 |---|---|---|
 | Présentation | `/` | `/en/` |
+| Comment ça marche | `/comment-ca-marche` | `/en/how-it-works` |
+| FAQ | `/faq` | `/en/faq` |
 | Devenir testeur | `/devenir-testeur` | `/en/become-a-tester` |
 | Sécurité | `/securite` | `/en/safety` |
 | Normes de sécurité des enfants (Google Play) | `/securite-enfants` | `/en/child-safety` |
@@ -42,8 +44,20 @@ Tous les textes légaux sont des **brouillons à valider par un juriste**.
 | Archive : conditions du 08/12 avant la mise à jour sur les astres | `/conditions/version-6` | `/en/terms/version-6` |
 | Archive : confidentialité du 08/12 avant la mise à jour sur les astres | `/confidentialite/version-11` | `/en/privacy/version-11` |
 | Archive : sécurité du 07/12 avant la mise à jour sur les astres | `/securite/version-8` | `/en/safety/version-8` |
+| Archive : conditions du 08/12 avant le retrait des mentions « brouillon » | `/conditions/version-7` | `/en/terms/version-7` |
+| Archive : confidentialité du 08/12 avant le retrait des mentions « brouillon » | `/confidentialite/version-12` | `/en/privacy/version-12` |
+| Archive : conditions du 09/12 avant la vérification de l'âge à la main | `/conditions/version-8` | `/en/terms/version-8` |
+| Archive : confidentialité du 09/12 avant la vérification de l'âge à la main | `/confidentialite/version-13` | `/en/privacy/version-13` |
+| Archive : sécurité du 09/12 avant la vérification de l'âge à la main | `/securite/version-9` | `/en/safety/version-9` |
 
 Aussi : `/app-ads.txt` (ligne de l'éditeur AdMob, fichier `static/app-ads.txt`), 404 dans les deux langues, `/robots.txt`, `/sitemap.xml`, `/api/health`. Les adresses françaises sont utilisées par l'application et les magasins : **ne pas les changer**. Aucune redirection selon la langue ou le pays du visiteur.
+
+## Référencement (SEO) : ce qui est en place
+
+- Chaque page : `title` et description uniques, `canonical`, `hreflang` fr / en / x-default (réciproques), Open Graph et Twitter (image 1200 x 630), `robots` `index, follow, max-image-preview:large`. Les archives (`-vN`) : `noindex, follow`, absentes du plan du site.
+- Données structurées JSON-LD (`seo.go`, blocs `application/ld+json` : des données, pas des scripts exécutables) : Organization et WebSite (accueil), BreadcrumbList (pages intérieures), FAQPage (page FAQ, générée à partir des questions visibles : `<details class="faq">` avec `<summary>` et `<div class="rep">`). Pas de MobileApplication tant que l'application n'est dans aucun magasin. `TestSearchEngineMarkup` vérifie le tout.
+- Images : JPEG en repli et WebP dans `<picture>` (accueil). Régénérer les WebP après un changement de capture : `python -c "from PIL import Image; import glob; [Image.open(f).convert('RGB').save(f[:-4]+'.webp','WEBP',quality=80,method=6) for f in glob.glob('static/img/app-*.jpg')+glob.glob('static/img/visuel-*.jpg')]"`. Police : sous-ensemble latin en WOFF2 (`fonttools`, `pyftsubset`), préchargée.
+- Pages de contenu : `how` (comment ça marche) et `faq`. Toute question de la FAQ doit rester vraie : la relire quand l'application change. La version web (`app.proximas.be`) est `noindex` de son côté : ne jamais la mettre dans le plan du site.
 
 ## Commandes
 
@@ -63,9 +77,18 @@ Sans make : `go run . serve` (avec `LISTEN_ADDR=127.0.0.1:8098`), `go run . cham
 
 Les liens `lien_groupe_google` et `lien_testflight` font apparaître sur l'accueil les boutons « Devenir testeur » (et le statut passe de « Bêta fermée » à « Bêta en cours »). La page « Devenir testeur » montre les deux étapes Android seulement si `lien_groupe_google` **et** `lien_test_play` sont remplis, et le bloc iPhone avec lien seulement si `lien_testflight` l'est (la confidentialité décrit alors aussi le test par TestFlight). Aucun formulaire : tout se passe chez Google ou Apple.
 
+Accueil « page d'app » (lot 1 du plan `PLAN-utilisateurs-apple.md`, 19/12/2026) : bloc « Essayer la version de test » à deux boutons, chacun présent seulement si son lien est rempli. « Tester sur iPhone » mène à `lien_testflight` (texte : version de test via TestFlight, pas encore sur l'App Store, sans date) ; « Tester sur Android » mène à `/devenir-testeur#android` (il faut d'abord rejoindre le groupe Google) et exige `lien_groupe_google` **et** `lien_test_play`. Aucun badge de magasin, aucun compteur, aucun script. L'aperçu (4 captures, `static/img/app-*-{fr,en}-{360,540}.jpg`) vient de `ProximaS/design/stores/captures{,-en}/iphone-6.3` (profils fictifs), recadrées sans la barre d'onglets ni les boutons dont le libellé a changé depuis le 26/11 ; à régénérer avec `generer.py` quand l'interface aura évolué. La page des testeurs décrit le parcours TestFlight en quatre étapes. La version web (§13 du plan) n'a pas de bouton.
+
 Le réglage `periode_de_test` (« oui » tant que la période de test est ouverte au back-office de ProximaS) commande la présentation du badge « Première étoile » sur l'accueil et la page des testeurs, avec `build5_distribue = oui` ; le passer à « non » le jour où la période est fermée (`docs/MISE_EN_LIGNE.md`).
 
 Le réglage `connexion_google_apple` (« non » par défaut, refusé sans `build4_distribue = oui`) dit que la connexion avec Google ou Apple est réellement proposée : l'accueil la cite alors, et la confidentialité, la sécurité, la suppression et le contact cessent de la décrire « quand l'application la propose ».
+### Version web (navigateur) : activer et désactiver
+
+Réglage `lien_version_web` de `site.conf` (adresse https complète, par exemple `https://app.proximas.be`). **Vide = rien ne s'affiche** (actif depuis le 24/12/2026) : ni le bouton « Ouvrir la version web » (accueil, dans le bloc « Essayer la version de test », et section « Dans ton navigateur » de la page des testeurs), ni les passages propres au navigateur de la confidentialité (§ « Version web », cookies de session `px_at`/`px_rt`, `sessionStorage`, appareil partagé, position, photos), des conditions (§ 2) et de leurs « Changements ». Aucun traceur, aucun badge de magasin, aucune mention d'Apple ni de refus. Test : `TestWebVersionFollowsLink`.
+
+- **Activée le 24/12/2026** (`lien_version_web = https://app.proximas.be`, dates des textes au 24/12). Pas de nouvelle archive : les textes précédents (v12, v13, `terms-v7`, `terms-v8`) couvrent l'état en ligne et l'état prêt avant ce lot. Procédure d'origine : **activer** (seulement après la décision du propriétaire, quand `WEB_APP_ORIGIN` est renseigné côté API et que `app.proximas.be` répond) : 1. archiver les versions actuelles de la confidentialité et des conditions (copie dans `content/*/privacy-v14.html` et `terms-v9.html`, entrées dans `site.go`, lignes de la table des pages ci-dessus : même méthode que pour les versions précédentes) ; 2. remplir `lien_version_web` ; 3. mettre `date_textes` (et la date des conditions dans `site.go`) à la date du jour ; 4. `make test`, commit, push, `deploy/build-prod.sh`. Les ajouts portent la mention « à valider par un juriste » : la retirer quand il les a validés. Publier le site en même temps que l'ouverture de l'API.
+- **Désactiver** : vider `lien_version_web`, redéployer. Tout disparaît (les archives restent consultables).
+
 
 ## Modifier un texte
 
@@ -77,7 +100,7 @@ content/
   en/<page>.html       la même page en anglais : mêmes sections, mêmes balises, mêmes identifiants
 ```
 
-Règle : toute modification se fait dans les deux langues, avec la même structure. `go test` échoue si une page ou un texte manque dans une langue, si le nombre de paragraphes ou d'éléments de liste diffère, si les liens ne mènent pas aux mêmes pages ou si les nombres (durées, limites) ne sont pas les mêmes dans une section. Les tests rejouent ces contrôles avec plusieurs états de `site.conf`. La version française fait foi (mention affichée, à valider). Après un changement de texte légal : mettre à jour `date_textes`. Les conditions ont leur propre date, figée dans `site.go` (`pageDefs`) : la changer avec leur texte. Les archives sont des copies figées du HTML publié ; leurs liens vers des sections mobiles renvoient à l'archive de la même époque.
+Règle : toute modification se fait dans les deux langues, avec la même structure. `go test` échoue si une page ou un texte manque dans une langue, si le nombre de paragraphes ou d'éléments de liste diffère, si les liens ne mènent pas aux mêmes pages ou si les nombres (durées, limites) ne sont pas les mêmes dans une section. Les tests rejouent ces contrôles avec plusieurs états de `site.conf`. La version française fait foi (mention affichée en haut des pages légales). Après un changement de texte légal : mettre à jour `date_textes`. Les conditions ont leur propre date, figée dans `site.go` (`pageDefs`) : la changer avec leur texte. Les archives sont des copies figées du HTML publié ; leurs liens vers des sections mobiles renvoient à l'archive de la même époque.
 
 Fonctions utiles dans les pages : `{{champ "editeur_bce"}}` (valeur ou « [À REMPLIR] »), `{{val "..."}}`, `{{on "..."}}`, `{{mail}}`, `{{page "privacy"}}`, `{{asset "img/..."}}`, `{{t "..."}}`.
 
@@ -120,7 +143,7 @@ Ordre de Mon ciel et « Masquer ma distance » (textes du 08/12, ProximaS base `
 | `img/visuel-800.jpg`, `visuel-1600.jpg`, `partage.jpg` | `marque/visuel-couple-hd.png` | image générée par IA, publication autorisée par le propriétaire ; mention « générée par IA » affichée ; personnes jamais présentées comme des utilisateurs |
 | `img/icone.svg`, `icone-96.png`, `icone-180.png`, `favicon-32.png` | `marque/icone.svg`, `icone-1024.png` | icône redessinée à partir d'une planche générée par IA |
 | `img/maquette-envie.png` | `ecrans/07-Envie.png` | maquette, sans personne ni donnée ; légendée comme maquette |
-| `fonts/Jost-Variable.ttf` | police de l'application | SIL Open Font License 1.1 (`fonts/OFL.txt`, publié et crédité) |
+| `fonts/Jost-Variable-latin.woff2` | police de l'application (Jost variable, sous-ensemble latin en WOFF2 : texte intact, licence inchangée, pas de nom réservé) | SIL Open Font License 1.1 (`fonts/OFL.txt`, publié et crédité) |
 
 ## Technique
 

@@ -10,6 +10,11 @@
 {{- if .NotFound}}
 <meta name="robots" content="noindex">
 {{- else}}
+{{- if .NoIndex}}
+<meta name="robots" content="noindex, follow">
+{{- else}}
+<meta name="robots" content="index, follow, max-image-preview:large">
+{{- end}}
 <link rel="canonical" href="{{.Canonical}}">
 {{- range .Alternates}}
 <link rel="alternate" hreflang="{{.Lang}}" href="{{.URL}}">
@@ -24,13 +29,22 @@
 <meta property="og:image" content="{{.ShareImage}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="{{t "og.image_alt"}}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{.Title}}">
+<meta name="twitter:description" content="{{.Description}}">
+<meta name="twitter:image" content="{{.ShareImage}}">
+<meta name="twitter:image:alt" content="{{t "og.image_alt"}}">
 {{- end}}
 <link rel="icon" href="{{asset "img/favicon-32.png"}}" sizes="32x32" type="image/png">
 <link rel="icon" href="{{asset "img/icone.svg"}}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{asset "img/icone-180.png"}}">
+<link rel="preload" href="{{asset "fonts/Jost-Variable-latin.woff2"}}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{asset "style.css"}}">
+{{- if .JSONLD}}
+<script type="application/ld+json">{{.JSONLD}}</script>
+{{- end}}
 </head>
 <body>
 {{emailOff}}
@@ -50,7 +64,7 @@
 </header>
 <main id="contenu" class="wrap{{if .Narrow}} doc{{end}}" tabindex="-1">
 {{- if .Legal}}
-<p class="draft"><strong>{{t "draft.title"}}</strong> {{t "draft.text"}}</p>
+<p class="langnote">{{t "langnote.text"}}</p>
 {{- end}}
 {{template "content" .}}
 {{- if .Legal}}

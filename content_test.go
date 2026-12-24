@@ -66,7 +66,7 @@ func variants(t *testing.T) map[string]*Config {
 		m["date_textes"] = "2026-11-26"
 		m["contact_email"] = "contact@proximas.be"
 	}
-	for _, k := range []string{"lien_groupe_google", "lien_test_play", "lien_testflight", "suppression_web_url"} {
+	for _, k := range []string{"lien_groupe_google", "lien_test_play", "lien_testflight", "lien_version_web", "suppression_web_url"} {
 		full[k] = "https://exemple.invalid/" + k
 	}
 	dpoNone := map[string]string{"dpo": "aucun", "lot5_serveur_deploye": "oui"}
@@ -277,8 +277,10 @@ func TestLanguagesStaySynchronized(t *testing.T) {
 	}
 }
 
+var scriptRe = regexp.MustCompile(`(?i)<script[^>]*>`)
+
 func TestPagesAreSoundAndSelfContained(t *testing.T) {
-	external := regexp.MustCompile(`(?i)(<script|<iframe|<form|<object|<embed|\sstyle="|\son[a-z]+="|\ssrc="(https?:)?//|\ssrcset="(https?:)?//|<link rel="(stylesheet|icon|preload|preconnect|dns-prefetch)[^>]*href="(https?:)?//)`)
+	external := regexp.MustCompile(`(?i)(<iframe|<form|<object|<embed|\sstyle="|\son[a-z]+="|\ssrc="(https?:)?//|\ssrcset="(https?:)?//|<link rel="(stylesheet|icon|preload|preconnect|dns-prefetch)[^>]*href="(https?:)?//)`)
 	imgRe := regexp.MustCompile(`<img\b[^>]*>`)
 	srcRe := regexp.MustCompile(`\s(?:src|href)="(/static/[^"?]*)`)
 	for name, c := range variants(t) {
@@ -305,6 +307,11 @@ func TestPagesAreSoundAndSelfContained(t *testing.T) {
 				}
 				if n := strings.Count(page, "<h1"); n != 1 {
 					t.Errorf("%s : %d titres h1", where, n)
+				}
+				for _, tag := range scriptRe.FindAllString(page, -1) {
+					if tag != `<script type="application/ld+json">` {
+						t.Errorf("%s : script exécutable interdit : %s", where, tag)
+					}
 				}
 				if m := external.FindString(page); m != "" {
 					t.Errorf("%s : contenu interdit par la CSP ou ressource externe : %s", where, m)
@@ -346,10 +353,10 @@ func TestPagesAreSoundAndSelfContained(t *testing.T) {
 						t.Errorf("%s : lien interne cassé : %s", where, href)
 					}
 				}
-				draft := strings.Contains(page, `class="draft"`)
+				draft := strings.Contains(page, `class="langnote"`)
 				p, _ := pageByID(id)
 				if draft != p.legal {
-					t.Errorf("%s : bandeau brouillon = %v", where, draft)
+					t.Errorf("%s : note de langue = %v", where, draft)
 				}
 			}
 		}
@@ -473,8 +480,8 @@ func TestTextsFollowConfiguration(t *testing.T) {
 	both := build(t, load(t, map[string]string{"build3_distribue": "oui", "lien_testflight": "https://exemple.invalid/tf"}))
 	notYet := build(t, load(t, map[string]string{"build3_distribue": "non", "build4_distribue": "non", "lien_testflight": ""}))
 	for lang, w := range map[string][5]string{
-		"fr": {"et sur iPhone", "iPhone n'est pas encore proposée", "le build 3 de", "le build 4 de", "pas encore proposée"},
-		"en": {"Android and iPhone", "iPhone version is not offered", "build 3 of the app is distributed", "build 4 of the app is distributed", "not offered"},
+		"fr": {"et sur iPhone", "iPhone n'est pas encore proposée", "l'application est distribuée aux testeurs sur Android", "l'application est distribuée aux testeurs sur Android", "pas encore proposée"},
+		"en": {"Android and iPhone", "iPhone version is not offered", "the app is distributed to testers on Android", "the app is distributed to testers on Android", "not offered"},
 	} {
 		for _, s := range []*Site{androidOnly, android4, notYet} {
 			check(s, lang, "home", w[0], false)
@@ -565,7 +572,7 @@ func TestTextsFollowConfiguration(t *testing.T) {
 	check(before, "fr", "home", "Un signal, puis une conversation", true)
 	check(before, "en", "home", "A signal, then a conversation", true)
 	// Les conditions gardent la date de leur dernier changement.
-	check(now, "fr", "terms", `datetime="2026-12-08"`, true)
+	check(now, "fr", "terms", `datetime="2026-12-24"`, true)
 	// L'outil de test « Voir tout le monde » est décrit dans la confidentialité (04/12), jamais mis en avant sur
 	// l'accueil ni la page des testeurs.
 	for _, s := range []*Site{off, on} {
@@ -671,6 +678,7 @@ func TestBuild5FollowsConfiguration(t *testing.T) {
 	before := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "non"}))
 	// Vocabulaire d'avant le build 7 : l'accueil dit ensuite « signal écrit » et « quitter l'astre ».
 	after := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui", "build7_distribue": "non"}))
+	afterAll := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui", "build6_distribue": "oui", "build7_distribue": "oui", "build8_distribue": "oui"}))
 	build7 := build(t, load(t, map[string]string{"build3_distribue": "oui", "build4_distribue": "oui", "build5_distribue": "oui", "build6_distribue": "oui", "build7_distribue": "oui"}))
 	has := func(s *Site, lang, id, needle string, want bool) {
 		t.Helper()
@@ -692,10 +700,10 @@ func TestBuild5FollowsConfiguration(t *testing.T) {
 		home                          []string
 		current                       [2]string
 	}{
-		"fr": {"5 nouvelles personnes", "build 5, pas encore distribué", "Constellation éteinte", "2 propositions par compte sur 7 jours",
+		"fr": {"5 nouvelles personnes", "pas encore distribué", "Constellation éteinte", "2 propositions par compte sur 7 jours",
 			[]string{"modifier un message écrit pendant 10 minutes", "clore une conversation sans rien envoyer", "La carte d'une personne"},
 			[2]string{"/confidentialite", "/securite"}},
-		"en": {"5 new people", "build 5, not yet distributed", "Extinguished constellation", "2 suggestions per account over 7 days",
+		"en": {"5 new people", "not yet distributed", "Extinguished constellation", "2 suggestions per account over 7 days",
 			[]string{"edit a written message for 10 minutes", "close a conversation without sending anything", "A person's card"},
 			[2]string{"/en/privacy", "/en/safety"}},
 	} {
@@ -715,7 +723,7 @@ func TestBuild5FollowsConfiguration(t *testing.T) {
 		}
 		for _, id := range []string{"privacy", "safety"} {
 			has(before, lang, id, w.pending, true)
-			has(after, lang, id, w.pending, false)
+			has(afterAll, lang, id, w.pending, false)
 		}
 		for id, current := range map[string]string{"privacy-v5": w.current[0], "safety-v3": w.current[1]} {
 			has(before, lang, id, w.extinct, false)
@@ -847,8 +855,8 @@ func TestMainPhotoRules(t *testing.T) {
 	for lang, w := range map[string]struct {
 		pending, onlyYou, minor, template, privacy, terms string
 	}{
-		"fr": {"build 6, pas encore distribué", "Tes photos ne doivent montrer que toi", "toute photo montrant un mineur", "aucun gabarit biométrique", "/confidentialite", "/conditions"},
-		"en": {"build 6, not yet distributed", "Your photos must only show you", "any photo showing a minor", "no biometric template", "/en/privacy", "/en/terms"},
+		"fr": {"pas encore distribué", "Tes photos ne doivent montrer que toi", "toute photo montrant un mineur", "aucun gabarit biométrique", "/confidentialite", "/conditions"},
+		"en": {"not yet distributed", "Your photos must only show you", "any photo showing a minor", "no biometric template", "/en/privacy", "/en/terms"},
 	} {
 		for _, id := range []string{"privacy", "terms"} {
 			has(before, lang, id, w.pending, true)
@@ -886,9 +894,9 @@ func TestDetailedNotifications(t *testing.T) {
 		pending, setting, safety string
 		gone                     []string
 	}{
-		"fr": {"build 6, pas encore distribué", "couper certains types", "/securite",
+		"fr": {"pas encore distribué", "couper certains types", "/securite",
 			[]string{"disent seulement « Tu as du nouveau »", "dit seulement « Tu as du nouveau », sans nom", "La notification reste neutre", "un message générique"}},
-		"en": {"build 6, not yet distributed", "turn off certain types", "/en/safety",
+		"en": {"not yet distributed", "turn off certain types", "/en/safety",
 			[]string{"only say “You have something new”.", "only says “You have something new”, with no name", "The notification stays neutral", "a generic message"}},
 	} {
 		for _, s := range []*Site{before, after} {
@@ -911,7 +919,7 @@ func TestDetailedNotifications(t *testing.T) {
 }
 
 // legalDates : date en bas des pages en vigueur (confidentialité : date_textes ; conditions : date figée).
-var legalDates = map[string]string{"privacy": "2026-12-08", "terms": "2026-12-08"}
+var legalDates = map[string]string{"privacy": "2026-12-24", "terms": "2026-12-24"}
 
 // Build 7 (04/12) : participation volontaire aux tests et retrait des comptes de test fictifs. Seul le message de
 // l'application suit build7_distribue ; les versions remplacées le même jour restent consultables.
@@ -929,8 +937,8 @@ func TestTestParticipation(t *testing.T) {
 	for lang, w := range map[string]struct {
 		pending, join, never, fictitious, former, privacy, terms string
 	}{
-		"fr": {"build 7, pas encore distribué", "J'accepte de participer aux tests", "n'est jamais montrée hors compatibilité", "sont retirés depuis le 4 décembre 2026", "leur réserver des profils de test", "/confidentialite", "/conditions"},
-		"en": {"build 7, not yet distributed", "I agree to take part in the tests", "is never shown beyond compatibility", "have been withdrawn since 4 December 2026", "reserve test profiles", "/en/privacy", "/en/terms"},
+		"fr": {"pas encore distribué", "J'accepte de participer aux tests", "n'est jamais montrée hors compatibilité", "sont retirés depuis le 4 décembre 2026", "leur réserver des profils de test", "/confidentialite", "/conditions"},
+		"en": {"not yet distributed", "I agree to take part in the tests", "is never shown beyond compatibility", "have been withdrawn since 4 December 2026", "reserve test profiles", "/en/privacy", "/en/terms"},
 	} {
 		for _, id := range []string{"privacy", "terms"} {
 			has(before, lang, id, w.pending, true)
@@ -968,8 +976,8 @@ func TestBuild7Returns(t *testing.T) {
 	for lang, w := range map[string]struct {
 		pending, mute, badge, oldBadge, newStar, safety string
 	}{
-		"fr": {"build 7, pas encore distribué", "Couper le signal", "seule photo principale", "Jusqu'à cette mise à jour du serveur", "Une étoile bleue signale un nouveau profil", "/securite"},
-		"en": {"build 7, not yet distributed", "Mute this signal", "main photo only", "Until that server update", "A blue star marks a new profile", "/en/safety"},
+		"fr": {"pas encore distribué", "Couper le signal", "seule photo principale", "Jusqu'à cette mise à jour du serveur", "Une étoile bleue signale un nouveau profil", "/securite"},
+		"en": {"not yet distributed", "Mute this signal", "main photo only", "Until that server update", "A blue star marks a new profile", "/en/safety"},
 	} {
 		for _, id := range []string{"privacy", "terms", "safety", "deletion"} {
 			has(before, lang, id, w.pending, true)
@@ -1040,7 +1048,7 @@ func TestAdvertisingTexts(t *testing.T) {
 			has("terms", `id="publicites"`)
 			has("safety", `id="publicites"`)
 			for _, id := range []string{"privacy", "safety", "terms", "child-safety"} {
-				has(id, `class="draft"`)
+				has(id, `class="langnote"`)
 			}
 			for id, old := range map[string]string{"privacy": "privacy-v9", "safety": "safety-v7", "terms": "terms-v4"} {
 				p, _ := pageByID(old)
@@ -1069,8 +1077,8 @@ func TestBuild8Returns(t *testing.T) {
 	for lang, w := range map[string]struct {
 		pending, show, tile, home, privacy, safety string
 	}{
-		"fr": {"build 8, pas encore distribué", "Afficher sur ma fiche", "tuile « Paramètres »", "Des personnes trans", "/confidentialite", "/securite"},
-		"en": {"build 8, not yet distributed", "Show on my profile", "“Settings” tile", "Trans people", "/en/privacy", "/en/safety"},
+		"fr": {"pas encore distribué", "Afficher sur ma fiche", "tuile « Paramètres »", "Des personnes trans", "/confidentialite", "/securite"},
+		"en": {"not yet distributed", "Show on my profile", "“Settings” tile", "Trans people", "/en/privacy", "/en/safety"},
 	} {
 		for _, id := range []string{"privacy", "safety", "contact", "deletion"} {
 			has(before, lang, id, w.pending, true)
@@ -1079,7 +1087,7 @@ func TestBuild8Returns(t *testing.T) {
 		for _, s := range []*Site{before, after} {
 			has(s, lang, "privacy", `id="personnes-trans"`, true)
 			has(s, lang, "privacy", w.show, true)
-			has(s, lang, "privacy", `datetime="2026-12-08"`, true)
+			has(s, lang, "privacy", `datetime="2026-12-24"`, true)
 			has(s, lang, "safety", w.tile, true)
 		}
 		has(before, lang, "home", w.home, false)
@@ -1171,7 +1179,7 @@ func TestStarRulesAndScreenshotTexts(t *testing.T) {
 					t.Errorf("[%s] %s/%s : la limite avant réponse manque", name, lang, id)
 				}
 			}
-			for id, old := range map[string]string{"terms": "terms-v6", "privacy": "privacy-v11", "safety": "safety-v8"} {
+			for id, old := range map[string]string{"terms": "terms-v7", "privacy": "privacy-v12", "safety": "safety-v8"} {
 				p, _ := pageByID(old)
 				if !strings.Contains(htmlOf(t, s, lang, id), `href="`+p.paths[lang]+`"`) {
 					t.Errorf("[%s] %s/%s : lien vers l'archive %s absent", name, lang, id, old)
@@ -1189,6 +1197,191 @@ func TestStarRulesAndScreenshotTexts(t *testing.T) {
 				}
 				if id != "home" && strings.Contains(page, w.after) != (on == "oui") {
 					t.Errorf("%s/%s, build14_distribue = %s : « %s »", lang, id, on, w.after)
+				}
+			}
+		}
+	}
+}
+
+// Vérification de l'âge à la main (09/12) : sous verif_age_manuelle_deployee, les pages la décrivent (et lient les archives
+// privacy-v13, terms-v8, safety-v9) ; à « non », elles gardent les textes d'avant et ne la mentionnent pas. La correction
+// sur l'âge accepté du test vaut dans les deux états.
+func TestManualAgeCheckFollowsSwitch(t *testing.T) {
+	type words struct {
+		manual                        []string
+		before, accepted, oldAccepted string
+	}
+	w := map[string]words{
+		"fr": {[]string{"le vérifier à la main", "vérifier ton âge à la main", "vérifier l'âge d'un compte à la main"}, "vérification externe", "un âge accepté", "un âge vérifié"},
+		"en": {[]string{"check it by hand", "check your age by hand", "check an account's age by hand"}, "external check", "an accepted age", "a verified age"},
+	}
+	pages := []string{"home", "privacy", "terms", "safety", "child-safety"}
+	archives := map[string]string{"privacy": "privacy-v13", "terms": "terms-v8", "safety": "safety-v9"}
+	for _, on := range []string{"non", "oui"} {
+		s := build(t, load(t, map[string]string{"verif_age_manuelle_deployee": on}))
+		for lang, x := range w {
+			for _, id := range pages {
+				page := htmlOf(t, s, lang, id)
+				plain := html.UnescapeString(page)
+				// Les paragraphes « Changements » et l'éligibilité (correction de fait) ne comptent pas ici.
+				body := regexp.MustCompile(`(?s)<section id="changements">.*?</section>`).ReplaceAllString(plain, "")
+				hasManual := false
+				for _, m := range x.manual {
+					hasManual = hasManual || strings.Contains(body, m)
+				}
+				if hasManual != (on == "oui") {
+					t.Errorf("%s/%s, switch %s : mention de la vérification à la main : %v", lang, id, on, hasManual)
+				}
+				if id != "home" && strings.Contains(plain, "#verification-age") != (on == "oui") {
+					t.Errorf("%s/%s, switch %s : lien vers #verification-age", lang, id, on)
+				}
+				if id != "terms" && id != "privacy" && strings.Contains(body, x.before) != (on == "non") {
+					t.Errorf("%s/%s, switch %s : « %s »", lang, id, on, x.before)
+				}
+			}
+			priv := htmlOf(t, s, lang, "privacy")
+			if strings.Contains(priv, `id="verification-age"`) != (on == "oui") {
+				t.Errorf("%s/privacy, switch %s : section verification-age", lang, on)
+			}
+			if !strings.Contains(priv, x.accepted) || strings.Contains(priv, x.oldAccepted) {
+				t.Errorf("%s/privacy, switch %s : éligibilité au test (âge accepté)", lang, on)
+			}
+			for id, old := range archives {
+				p, _ := pageByID(old)
+				has := strings.Contains(htmlOf(t, s, lang, id), `href="`+p.paths[lang]+`"`)
+				// La confidentialité cite toujours privacy-v13 (correction de fait) ; les autres seulement à « oui ».
+				if has != (on == "oui" || id == "privacy") {
+					t.Errorf("%s/%s, switch %s : lien vers %s : %v", lang, id, on, old, has)
+				}
+				if !strings.Contains(htmlOf(t, s, lang, old), `datetime="2026-12-09"`) {
+					t.Errorf("%s/%s : date de l'archive", lang, old)
+				}
+			}
+		}
+	}
+}
+
+// Accueil « page d'app » (lot 1, 19/12) : chaque bouton de téléchargement n'existe que si son lien est rempli, sans badge de
+// magasin, sans date, sans compteur ; l'aperçu n'utilise que des fichiers présents ; le parcours TestFlight a quatre étapes.
+func TestHomeDownloadBlockFollowsLinks(t *testing.T) {
+	const tf = "https://testflight.apple.com/join/essai"
+	cases := map[string]map[string]string{
+		"les deux":     {"lien_testflight": tf},
+		"sans iPhone":  {"lien_testflight": ""},
+		"sans Android": {"lien_testflight": tf, "lien_groupe_google": ""},
+		"sans test":    {"lien_testflight": tf, "lien_test_play": ""},
+		"rien":         {"lien_testflight": "", "lien_groupe_google": "", "lien_test_play": ""},
+	}
+	btn := map[string][2]string{
+		"fr": {"Tester sur iPhone", "Tester sur Android"},
+		"en": {"Test on iPhone", "Test on Android"},
+	}
+	for name, change := range cases {
+		s := build(t, load(t, change))
+		wantIOS := change["lien_testflight"] != ""
+		wantAndroid := name == "les deux" || name == "sans iPhone"
+		for _, lang := range languages {
+			page := htmlOf(t, s, lang, "home")
+			if got := strings.Contains(page, `href="`+tf+`"`); got != wantIOS {
+				t.Errorf("[%s] %s : bouton iPhone = %v, attendu %v", name, lang, got, wantIOS)
+			}
+			if got := strings.Contains(page, btn[lang][0]); got != wantIOS {
+				t.Errorf("[%s] %s : libellé iPhone = %v, attendu %v", name, lang, got, wantIOS)
+			}
+			if got := strings.Contains(page, btn[lang][1]); got != wantAndroid {
+				t.Errorf("[%s] %s : libellé Android = %v, attendu %v", name, lang, got, wantAndroid)
+			}
+			if strings.Contains(page, "play.google.com") || strings.Contains(page, "apps.apple.com") || strings.Contains(page, "groups.google.com") {
+				t.Errorf("[%s] %s : lien de magasin ou de groupe sur l'accueil", name, lang)
+			}
+			if got := strings.Contains(page, `id="telecharger"`); !got {
+				t.Errorf("[%s] %s : bloc de téléchargement absent", name, lang)
+			}
+			if wantIOS || wantAndroid {
+				if !strings.Contains(page, `class="dl-aide"`) {
+					t.Errorf("[%s] %s : lien « comment ça marche » absent", name, lang)
+				}
+			} else if strings.Contains(page, `class="dl-liste"`) || strings.Contains(page, `class="dl-aide"`) {
+				t.Errorf("[%s] %s : liste de boutons sans aucun lien", name, lang)
+			}
+			if wantAndroid && !strings.Contains(page, `#android"`) {
+				t.Errorf("[%s] %s : le bouton Android doit mener aux deux étapes de la page des testeurs", name, lang)
+			}
+			low := strings.ToLower(page)
+			for _, bad := range []string{"app store badge", "google play badge", "disponible sur l'app store", "available on the app store", "bientôt", "coming soon", "téléchargements", "downloads"} {
+				if strings.Contains(low, bad) {
+					t.Errorf("[%s] %s : formulation à éviter : %s", name, lang, bad)
+				}
+			}
+			for _, m := range regexp.MustCompile(`/static/img/app-[a-z]+-(fr|en)-\d+\.jpg`).FindAllString(page, -1) {
+				if s.pages[m] == nil {
+					t.Errorf("[%s] %s : image d'aperçu absente : %s", name, lang, m)
+				}
+				if !strings.Contains(m, "-"+lang+"-") {
+					t.Errorf("[%s] %s : image d'une autre langue : %s", name, lang, m)
+				}
+			}
+		}
+	}
+	// Parcours TestFlight : quatre étapes et un lien d'invitation, seulement avec le lien.
+	on := build(t, load(t, map[string]string{"lien_testflight": tf}))
+	for _, lang := range languages {
+		page := htmlOf(t, on, lang, "tester")
+		sec := page[strings.Index(page, `<section id="iphone">`):strings.Index(page, `<section id="donnees">`)]
+		if n := strings.Count(sec, `<li class="carte">`); n != 4 {
+			t.Errorf("%s : %d étapes TestFlight, attendu 4", lang, n)
+		}
+		if n := strings.Count(sec, `href="`+tf+`"`); n != 1 {
+			t.Errorf("%s : %d liens TestFlight, attendu 1", lang, n)
+		}
+	}
+}
+
+// La version web n'apparaît (bouton, texte propre au navigateur, textes légaux) que si lien_version_web est rempli.
+func TestWebVersionFollowsLink(t *testing.T) {
+	const web = "https://app.proximas.be"
+	off := build(t, load(t, map[string]string{"lien_version_web": ""}))
+	on := build(t, load(t, map[string]string{"lien_version_web": web}))
+	buttons := map[string]string{"fr": "Ouvrir la version web", "en": "Open the web version"}
+	for _, lang := range languages {
+		for _, id := range []string{"home", "tester", "privacy", "terms"} {
+			po, pn := htmlOf(t, off, lang, id), htmlOf(t, on, lang, id)
+			where := lang + "/" + id
+			if strings.Contains(po, "app.proximas.be") || strings.Contains(po, `id="version-web"`) || strings.Contains(po, `id="web"`) ||
+				strings.Contains(po, "px_at") || strings.Contains(po, "sessionStorage") {
+				t.Errorf("%s : texte de la version web visible sans lien", where)
+			}
+			if id == "home" || id == "tester" {
+				if strings.Contains(po, buttons[lang]) {
+					t.Errorf("%s : bouton visible sans lien", where)
+				}
+				if !strings.Contains(pn, `href="`+web+`"`) || !strings.Contains(pn, buttons[lang]) {
+					t.Errorf("%s : bouton absent avec le lien", where)
+				}
+			}
+			if id == "privacy" || id == "terms" {
+				if !strings.Contains(pn, `id="version-web"`) {
+					t.Errorf("%s : passage sur la version web absent avec le lien", where)
+				}
+			}
+			if id == "privacy" {
+				for _, want := range []string{"HttpOnly", "SameSite=Strict", "sessionStorage", "px_at", "px_rt"} {
+					if !strings.Contains(pn, want) {
+						t.Errorf("%s : « %s » absent du passage sur la version web", where, want)
+					}
+				}
+			}
+			if id == "home" || id == "tester" {
+				sec := pn
+				if i := strings.Index(pn, `id="version-web"`); i >= 0 && id == "home" {
+					sec = pn[i : i+900]
+				} else if i := strings.Index(pn, `<section id="web">`); i >= 0 {
+					sec = pn[i:strings.Index(pn, `<section id="donnees">`)]
+				}
+				for _, bad := range []string{"apple", "app store", "badge", "rejet", "rejected"} {
+					if strings.Contains(strings.ToLower(sec), bad) {
+						t.Errorf("%s : mention à éviter près du bouton web : %s", where, bad)
+					}
 				}
 			}
 		}

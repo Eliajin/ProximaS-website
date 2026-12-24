@@ -3,13 +3,91 @@
   <h1>Proxima<span class="s">S</span></h1>
   <p class="slogan">Find your closest star.</p>
   <p class="chapo">A local dating app, for adults only. No swiping: you explore your sky, as stars or as a grid, then reach out to someone through whatever speaks to you.</p>
-  {{- if or (val "lien_groupe_google") (val "lien_testflight")}}
-  <div class="actions">
-    <a class="btn" href="{{page "tester"}}">Become a tester</a>
+  {{- $ios := val "lien_testflight"}}
+  {{- $android := and (val "lien_groupe_google") (val "lien_test_play")}}
+  <div class="telecharger" id="telecharger" role="group" aria-labelledby="telecharger-titre">
+    <h2 id="telecharger-titre">Try the test version</h2>
+    {{- if or $ios $android}}
+    <ul class="dl-liste">
+      {{- if $ios}}
+      <li>
+        <a class="btn" href="{{$ios}}" rel="noopener"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v14h8V4H8zm4 15a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>Test on iPhone</a>
+        <p class="note">Test version through TestFlight. Not on the App Store yet.</p>
+      </li>
+      {{- end}}
+      {{- if $android}}
+      <li>
+        <a class="btn" href="{{page "tester"}}#android"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v14h8V4H8zm4 15a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>Test on Android</a>
+        <p class="note">Test version through Google Play.</p>
+      </li>
+      {{- end}}
+    </ul>
+    {{- if not $ios}}
+    <p class="note">The iPhone version is not offered yet.</p>
+    {{- end}}
+    {{- if not $android}}
+    <p class="note">Android test sign-up is not offered at the moment.</p>
+    {{- end}}
+    <p class="dl-aide"><a href="{{page "tester"}}">How does it work? Step-by-step guide</a></p>
+    {{- else}}
+    <p class="note">The test version is available on request: write to us at {{mail}}.</p>
+    {{- end}}
+    {{- if val "lien_version_web"}}
+    <div class="dl-web" id="version-web">
+      <p><a class="btn secondaire" href="{{val "lien_version_web"}}" rel="noopener">Open the web version</a></p>
+      <p class="note">Nothing to install: ProximaS in your browser, with the same rules and the same age requirement (18 and over). No notifications and no built-in camera of the app. <a href="{{page "tester"}}#web">Learn more about the web version</a></p>
+    </div>
+    {{- end}}
+    <p class="note">For people aged 18 and over, in Europe.</p>
   </div>
-  {{- end}}
+</section>
+
+<section id="apercu" aria-labelledby="apercu-titre">
+  <h2 id="apercu-titre">A look at the app</h2>
+  <div class="apercu" role="region" aria-label="App preview, scroll sideways" tabindex="0">
+    <ul>
+      <li>
+        <figure class="tel">
+          <picture><source type="image/webp" srcset="{{asset "img/app-ciel-en-360.webp"}} 360w, {{asset "img/app-ciel-en-540.webp"}} 540w" sizes="(min-width: 60rem) 12rem, 11rem"><img src="{{asset "img/app-ciel-en-540.jpg"}}" srcset="{{asset "img/app-ciel-en-360.jpg"}} 360w, {{asset "img/app-ciel-en-540.jpg"}} 540w" sizes="(min-width: 60rem) 12rem, 11rem" width="540" height="1008" loading="lazy" decoding="async" alt="“My sky” screen: three stars around you, one of them circled in blue."></picture>
+          <figcaption>My sky: the people around you, as stars</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="tel">
+          <picture><source type="image/webp" srcset="{{asset "img/app-fiche-en-360.webp"}} 360w, {{asset "img/app-fiche-en-540.webp"}} 540w" sizes="(min-width: 60rem) 12rem, 11rem"><img src="{{asset "img/app-fiche-en-540.jpg"}}" srcset="{{asset "img/app-fiche-en-360.jpg"}} 360w, {{asset "img/app-fiche-en-540.jpg"}} 540w" sizes="(min-width: 60rem) 12rem, 11rem" width="540" height="1008" loading="lazy" decoding="async" alt="Profile of a fictional person, “Noa, 27”, less than 1 km away, with a shared plan and an answer to a question."></picture>
+          <figcaption>A profile: an answer, a shared plan</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="tel">
+          <picture><source type="image/webp" srcset="{{asset "img/app-envie-en-360.webp"}} 360w, {{asset "img/app-envie-en-540.webp"}} 540w" sizes="(min-width: 60rem) 12rem, 11rem"><img src="{{asset "img/app-envie-en-540.jpg"}}" srcset="{{asset "img/app-envie-en-360.jpg"}} 360w, {{asset "img/app-envie-en-540.jpg"}} 540w" sizes="(min-width: 60rem) 12rem, 11rem" width="540" height="1008" loading="lazy" decoding="async" alt="“My mood” screen: choosing activities and a time."></picture>
+          <figcaption>My mood: what you feel like doing</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="tel">
+          <picture><source type="image/webp" srcset="{{asset "img/app-prive-en-360.webp"}} 360w, {{asset "img/app-prive-en-540.webp"}} 540w" sizes="(min-width: 60rem) 12rem, 11rem"><img src="{{asset "img/app-prive-en-540.jpg"}}" srcset="{{asset "img/app-prive-en-360.jpg"}} 360w, {{asset "img/app-prive-en-540.jpg"}} 540w" sizes="(min-width: 60rem) 12rem, 11rem" width="540" height="1008" loading="lazy" decoding="async" alt="Discretion settings screen: invisible mode, hide my distance, visit discreetly."></picture>
+          <figcaption>Privacy: hidden distance, invisible mode</figcaption>
+        </figure>
+      </li>
+    </ul>
+  </div>
+  <p class="note">App screens, fictional profiles. The interface may change during the beta.</p>
+</section>
+
+<section id="etapes-courtes">
+  <h2>How it works</h2>
+  <ol class="courtes">
+    <li>Install the test version{{if or $ios $android}}, from the “Try the test version” block above{{end}}.</li>
+    <li>Create your profile. The app is for people aged 18 and over only.</li>
+    <li>Explore your sky, share what you feel like doing, then reach out to someone through whatever speaks to you.</li>
+  </ol>
+  <p>For more detail: <a href="{{page "how"}}">how it works</a> and the <a href="{{page "faq"}}">frequently asked questions</a>.</p>
+</section>
+
+<section id="illustration">
   <figure class="visuel">
-    <img src="{{asset "img/visuel-1600.jpg"}}" srcset="{{asset "img/visuel-800.jpg"}} 800w, {{asset "img/visuel-1600.jpg"}} 1600w" sizes="(min-width: 66rem) 64rem, 100vw" width="1600" height="900" alt="Two silhouettes seen from behind, sitting on a rock, looking at the Earth and a starry sky.">
+    <picture><source type="image/webp" srcset="{{asset "img/visuel-800.webp"}} 800w, {{asset "img/visuel-1600.webp"}} 1600w" sizes="(min-width: 66rem) 64rem, 100vw"><img src="{{asset "img/visuel-1600.jpg"}}" srcset="{{asset "img/visuel-800.jpg"}} 800w, {{asset "img/visuel-1600.jpg"}} 1600w" sizes="(min-width: 66rem) 64rem, 100vw" loading="lazy" decoding="async" width="1600" height="900" alt="Two silhouettes seen from behind, sitting on a rock, looking at the Earth and a starry sky."></picture>
     <figcaption>AI-generated illustration.</figcaption>
   </figure>
 </section>
@@ -168,7 +246,7 @@
     {{- end}}
     <li>Photos in swimwear or bare-chested are allowed, including on profiles, provided that female breasts are covered: bare female breasts are nudity. Nudity and sexually explicit content are <a href="{{page "terms"}}#sexuel">forbidden everywhere</a>: profiles, {{if on "photos_privees"}}public and private photos, albums{{else}}photos{{end}}, {{if on "build7_distribue"}}signals{{else}}messages{{end}} and {{if on "build4_distribue"}}lit stars{{else}}signals{{end}}, even between adults and even on request.{{if on "photos_privees"}} As private photos are not checked before they are sent, the rule is enforced there following a report.{{end}}</li>
     <li>Moderation decisions come with reasons and can be challenged.</li>
-    <li>The service is forbidden to anyone under 18. During the beta, age is calculated from the date of birth you declare: no external check is in place yet.</li>
+    <li>The service is forbidden to anyone under 18. {{if on "verif_age_manuelle_deployee"}}Age comes from the date of birth entered at sign-up; our team can check it by hand after a report or in case of doubt.{{else}}During the beta, age is calculated from the date of birth you declare: no external check is in place yet.{{end}}</li>
   </ul>
   <p>No app can guarantee who is on the other side. Stay careful, especially before a first date. <a href="{{page "safety"}}">Read our safety advice</a>.</p>
 </section>

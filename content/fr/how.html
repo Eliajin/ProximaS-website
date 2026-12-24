@@ -1,0 +1,60 @@
+<h1>Comment fonctionne ProximaS</h1>
+<p class="chapo">ProximaS est une application de rencontres de proximité, réservée aux personnes de 18 ans et plus. Pas de swipe : tu explores un ciel d'étoiles autour de toi, tu dis ce qui te ferait envie, puis tu abordes quelqu'un à partir d'un détail de son profil.</p>
+
+<nav class="toc" aria-label="{{t "nav.toc"}}">
+  <ul>
+    <li><a href="#principe">Le principe</a></li>
+    <li><a href="#ciel">Ton ciel</a></li>
+    <li><a href="#envie">L'envie du moment</a></li>
+    <li><a href="#aborder">Aborder quelqu'un</a></li>
+    <li><a href="#distance">Position et distance</a></li>
+    <li><a href="#age">Âge minimum</a></li>
+    <li><a href="#commencer">Commencer</a></li>
+  </ul>
+</nav>
+
+<section id="principe">
+  <h2>Le principe : la proximité, sans faire défiler des profils</h2>
+  <p>Une application de rencontres de proximité te montre des personnes qui se trouvent près de toi. ProximaS le fait sans pile de photos à faire défiler : les personnes compatibles avec ce que tu cherches apparaissent comme des étoiles dans « Mon ciel », des plus proches aux plus éloignées, et tu peux aussi les parcourir dans une grille.</p>
+  <p>Chaque personne que tu vois a un profil qui correspond à ta recherche, et inversement. Tu choisis ensuite qui t'intéresse, et c'est à partir de ce que la personne a écrit ou montré que tu la contactes.</p>
+</section>
+
+<section id="ciel">
+  <h2>Mon ciel : des étoiles plutôt qu'une pile de profils</h2>
+  <p>Les personnes compatibles apparaissent comme des étoiles : 50 au maximum, réparties en constellations de 10. La place d'une étoile à l'écran est décorative : elle n'indique ni une direction ni une distance exacte.</p>
+  <p>Tu peux filtrer (âge, profils avec photo, même envie, personnes actives récemment, distance maximale facultative) ou passer à une grille qui montre les mêmes personnes, avec leur photo si elles en ont une, leur prénom et leur âge. La liste complète des fonctions est sur la <a href="{{page "home"}}#ciel">page de présentation</a>.</p>
+</section>
+
+<section id="envie">
+  <h2>L'envie du moment</h2>
+  <p>Balade, verre, concert, ciné, resto, sport, jeu ou simple discussion : tu dis ce qui te ferait envie ce soir, demain ou ce week-end, jusqu'à 3 envies pour un même moment. Elles sont facultatives et s'effacent toutes seules une fois le moment passé.</p>
+  <p>Quand une personne partage au moins une de tes envies sur un moment qui recoupe le tien, son étoile est entourée d'un cercle bleu : c'est un point de départ pour échanger, pas une obligation.</p>
+</section>
+
+<section id="aborder">
+  <h2>Aborder quelqu'un à partir d'un détail</h2>
+  <ol class="courtes">
+    <li>Tu repères un élément précis d'un profil : une question à laquelle la personne a répondu, une photo ou une envie.</li>
+    <li>Tu lui adresses un court message (240 caractères au maximum) qui répond à ce détail.</li>
+    <li>La personne répond, ou passe, ce qui ne prévient personne. La conversation ne s'ouvre que si elle répond. Sans réponse, ton envoi expire après 14 jours.</li>
+    <li>Ensuite vous échangez par messages, et vous pouvez vous proposer un moment (activité, date et heure), sans partage de lieu.</li>
+  </ol>
+  <p>Tu peux bloquer ou signaler quelqu'un à tout moment. Voir <a href="{{page "safety"}}">la sécurité sur ProximaS</a>.</p>
+</section>
+
+<section id="distance">
+  <h2>Ta position et la distance</h2>
+  <p>Ta position est arrondie sur une grille d'environ 500 m avant d'être enregistrée, et seule la dernière est gardée. L'application la demande quand tu l'utilises, pas en arrière-plan.</p>
+  <p>Les autres ne reçoivent jamais ta position : seulement un palier de distance approximatif, jamais une distance exacte. Tu peux masquer ta distance ou passer en mode invisible. Le détail est dans la <a href="{{page "privacy"}}#position">politique de confidentialité</a>.</p>
+</section>
+
+<section id="age">
+  <h2>Âge minimum : 18 ans</h2>
+  <p>ProximaS est interdit aux moins de 18 ans. {{if on "verif_age_manuelle_deployee"}}L'âge vient de la date de naissance saisie à l'inscription ; notre équipe peut le vérifier à la main en cas de signalement ou de doute.{{else}}Pendant la bêta, l'âge est calculé à partir de la date de naissance déclarée : aucune vérification externe n'est encore en place.{{end}} Les normes de protection des enfants sont décrites sur la page <a href="{{page "child-safety"}}">sécurité des enfants</a>.</p>
+</section>
+
+<section id="commencer">
+  <h2>Commencer</h2>
+  <p>ProximaS est en bêta, en vue d'un lancement en Europe ({{champ "zone"}}). L'application n'est pas encore proposée au grand public : les étapes pour l'essayer sont sur la page <a href="{{page "tester"}}">Devenir testeur</a>.{{if val "lien_version_web"}} Tu peux aussi l'ouvrir dans ton navigateur, sans rien installer.{{end}}</p>
+  <p>Une question ? Voir les <a href="{{page "faq"}}">questions fréquentes</a> ou écris-nous à {{mail}}.</p>
+</section>
